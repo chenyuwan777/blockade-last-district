@@ -1,0 +1,28 @@
+Character assets for Blockade
+Retrieved: 2026-12-08
+Author: Quaternius
+License: CC0 1.0 Universal (full text: Characters-CC0.txt)
+
+Character_Soldier.gltf
+Official source/license: https://quaternius.com/packs/toonshootergamekit.html
+Official download: https://drive.google.com/drive/folders/1-BDs_EIyd6uiF2XuoyiZEcqnMQIJrE0C
+Mirror: https://raw.githubusercontent.com/MarcoPaoletta/xogot---toon-shooter/main/assets/Toon%20Shooter%20Game%20Kit%20-%20Dec%202022/Characters/glTF/Character_Soldier.gltf
+The author's Drive download returned quota-exceeded. This unchanged glTF was obtained from the public mirror; its 2343513-byte length matches the official directory metadata. No game code from the mirror is used.
+43 bones, 17 original clips: Death, Duck, HitReact, Idle, Idle_Shoot, Jump, Jump_Idle, Jump_Land, No, Punch, Run, Run_Gun, Run_Shoot, Walk, Walk_Shoot, Wave, Yes.
+
+Zombie.glb
+Author upload/license: https://poly.pizza/m/VlXjG0N8Eg
+Official collection: https://quaternius.com/packs/zombieapocalypsekit.html
+Mirror: https://raw.githubusercontent.com/agustindiazcano/zombie-horde-survivors/main/public/models/enemy-zombie.glb
+50 bones, embedded color atlas, including Idle, Walk, Run_Arms, Idle_Attack, Punch, Death and other clips.
+
+Integration changes
+Role-specific runtime material colors, head-joint scale, equipment attachments and animation state selection are original project additions. Reload and medical gestures use runtime bone offsets, not original captured clips. The infected shader reduces atlas saturation without changing source textures. Unused weapon meshes in the soldier source are hidden. The source asset files remain unchanged.
+
+SHA-256
+Character_Soldier.gltf d1395255f7cfa8f766369e37e724fa44e2895a46a719d17f720c9c78b014a901
+Zombie.glb 3afd2837b117f264afd037a350759b96d6f837fc9b381cca35cf6796b4bab09d
+
+Close-combat presentation additions: two-bone arm constraints for rifle support, head-bone eyebrows, recoil/hit/limp offsets, per-actor capped particles, surface-aware footsteps and temporary wound marks are original runtime code. The source models contain no facial motion capture or expression blendshapes; facial detail is limited to the added eyebrows and head motion. All cosmetic offsets preserve authoritative simulation coordinates.
+
+Optional data-driven status details: armor values show up to three matte hard-skin plates; veteran ranks show small backpack stripes. These are original runtime meshes, not part of the downloaded source assets.

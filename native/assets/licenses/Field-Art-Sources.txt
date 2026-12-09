@@ -1,0 +1,29 @@
+Blockade field uniform and urban trees — revision 0.7, 2026-12-08
+
+Project-authored procedural geometry/materials:
+- field_uniform.gd: skinned long sleeves, elbow folds and gathered cuffs.
+- field_rifle.gd: original carbine geometry, barrel, receiver, handguard,
+  rails, magazine, stock and trigger guard.
+- field_cloth.gdshader: rest-space camouflage, cloth detail, dust and mud.
+- equipment_visual.gd / gear.gdshader: shaped soft pouches, webbing,
+  helmet cover, role kit, normal/wear detail; rest-space bone attachment.
+- urban_trees.gd / leaves.gdshader: three tree forms, branch networks,
+  shaped individual leaves, procedural veins, color variation and wind.
+
+The soldier is not a completely original human scan. Head and hands now
+use CC0 MakeHuman asset derivatives and Mindfront's Aksel skin maps;
+see Realistic-Characters-Sources.txt and MakeHuman-Assets-CC0.txt.
+The clothed body, existing garments, skeleton and base animations remain
+Quaternius CC0 derivatives. See Adult-Sources.txt and Characters-SOURCES.txt.
+Clothing and equipment were authored/modified in this project on that base.
+The earlier Quaternius rifle remains in the base asset files; active
+soldiers use the project-authored field_rifle mesh. Both arms solve to its
+contacts and use authored finger curls; this is not per-finger physics.
+Blinking, focus and pain use a small set of shapes; no facial mocap.
+Near leaves have closed, curved top/bottom surfaces with thin rims; twigs
+join parent branches and individual leaf stems. Distant leaves use a
+reduced curved mesh. Veins and wind remain procedural visual detail.
+
+Bark, architectural and road surfaces use Poly Haven CC0 scans.
+See Scanned-Surfaces-Sources.txt for download URLs and SHA-256 hashes.
+No Mixamo Vanguard / white sci-fi soldier is included in this build.

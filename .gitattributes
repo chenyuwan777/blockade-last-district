@@ -1,0 +1,18 @@
+* text=auto
+*.gd text eol=lf
+*.gdshader text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.uid text eol=lf
+*.glb binary
+*.gltf binary
+*.res binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.wav binary
+*.ogg binary

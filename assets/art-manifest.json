@@ -1,0 +1,39 @@
+{
+  "project": "岔路工坊 / Forkfoundry v0.2",
+  "method": "Built-in image_gen tool; generated PNGs copied into the project. No third-party game artwork was used.",
+  "prompt_note": "The following are normalized prompt specifications summarizing the generation requests, not verbatim tool-call transcripts.",
+  "assets": [
+    {
+      "files": ["assets/battlefield-art.png", "assets/campaign-art.png"],
+      "prompt": "Original hand-painted fantasy tower-defense battlefield. Elevated overhead view, lush forest and ancient stone ruins at the edges, broad clear grassy meadow in the center for dynamically generated roads and towers. Rich painterly detail, warm atmospheric light, readable terrain. No characters, towers, roads, labels, UI, logos or watermark.",
+      "transparent_background": false,
+      "source": "exec-e03f90b1-cfc5-4c25-8c10-300fb2fe1c29.png",
+      "notes": "The campaign cover reuses the forest image."
+    },
+    {
+      "files": ["assets/towers-atlas.png"],
+      "prompt": "Six original hand-painted fantasy tower-defense buildings in a 3-column, 2-row sprite atlas. Row one: wooden repeating crossbow tower, brass mortar emplacement, icy blue crystal tower. Row two: gold-and-violet arcane lightning observatory, green alchemist laboratory, ivory solar beacon monument. Consistent elevated three-quarter view and scale, detailed readable silhouettes, isolated and separated with margins, genuine transparent background, no text, UI or watermark.",
+      "transparent_background": true,
+      "source": "exec-e42ccd8d-3803-496e-b33a-8f750658bca5.png"
+    },
+    {
+      "files": ["assets/enemies-atlas.png"],
+      "prompt": "Nine original hand-painted fantasy enemy sprites arranged in three rows. Forest raider, running wolf, armored beetle; shield guardian, splitting creature, forest healer; rune sentinel, berserker beast, large ancient stone colossus boss. Elevated three-quarter view compatible with a fantasy tower-defense battlefield, distinct silhouettes and equipment, detailed painterly shading, separated isolated characters on a genuinely transparent background, no text, UI or watermark.",
+      "transparent_background": true,
+      "source": "exec-355f217c-fe6d-42f9-a968-4e1a2efa08e6.png",
+      "notes": "Custom source rectangles in render.mjs account for uneven sprite spacing."
+    },
+    {
+      "files": ["assets/desert-art.png"],
+      "prompt": "Original hand-painted fantasy tower-defense desert battlefield. Elevated overhead view, sandstone and copper ruins and desert vegetation framing the edges, broad clear sandy central terrain for dynamic roads and towers. Warm amber light, rich painterly detail and consistent scale with the forest battlefield. No roads, towers, characters, text, UI, logos or watermark.",
+      "transparent_background": false,
+      "source": "exec-30b4c3d6-8bcc-4f29-9395-101c1157724f.png"
+    },
+    {
+      "files": ["assets/tundra-art.png"],
+      "prompt": "Original hand-painted fantasy tower-defense snowfield battlefield. Elevated overhead view, icy fir trees, ancient ruins, snowy rocks and blue ice framing the edges, broad clear snow-covered central terrain for dynamic roads and towers. Cool luminous winter light, rich painterly detail and consistent scale with the forest battlefield. No roads, towers, characters, text, UI, logos or watermark.",
+      "transparent_background": false,
+      "source": "exec-01c1de5d-8208-4f77-85a1-b2d1c6258ad4.png"
+    }
+  ]
+}

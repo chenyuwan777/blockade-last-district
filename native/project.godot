@@ -1,0 +1,37 @@
+; Blockade — native tactical city prototype
+config_version=5
+
+[application]
+config/name="封锁线 · 最后街区"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/description="A native 3D squad tactics survival game."
+config/version="0.7.0"
+config/icon="res://assets/icon.svg"
+
+[display]
+window/size/viewport_width=1440
+window/size/viewport_height=900
+window/size/window_width_override=1280
+window/size/window_height_override=800
+window/size/min_width=1000
+window/size/min_height=680
+window/stretch/mode="canvas_items"
+
+[rendering]
+textures/vram_compression/import_etc2_astc=true
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+rendering_device/driver.macos="metal"
+textures/default_filters/use_nearest_mipmap_filter=false
+anti_aliasing/quality/msaa_3d=1
+anti_aliasing/quality/use_taa=true
+lights_and_shadows/directional_shadow/size=4096
+textures/default_filters/anisotropic_filtering_level=3
+environment/defaults/default_clear_color=Color(0.09, 0.13, 0.16, 1)
+
+[audio]
+driver/enable_input=false
+
+[debug]
+gdscript/warnings/treat_warnings_as_errors=false

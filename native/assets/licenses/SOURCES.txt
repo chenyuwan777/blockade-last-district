@@ -1,0 +1,19 @@
+Godot Engine notices bundled with Blockade v0.3
+
+The following files are unmodified copies from the official Godot Engine
+4.7.2-stable source tag, retrieved on 2026-12-07.
+
+Godot-LICENSE.txt
+Source: https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/LICENSE.txt
+SHA-256: b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80
+
+Godot-COPYRIGHT.txt
+Source: https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/COPYRIGHT.txt
+SHA-256: cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d
+
+Engine and export templates:
+https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable
+
+These notices apply to the Godot Engine and its included third-party
+components. They do not assign a license to the original Blockade game code
+or assets. The engine's copyright and third-party notices remain unchanged.

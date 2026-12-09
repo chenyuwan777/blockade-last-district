@@ -1,0 +1,25 @@
+node_modules/
+.DS_Store
+coverage/
+artifacts/
+tools/
+builds/
+dist/
+**/.godot/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+!.env.example
+.claude/
+.opencode/
+.codex/
+.aws/
+.ssh/
+**/export_credentials.cfg
+*.p12
+*.pfx
+*.key
+# A separate game sharing this local workspace; not part of Blockade.
+/ten_minutes/

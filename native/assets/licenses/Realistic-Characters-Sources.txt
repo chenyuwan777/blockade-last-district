@@ -1,0 +1,83 @@
+Blockade realistic head and hands — revision 0.7, 2026-12-08
+
+MakeHuman Community core graphical assets: CC0 1.0 Universal.
+https://www.makehumancommunity.org/about/license.html
+https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md
+https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.ASSETS.md
+The asset license is distinct from the MakeHuman application source-code
+license. No MakeHuman application code is embedded in this game.
+
+Included derivatives: head/neck and two hands cropped from the HM08 base
+mesh after adult-male target application; re-fitted to the existing adult
+Quaternius skeleton; weights transferred; one subdivision level and a
+lower-detail alternative; eyelid, focus and pain shapes from CC0 target
+data. The body/helper surfaces are not emitted into these meshes.
+Brown eye texture from the same core asset collection.
+
+Skin: Aksel / mindfront_aksel_skin by Mindfront, CC0.
+https://static.makehumancommunity.org/assets/assetpacks/skins02.html
+Only Aksel_Skin_diffuse.png, Aksel_Skin_NRM.png and Aksel_Skin_SPEC.png
+are extracted from the official skins02_cc0 archive and used in-game.
+Normal/specular maps are interpreted by a project-authored Godot shader.
+This is an anatomical base with detailed skin maps, not a human scan or
+facial motion-capture performance. The character is not wholly original.
+
+Project-authored processing: scripts/prepare-realistic-parts.py and
+native/tests/bake_realistic_parts.gd. Runtime: field_face.gd, rifle_pose.gd.
+The clothing, base animation rig and other cast assets retain their own
+recorded provenance; see Adult-Sources.txt and Field-Art-Sources.txt.
+
+Exact downloads and SHA-256 (fetch script verifies these before use):
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/macrodetails/caucasian-male-young.target
+70e228ba7164737dae664454394536fc5935fa48d333c1a97d77e2dc6eacc5f5  tools/assets-downloads/v07/caucasian-male-young.target
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/macrodetails/universal-male-young-averagemuscle-averageweight.target
+4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249  tools/assets-downloads/v07/universal-male-young-averagemuscle-averageweight.target
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/expression/units/caucasian/eye-left-closure.target
+e38cb77fd888de3d0d944efe6f3511bf3ca4076b0397fa7c840d8368f08205c2  tools/assets-downloads/v07/eye-left-closure.target
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/expression/units/caucasian/eye-right-closure.target
+58faf2c199272bfd87478ea122cdaa4b4b8669505be0d75f777c5471527b2b15  tools/assets-downloads/v07/eye-right-closure.target
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/expression/units/caucasian/eye-left-slit.target
+f2724e8d865211ded6022ba886ece6a47ca9bbb4d279f302f93329d3fa624d10  tools/assets-downloads/v07/eye-left-slit.target
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/expression/units/caucasian/eye-right-slit.target
+713283452d24f0b68d9026e26fb3b3ee2e479dd33b31021926f94bf4e593d368  tools/assets-downloads/v07/eye-right-slit.target
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/expression/units/caucasian/eyebrows-left-down.target
+89999e77f486dda420fde6d67ca7e32e885d80e816111e776ff292efe41b209d  tools/assets-downloads/v07/eyebrows-left-down.target
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/expression/units/caucasian/eyebrows-right-down.target
+86f0d1440944fa4754d24c128f7d105f6a93dbd6ce9204be972bcb2ad5be4cec  tools/assets-downloads/v07/eyebrows-right-down.target
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/expression/units/caucasian/mouth-compression.target
+b7abd0826708d7e4344559583edd0fc80e098b08b91f3e6d67d83b1eed20ccbe  tools/assets-downloads/v07/mouth-compression.target
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/expression/units/caucasian/mouth-open.target
+07377ba3a3eb1b92b00029908f896ea1f8cc50356789f54268d897f2e89c2843  tools/assets-downloads/v07/mouth-open.target
+
+https://files.makehumancommunity.org/asset_packs/skins02/skins02_cc0.zip
+1613f1ef3afca53094511d26620ed7cf1d2dedc29ed3d384d60bdebe250698ae  tools/assets-downloads/v07/skins02_cc0.zip
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/3dobjs/base.obj
+8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c  tools/assets-downloads/v07/base.obj
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/rigs/default.mhskel
+99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24  tools/assets-downloads/v07/default.mhskel
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/rigs/default_weights.mhw
+0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625  tools/assets-downloads/v07/default_weights.mhw
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/eyes/materials/brown_eye.png
+4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b  native/assets/characters/realistic/brown_eye.png
+
+https://raw.githubusercontent.com/makehumancommunity/makehuman/master/LICENSE.ASSETS.md
+f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c  native/assets/licenses/MakeHuman-Assets-CC0.txt
+
+Extracted maps (unchanged from the source archive):
+268ee6d1ea9665f8050d040c7b47971884428628021418ae52f68912859f5e60  skins/mindfront_aksel_skin/Aksel_Skin_diffuse.png
+2bf3632a4bfb1631d9ae15568c7de5c7254c780e5168f1546827f32d50f5212d  skins/mindfront_aksel_skin/Aksel_Skin_NRM.png
+d34638826d48d6fdb632f3a18296999630edf2879e7301356dfa60e6d61808f7  skins/mindfront_aksel_skin/Aksel_Skin_SPEC.png

@@ -1,0 +1,13 @@
+{
+  "name": "forkfoundry",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "岔路工坊 · A playable roguelite tower-defense prototype",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/package.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/engine.mjs && node --check src/render.mjs && node --check src/app.mjs"
+  }
+}

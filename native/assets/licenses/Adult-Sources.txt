@@ -1,0 +1,13 @@
+Adult character sources, downloaded 2026-12-08
+
+base: https://quaternius.itch.io/universal-base-characters
+Archive SHA256: fdbf1804c90dfc1ea03e992bff7da2dfd1a79318e13270a660180f9308455f40
+outfits: https://quaternius.itch.io/modular-character-outfits-fantasy
+Archive SHA256: c3468b18871cc8c8f05ab14df7712baf22cb9f389cbd870babf130e595187f70
+anim: https://quaternius.itch.io/universal-animation-library
+Archive SHA256: cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724
+zombies: https://polyyai.itch.io/3d-zombies-pack
+Archive SHA256: 5695ead533d6590d69ae9b80b59172da61eb242adb6cb8133f2490edb8d054e5
+
+Quaternius adult heads, rigged garments and UAL in-place animations combined by scripts/prepare-characters.py. Garments recolored and fitted with original tactical equipment in engine; not an original downloaded military-uniform model.
+Polyy.AI zombie pack is labelled AI Assisted by its publisher. Embedded PBR materials and authored pack animations retained; runtime adds hit/death/locomotion transitions. Commercial game use permitted by included CC0 dedication.

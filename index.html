@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152622">
+  <title>岔路工坊：裂境远征 · Forkfoundry</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div id="game">
+    <header class="topbar">
+      <button class="brand" id="brand" aria-label="岔路工坊远征菜单"><span class="brand-symbol">⌘</span><span><strong>岔路工坊</strong><small>FORKFOUNDRY</small></span></button>
+      <div class="expedition"><span class="eyebrow">裂境远征</span><span id="stage-label">等待出发</span></div>
+      <div class="resources"><div><span class="resource-icon gold">◈</span><span><strong id="gold">185</strong><small>可用废料</small></span></div><div><span class="resource-icon life">♥</span><span><strong id="health">20 <em>/ 20</em></strong><small>核心完整度</small></span></div></div>
+      <div class="header-actions"><button id="sound" class="icon-btn" title="音效开关" aria-label="开启音效">♫</button><button id="codex" class="icon-btn" title="战地手册" aria-label="战地手册">▤</button><button id="help" class="icon-btn" title="玩法说明" aria-label="玩法说明">?</button><button id="menu" class="icon-btn" title="远征菜单" aria-label="远征菜单">☰</button></div>
+    </header>
+    <main>
+      <section class="battlefield" aria-label="战场">
+        <div class="map-top"><div><span class="tag" id="map-stage">第一幕 · 远征起点</span><h1 id="biome-name">翡翠林地</h1></div><p id="biome-rule"></p><button id="paths" class="map-toggle" aria-pressed="true">路径指引 <span>开</span></button></div>
+        <canvas id="field" aria-label="塔防战场。选择下方防御塔，再点击已探索的空地部署。键盘方向键移动光标，回车部署。" tabindex="0"></canvas>
+        <div class="map-bottom"><span id="field-hint">选择第一片地形，开启远征。</span><span class="keyboard-hint"><kbd>空格</kbd> 暂停 <kbd>1–6</kbd> 造塔 <kbd>Esc</kbd> 取消</span></div>
+        <div id="pause-banner" hidden><span>Ⅱ</span>远征已暂停<small>按空格继续，或查看你的防线</small></div>
+        <div id="boss-alert" hidden>巨像正在干扰防御塔 · 使用应急超载</div>
+      </section>
+      <aside class="sidebar" id="sidebar">
+        <section class="wave-panel"><div class="section-heading"><span class="eyebrow" id="phase-label">整备阶段</span><span class="chapter" id="chapter">01 / 04</span></div><div class="wave-title"><h2 id="wave-title">下一波 <b>01</b></h2><span id="wave-count">共 12 波</span></div><div class="wave-progress" id="wave-progress"></div><div class="scout-label"><span id="scout-label">侦察情报</span><span id="enemy-total"></span></div><div id="enemy-list" class="enemy-list"></div><p id="wave-tip" class="tip"></p><button id="primary" class="primary">开始第 1 波 <span>SPACE</span></button><div class="combat-tools"><button id="speed" class="subtle-btn">速度 <b>1×</b></button><button id="overload" class="subtle-btn" disabled>ϟ 应急超载</button></div></section>
+        <section class="inspector" id="inspector"></section><section class="commander-panel" id="commander-panel"></section>
+        <section class="inventory-panel"><div class="section-heading"><span class="eyebrow">模块仓库</span><span id="inventory-count" class="muted">1 件</span></div><div id="inventory"></div><p class="micro" id="inventory-hint">选中一座防御塔，安装模块。</p></section>
+        <section class="relic-panel"><div class="section-heading"><span class="eyebrow">远征古物</span><span class="muted">整局生效</span></div><div id="relic-list"></div></section><div class="save-status" id="save-status">◇ 进度自动保存在本机</div>
+      </aside>
+    </main>
+    <footer class="buildbar"><div class="buildbar-title"><span class="eyebrow">防御工事</span><small>六种工事 · 十二专精</small></div><div id="tower-tools" class="tower-tools"></div><div class="build-note"><span>Q 指挥技能</span><small>E 应急超载</small></div></footer>
+  </div>
+  <div id="modal" class="modal-backdrop" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>
