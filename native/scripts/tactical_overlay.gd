@@ -58,10 +58,11 @@ func _map_gui_input(event: InputEvent):
 			for b in controller.sim.buildings:
 				if Rect2(b.pos - b.size / 2, b.size).has_point(point):
 					building_id = b.id
-					point = b.door
 					break
-			var result = controller.sim.issue(controller.selected_ids, "garrison" if building_id != "" else "move", point, building_id, event.shift_pressed)
-			controller.hud.show_notice(result.get("message", "命令已下达"))
+			var kind=controller.command_mode if controller.command_mode!="" else "garrison" if building_id!="" else "move"
+			if building_id!="" and kind in ["garrison","repair"]:point=controller.sim.building_by_id(building_id).door
+			var result = controller.sim.issue(controller.selected_ids, kind, point, building_id, event.shift_pressed)
+			controller.command_feedback(result)
 			if result.get("ok", false):
 				controller.city.mark_target(point)
 				controller.command_mode = ""
@@ -79,7 +80,7 @@ func _focus_map_point(point: Vector2):
 	queue_redraw()
 
 func _draw():
-	if controller == null:
+	if controller == null or controller.get("in_menu"):
 		return
 	draw_style_box(_panel(), map_rect.grow(6))
 	draw_string(font, map_rect.position + Vector2(5,16), "第七区", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("b9c1bd"))
@@ -106,6 +107,14 @@ func _draw():
 		var rect=Rect2(controller.drag_start,controller.drag_position-controller.drag_start).abs()
 		draw_rect(rect,Color(0.85,0.71,0.47,0.1))
 		draw_rect(rect,Color("d9b678"),false,1.1)
+	if controller.command_mode!="" and controller.has_method("target_preview"):
+		var preview=controller.target_preview()
+		var target=Vector3(preview.point.x,0.25,preview.point.y)
+		if not controller.camera.is_position_behind(target):
+			var at=controller.camera.unproject_position(target);var tint=Color("d9b678") if preview.ok else Color("ce8572")
+			draw_arc(at,10,0,TAU,24,tint,1.5,true)
+			draw_line(at-Vector2(15,0),at+Vector2(15,0),tint,1)
+			draw_line(at-Vector2(0,15),at+Vector2(0,15),tint,1)
 	for marker in _world_markers():
 		var pos = marker.position
 		draw_style_box(_panel(),Rect2(pos-Vector2(11,17),Vector2(22,21)))
@@ -175,3 +184,6 @@ func _panel():
 	s.set_border_width_all(0)
 	s.set_corner_radius_all(2)
 	return s
+
+func _process(_delta):
+	if controller!=null and controller.command_mode!="":queue_redraw()

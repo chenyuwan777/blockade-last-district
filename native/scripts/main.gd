@@ -1,5 +1,9 @@
 extends Node3D
 
+const OperationStore=preload("res://scripts/operation_store.gd")
+const OperationMenu=preload("res://scripts/operation_menu.gd")
+const Commands=preload("res://scripts/command_rules.gd")
+
 const Simulation = preload("res://scripts/simulation.gd")
 const Visuals = preload("res://scripts/city_visuals.gd")
 const Actor = preload("res://scripts/field_visual.gd")
@@ -49,6 +53,18 @@ var audio_cursor = 0
 var ambient: AudioStreamPlayer
 var _last_phase = ""
 var review_mode = false
+var save_root_override=""
+var save_store
+var operation_menu
+var operation_id=""
+var operation_kind="action"
+var active_operation=false
+var in_menu=false
+var first_command_saved=false
+var pending_command_checkpoint=false
+var _mission_marker=""
+var focused_member_id=""
+
 
 func _ready():
 	if review_mode:AudioServer.set_bus_mute(0,true)
@@ -72,6 +88,12 @@ func _ready():
 	hud = HUD.new()
 	add_child(hud)
 	hud.setup(sim, self)
+	save_store=OperationStore.new()
+	if save_root_override!="":
+		save_store.root_path=save_root_override
+		save_store.legacy_paths=[]
+	operation_menu=OperationMenu.new();add_child(operation_menu);operation_menu.setup(self)
+	sim.command_issued.connect(_on_command_issued)
 	_make_audio()
 	_update_actors(0.01)
 	hud.refresh()
@@ -79,6 +101,7 @@ func _ready():
 	get_window().title = "封锁线 · 最后街区 | BLOCKADE"
 	get_window().min_size = Vector2i(1000, 680)
 	get_tree().auto_accept_quit = false
+	if not review_mode:open_operation_menu()
 
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -98,7 +121,7 @@ func _exit_tree():
 	shot_stream = null
 
 func _process(delta):
-	if sim == null:
+	if sim == null or in_menu:
 		return
 	var dt = minf(delta, 0.08)
 	if not sim.paused and sim.phase not in ["victory", "defeat"]:
@@ -117,13 +140,19 @@ func _process(delta):
 		hud_clock = 0.0
 		hud.refresh()
 		overlay.queue_redraw()
-	if save_clock > 20.0 and not review_mode:
+	if pending_command_checkpoint:
+		if _storage_enabled():save_game(false,"首次下令",true)
+		else:pending_command_checkpoint=false
+	var marker=str([sim.mission.rescued,sim.resources.power,sim.mission.evac_ready])
+	if _mission_marker!="" and marker!=_mission_marker:save_game(false,"目标进展",true)
+	_mission_marker=marker
+	if save_clock > 20.0 and _storage_enabled():
 		save_clock = 0.0
-		save_game(false)
+		save_game(false,"自动保存")
 	if _last_phase != sim.phase:
 		_last_phase = sim.phase
 		if sim.phase in ["victory", "defeat"] and not review_mode:
-			save_game(false)
+			save_game(false,"行动结束",true)
 
 func _update_camera(dt):
 	if not is_instance_valid(camera):
@@ -325,6 +354,9 @@ func _update_effects(dt):
 		add_child(mesh)
 
 func _unhandled_input(event):
+	if in_menu:
+		if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:close_operation_menu()
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_F1:
 			hud.show_help()
@@ -354,9 +386,10 @@ func _unhandled_input(event):
 		elif event.keycode == KEY_F5: save_game()
 		elif event.keycode == KEY_F9: load_game()
 		elif event.keycode == KEY_ESCAPE:
-			command_mode = ""
-			inspect_interior = false
-			selected_building = ""
+			if command_mode!="":command_mode=""
+			else:
+				inspect_interior=false;selected_building=""
+			hud.refresh()
 		elif event.keycode == KEY_F12: _screenshot()
 		elif event.keycode == KEY_F10:
 			sound_enabled = not sound_enabled
@@ -444,12 +477,12 @@ func _click(screen, right, append):
 	if right and command_mode=="" and not marker.is_empty():
 		if marker.kind=="object":
 			var result=sim.issue_interaction(selected_ids,marker.object_id)
-			hud.show_notice(result.get("message",""))
+			command_feedback(result)
 		elif marker.kind=="stairs":
 			order_garrison_floor(marker.floor)
 		elif marker.kind=="door":
 			var result=sim.issue(selected_ids,"move",marker.point,"",append)
-			hud.show_notice(result.get("message",""))
+			command_feedback(result)
 		else:
 			order_interior_position(marker.point)
 		return
@@ -476,7 +509,7 @@ func _click(screen, right, append):
 			result = sim.issue_floor(selected_ids,bid,inspection_floor,append)
 		else:
 			result = sim.issue(selected_ids, kind, point, bid, append)
-		hud.show_notice(result.get("message", "命令已下达"))
+		command_feedback(result)
 		if result.get("ok", false):
 			city.mark_target(point,inspection_floor*3.4+0.48 if inspect_interior and bid==selected_building else 0.17)
 			command_mode = ""
@@ -547,13 +580,13 @@ func set_inspection_floor(index):
 func order_garrison_floor(index):
 	if selected_building=="": return
 	var result = sim.issue_floor(selected_ids,selected_building,int(index),false)
-	hud.show_notice(result.get("message",""))
+	command_feedback(result)
 	hud.refresh()
 
 func order_interior_position(point):
 	if selected_building=="": return
 	var result=sim.issue_floor_position(selected_ids,selected_building,inspection_floor,point,false)
-	hud.show_notice(result.get("message",""))
+	command_feedback(result)
 	if result.get("ok",false): city.mark_target(point,inspection_floor*3.4+0.48)
 	hud.refresh()
 
@@ -592,8 +625,10 @@ func room_marker_at(screen) -> Dictionary:
 	return best
 
 func set_command(kind):
+	var result=sim.command_availability(selected_ids,kind)
+	if not result.ok:
+		hud.show_notice(result.message);return
 	command_mode = kind
-	hud.show_notice({"move":"点击街道下达移动命令", "attack_move":"点击目标位置，沿途接敌开火", "garrison":"点击建筑，将从入口进入并分配窗位", "repair":"工程组：点击需要修复的建筑", "grenade":"点击投掷区域，消耗手雷"}.get(kind,"请选择目标"))
 	hud.refresh()
 
 func execute_action(kind):
@@ -606,7 +641,7 @@ func execute_action(kind):
 	var point = Vector2.ZERO
 	if selected_building != "": point = sim.building_by_id(selected_building).door
 	var result = sim.issue(selected_ids, kind, point, selected_building, false)
-	hud.show_notice(result.get("message", "命令已下达"))
+	command_feedback(result)
 	hud.refresh()
 
 func toggle_pause():
@@ -636,10 +671,13 @@ func toggle_interior():
 func start_mission():
 	sim.start()
 	sim.paused = false
+	save_game(false,"开始行动",true)
 	hud.show_notice("行动开始。占领公寓救援居民，修复变电站，守到撤离窗口。", 5)
 	hud.refresh()
 
 func restart_mission():
+	if not review_mode:
+		new_operation("action");return
 	for v in soldiers.values(): v.queue_free()
 	for v in infected.values(): v.queue_free()
 	for v in civilians.values(): v.queue_free()
@@ -665,34 +703,84 @@ func camera_home():
 	camera_goal_size = 66
 	camera_goal_angle = 0.55
 
-func save_game(notice = true):
-	var file = FileAccess.open("user://blockade-v05-save.tmp", FileAccess.WRITE)
-	if file == null:
-		if notice: hud.show_notice("保存失败：无法写入本机存档目录。")
-		return false
-	file.store_var({"version":4, "sim":sim.to_save(), "camera":camera_target, "zoom":camera_goal_size, "angle":camera_goal_angle})
-	file.close()
-	var result = DirAccess.rename_absolute("user://blockade-v05-save.tmp", "user://blockade-v05-save.dat")
-	if notice: hud.show_notice("进度已保存。F9 可恢复，恢复后自动暂停。" if result == OK else "保存失败。")
-	return result == OK
+func _storage_enabled()->bool:
+	return active_operation and (not review_mode or save_root_override!="")
 
-func load_game():
-	var save_path = "user://blockade-v05-save.dat" if FileAccess.file_exists("user://blockade-v05-save.dat") else "user://blockade-v04-save.dat" if FileAccess.file_exists("user://blockade-v04-save.dat") else "user://blockade-save.dat"
-	if not FileAccess.file_exists(save_path):
-		hud.show_notice("尚无原生版本存档。")
-		return
-	var file = FileAccess.open(save_path, FileAccess.READ)
-	if file == null:
-		hud.show_notice("无法读取存档。")
-		return
-	var data = file.get_var(false)
-	file.close()
-	if not data is Dictionary or data.get("version",0) not in [3,4] or not data.get("sim") is Dictionary:
-		hud.show_notice("存档不兼容或已损坏。")
-		return
-	if not sim.from_save(data.sim):
-		hud.show_notice("存档不兼容或已损坏。")
-		return
+func _snapshot()->Dictionary:
+	return {"sim":sim.to_save(),"camera":camera_target,"zoom":camera_goal_size,"angle":camera_goal_angle,"first_command_saved":first_command_saved or pending_command_checkpoint}
+
+func save_game(notice=true,reason="手动保存",checkpoint=false)->bool:
+	if not _storage_enabled():return false
+	var first=pending_command_checkpoint and not first_command_saved
+	var result=save_store.write(operation_kind,operation_id,_snapshot(),"首次下令" if first else reason,checkpoint or first)
+	if result.ok and first:first_command_saved=true;pending_command_checkpoint=false
+	if notice or not result.ok:
+		hud.show_notice("行动已保存。F9 可选择行动或回退检查点。" if result.ok else result.message)
+	return result.ok
+
+func load_game():open_operation_menu()
+
+func open_operation_menu():
+	if review_mode and save_root_override=="":return
+	if active_operation and not in_menu and not save_game(false,"返回行动菜单"):return
+	in_menu=true;sim.paused=true;command_mode="";dragging=false;pan_drag=false
+	hud.help_overlay.hide();hud.result_overlay.hide();hud.modal_open=true
+	hud.ui_root.hide();operation_menu.open()
+
+func close_operation_menu():
+	if not active_operation:return
+	in_menu=false;operation_menu.close();hud.ui_root.show();hud.modal_open=false
+	sim.paused=true;hud.refresh()
+
+func new_operation(kind:String)->bool:
+	if review_mode and save_root_override=="":return false
+	if kind not in ["action","trial"]:return false
+	if active_operation and not save_game(false,"切换行动"):return false
+	var candidate=Simulation.new()
+	if kind=="trial":
+		candidate.squads[0].members[3].hp=55.0
+		candidate._update_totals(candidate.squads[0])
+	var result=save_store.create(kind,{"sim":candidate.to_save(),"camera":Vector3(48,0,44),"zoom":66.0,"angle":0.55,"first_command_saved":false})
+	if not result.ok:
+		operation_menu.show_error(result.message);return false
+	if not _install_operation(result.data):return false
+	selected_ids.assign(["alpha"])
+	hud.show_notice("指挥演练：步兵组有一名伤员。H 救治；G 选择建筑；Shift 追加命令。" if kind=="trial" else "行动已建立。先安排小队和楼层，再开始行动。",7)
+	hud.refresh();return true
+
+func resume_operation(kind:String,id:String,previous=false)->bool:
+	# Select the rollback snapshot before saving the session being left.
+	var result=save_store.load_operation(kind,id,previous)
+	if not result.ok:operation_menu.show_error(result.message);return false
+	if active_operation and not save_game(false,"切换行动"):return false
+	if not _install_operation(result.data):return false
+	hud.show_notice("已回退行动检查点；当前暂停。" if previous else result.get("warning","")+"行动已恢复；当前暂停。空格继续。",5)
+	return true
+
+func import_legacy(path:String)->bool:
+	var existing=save_store.imported_operation(path)
+	if existing!="":return resume_operation("action",existing)
+	var data=save_store.read_legacy(path)
+	if data.is_empty():operation_menu.show_error("旧存档无法读取，原文件已保留。");return false
+	if active_operation and not save_game(false,"切换行动"):return false
+	data["legacy_source"]=path
+	var result=save_store.create("action",data)
+	if not result.ok:operation_menu.show_error(result.message);return false
+	if not _install_operation(result.data):return false
+	var marked=save_store.record_legacy_import(path,result.data.operation_id)
+	hud.show_notice("旧行动已导入；原存档保留，当前暂停。" if marked else "行动已导入，但导入标记写入失败；请从正式行动列表继续。",5)
+	return true
+
+func _install_operation(data:Dictionary)->bool:
+	if not _restore_snapshot(data):
+		operation_menu.show_error("行动数据无法恢复，当前现场保留。");return false
+	operation_id=data.operation_id;operation_kind=data.kind;active_operation=true
+	in_menu=false;operation_menu.close();hud.ui_root.show();hud.modal_open=hud.result_overlay.visible
+	hud.notice_panel.hide();hud.refresh()
+	return true
+
+func _restore_snapshot(data:Dictionary)->bool:
+	if not sim.from_save(data.sim):return false
 	_rebuild_city()
 	for v in soldiers.values(): v.queue_free()
 	for v in infected.values(): v.queue_free()
@@ -715,8 +803,56 @@ func load_game():
 	camera_mode = "tactical"
 	follow_member_id = ""
 	command_mode = ""
-	hud.show_notice("存档已恢复，战斗暂停。按空格继续。")
+	first_command_saved=bool(data.get("first_command_saved",false))
+	pending_command_checkpoint=false;save_clock=0
+	_mission_marker=str([sim.mission.rescued,sim.resources.power,sim.mission.evac_ready])
+	focused_member_id=""
 	hud.refresh()
+	return true
+
+func _on_command_issued(result:Dictionary):
+	if result.get("execution_failure",false):hud.show_notice(result.message,5)
+	if result.ok and not first_command_saved:pending_command_checkpoint=true
+
+func command_feedback(result:Dictionary):
+	if not result.ok or not result.get("rejected",[]).is_empty():hud.show_notice(result.message,6)
+	hud.refresh()
+
+func cancel_queue(id:String,index:int):
+	var result=sim.cancel_queued(id,index)
+	if result.ok:save_game(false,"调整后续命令")
+	hud.show_notice(result.message,4);hud.refresh()
+
+func focus_member(id:String,details=false):
+	for s in sim.squads:
+		for member in s.members:
+			if member.id!=id:continue
+			select_squad(s.id);focused_member_id=id
+			camera_target=Vector3(member.pos.x,member.elevation+0.5,member.pos.y)
+			camera_goal_size=minf(camera_goal_size,26)
+			if member.building_id!="":
+				selected_building=member.building_id;inspect_interior=true;inspection_floor=member.floor
+			if camera_mode=="close":follow_member_id=id
+			hud.refresh()
+			if details:hud._details_open=true;hud.refresh()
+			return
+
+func focus_objective(id:String):
+	if id=="evac":
+		camera_home();camera_goal_size=36
+	else:select_building(id)
+
+func target_preview()->Dictionary:
+	if command_mode=="":return {}
+	var mouse=get_viewport().get_mouse_position();var bid=_pick_building(mouse)
+	var point=ground_point(mouse);var level=inspection_floor if bid==selected_building and inspect_interior else 0
+	if bid!="" and command_mode in ["garrison","repair"]:point=sim.building_by_id(bid).door
+	var result=sim.command_availability(selected_ids,command_mode,point,bid,level,true)
+	var names=[]
+	for s in sim.squads:
+		if s.id in selected_ids:names.append(s.name)
+	result["point"]=point;result["text"]="%s · %s → %s"%[" / ".join(names),Commands.LABELS.get(command_mode,command_mode),sim.building_by_id(bid).get("name","街道")+(" %dF"%(level+1) if bid!="" else "")]
+	return result
 
 func _rebuild_city():
 	var old_city=city

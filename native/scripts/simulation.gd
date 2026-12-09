@@ -1,6 +1,10 @@
 extends RefCounted
 class_name SiegeSimulation
 
+signal command_issued(result: Dictionary)
+const Commands=preload("res://scripts/command_rules.gd")
+var command_receipts: Dictionary = {}
+
 const StreetLife = preload("res://scripts/street_life.gd")
 const City = preload("res://scripts/world_data.gd")
 const WORLD_SIZE = Vector2(96.0, 88.0)
@@ -54,6 +58,7 @@ func _init() -> void:
 
 func reset(seed: int = 73421) -> void:
 	rng.seed = seed
+	command_receipts.clear()
 	squads.clear()
 	enemies.clear()
 	civilians.clear()
@@ -266,41 +271,49 @@ func is_interior_walkable(b: Dictionary, point: Vector2, floor_index: int) -> bo
 		if obstacle.grow(0.22).has_point(point): return false
 	return true
 
-func _issue_order(ids: Array, kind: String, target: Vector2, building_id: String, append: bool, floor_index: int) -> Dictionary:
-	if phase == "victory" or phase == "defeat":
-		return {"ok": false, "message": "任务已经结束。"}
-	if not kind in ["move", "attack_move", "garrison", "room_move", "retreat", "heal", "resupply", "repair", "hold", "face", "grenade"]:
-		return {"ok": false, "message": "未知命令。"}
-	if not is_finite(target.x) or not is_finite(target.y):
-		return {"ok": false, "message": "无效目标位置。"}
-	var affected: int = 0
-	var error: String = "没有可用小队。"
+func command_availability(ids:Array,kind:String,target=Vector2.ZERO,bid="",level=0,target_known=false) -> Dictionary:
+	return Commands.availability(self,ids,kind,target,bid,level,target_known)
+
+func cancel_queued(id:String,index:int) -> Dictionary:
+	if not paused:return {"ok":false,"message":"请先暂停，再取消后续命令。"}
 	for s in squads:
-		if not ids.has(s.id) or _living(s).is_empty():
-			continue
-		var order = {"kind": kind, "target": target, "building_id": building_id, "floor": floor_index}
-		if kind in ["garrison", "room_move"]:
-			var destination = building_by_id(building_id)
-			if destination.is_empty() or floor_index < 0 or floor_index >= destination.floors:
-				error = "这座建筑没有指定楼层。"
-				continue
-		if append and not kind in ["face", "grenade", "hold"] and s.order != "hold":
-			s.queue.append(order)
-			affected += 1
-			continue
-		var result = _execute_order(s, order)
+		if s.id!=id:continue
+		if index<0 or index>=s.queue.size():return {"ok":false,"message":"这条命令已经执行或取消。"}
+		var removed=s.queue.pop_at(index)
+		var result={"ok":true,"message":s.name+"：已取消 "+Commands.order_text(self,removed)}
+		command_receipts[id]=result
+		command_issued.emit(result)
+		return result
+	return {"ok":false,"message":"小队不存在。"}
+
+func _issue_order(ids: Array, kind: String, target: Vector2, building_id: String, append: bool, floor_index: int) -> Dictionary:
+	var accepted=[];var rejected=[];var details=[]
+	for s in squads:
+		if s.id not in ids:continue
+		var order={"kind":kind,"target":target,"building_id":building_id,"floor":floor_index}
+		var result=Commands.check(self,s,order)
+		var queued=append and s.order!="hold"
 		if result.ok:
-			if not append:
-				s.queue.clear()
-			affected += 1
-		else:
-			error = result.message
-	var answer = {"ok": affected > 0, "message": "%d 支小队收到命令。" % affected if affected > 0 else error}
-	if affected == 0:
-		_message(error)
+			if queued:
+				if s.queue.size()>=8:result={"ok":false,"message":"后续命令已达 8 项"}
+				else:s.queue.append(order)
+			else:
+				result=_execute_order(s,order)
+				if result.ok and not append:s.queue.clear()
+		var text=s.name+"："+("已排队 · " if queued else "已接受 · ")+Commands.order_text(self,order) if result.ok else s.name+"："+result.message
+		if result.ok:accepted.append(s.id)
+		else:rejected.append(s.id)
+		details.append({"id":s.id,"ok":result.ok,"message":text,"queued":queued and result.ok})
+		command_receipts[s.id]={"ok":result.ok,"message":text}
+	var messages=[]
+	for item in details:messages.append(item.message)
+	var answer={"ok":not accepted.is_empty(),"accepted":accepted,"rejected":rejected,"details":details,"message":"；".join(messages) if not details.is_empty() else "请先选择可用小队。"}
+	command_issued.emit(answer)
 	return answer
 
 func _execute_order(s: Dictionary, order: Dictionary) -> Dictionary:
+	var eligibility=Commands.check(self,s,order)
+	if not eligibility.ok:return eligibility
 	var kind: String = order.kind
 	var target: Vector2 = order.target
 	var bid: String = order.building_id
@@ -317,7 +330,6 @@ func _execute_order(s: Dictionary, order: Dictionary) -> Dictionary:
 		# Facing is an immediate hold-and-turn order, including while garrisoned.
 		# It preserves actual interior positions and never permits firing through walls.
 		_stop_members(s)
-		s.queue.clear()
 		s.order = "hold"
 		s.status = "调整观察方向"
 		var direction: Vector2 = (target - s.pos).normalized()
@@ -789,9 +801,18 @@ func _complete_order(s: Dictionary) -> void:
 	s.status = "%d 楼驻防" % (s.floor + 1) if s.building_id != "" else "坚守阵地"
 	for m in _living(s):
 		m.task = "窗位驻防" if m.building_id != "" and m.slot >= 0 else "室内警戒" if m.building_id != "" else "坚守"
-	if not s.queue.is_empty():
+	# Recheck changing resources and floor capacity when each queued order starts.
+	while not s.queue.is_empty():
 		var next_order = s.queue.pop_front()
-		_execute_order(s, next_order)
+		var result=_execute_order(s,next_order)
+		if result.ok:
+			command_receipts.erase(s.id)
+			if s.order!="hold":break
+		else:
+			var reason=Commands.order_text(self,next_order)+"："+result.message
+			command_receipts[s.id]={"ok":false,"interrupted":true,"message":reason}
+			_message(s.name+"后续命令取消："+reason)
+			command_issued.emit({"ok":false,"execution_failure":true,"message":s.name+"："+reason})
 
 func _service(s: Dictionary, dt: float) -> void:
 	var b = building_by_id(s.target_building)
@@ -1274,6 +1295,7 @@ func from_save(data: Dictionary) -> bool:
 		seen_civilians[c.id]=true
 	for id in data.searched:
 		if not id is String or not data.searched[id] is bool:return false
+	command_receipts.clear()
 	civilians.assign(data.civilians.duplicate(true))
 	searched=data.searched.duplicate(true)
 	radio.clear()

@@ -84,7 +84,8 @@ func _gui_input(event: InputEvent):
 	if event.button_index == MOUSE_BUTTON_LEFT:
 		var unit = _member_at(event.position)
 		if not unit.is_empty():
-			controller.select_squad(unit.squad_id,event.shift_pressed)
+			if controller.has_method("focus_member") and not event.shift_pressed:controller.focus_member(unit.member.id,true)
+			else:controller.select_squad(unit.squad_id,event.shift_pressed)
 			queue_redraw()
 			return
 	if _floor_rect().has_point(event.position) and controller.has_method("order_interior_position"):
@@ -94,7 +95,7 @@ func _gui_input(event: InputEvent):
 			if item.action!="" and Rect2(item.pos-item.size/2,item.size).has_point(point):object_id=item.id
 		if object_id!="":
 			var result=controller.sim.issue_interaction(controller.selected_ids,object_id)
-			controller.hud.show_notice(result.get("message",""))
+			controller.command_feedback(result) if controller.has_method("command_feedback") else controller.hud.show_notice(result.get("message",""))
 		else:controller.order_interior_position(point)
 		queue_redraw()
 
@@ -103,7 +104,7 @@ func _get_tooltip(at_position: Vector2) -> String:
 	var unit = _member_at(at_position)
 	if not unit.is_empty():
 		var m = unit.member
-		return "%s · %s\n生命 %d/%d · 弹匣 %d/%d\n%s\n点击选择所属小队" % [m.get("name","队员"),m.get("rank_name","新兵"),m.hp,m.max_hp,m.get("ammo",0),m.get("max_ammo",0),m.get("task","")]
+		return "%s · %s\n生命 %d/%d · 弹匣 %d/%d\n%s\n点击定位并查看此人" % [m.get("name","队员"),m.get("rank_name","新兵"),m.hp,m.max_hp,m.get("ammo",0),m.get("max_ammo",0),m.get("task","")]
 	var point = screen_to_point(at_position)
 	if building.floors > 1 and layout.stair_void.has_point(point): return "楼梯 · 楼层调动会经过此处"
 	for item in layout.furniture:

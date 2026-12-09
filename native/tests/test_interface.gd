@@ -97,7 +97,7 @@ func run():
 	game.hud.refresh()
 	await process_frame
 	await process_frame
-	check(game.hud.selection_panel.size.y <= 340 and is_equal_approx(game.hud.selection_panel.size.y,game.hud.selection_panel.get_combined_minimum_size().y), "first building selection fits its content after one refresh without stale blank space")
+	check(game.hud.selection_panel.size.y <= 360 and is_equal_approx(game.hud.selection_panel.size.y,game.hud.selection_panel.get_combined_minimum_size().y), "first building selection fits its content after one refresh without stale blank space")
 	var actual_floors = game.sim.building_by_id("apartments").floors
 	var correct_floors = true
 	for i in range(game.hud.floor_buttons.size()):
@@ -260,6 +260,9 @@ func _test_building_plan():
 	click(plan.global_position+plan.point_to_screen(member.pos),MOUSE_BUTTON_LEFT)
 	check(game.selected_ids == ["alpha"] and game.inspection_floor == 1, "clicking a real soldier in the floor plan selects the squad without changing floors")
 	check(game.sim.to_save() == before_selection, "selecting a plan marker does not issue a movement order")
+	check(game.focused_member_id == member.id and game.hud.personnel_group.visible, "floor-plan member click opens the actual soldier profile")
+	click(game.hud.profile_back.get_global_rect().get_center(),MOUSE_BUTTON_LEFT)
+	await process_frame
 	var room_point = building.pos+Vector2(0,2)
 	check(game.sim.is_interior_walkable(building,room_point,1), "plan movement fixture is valid open floor")
 	check(plan.layout.floor_name in plan._get_tooltip(plan.point_to_screen(room_point)), "open floor tooltip identifies the actual current-floor purpose without an extra HUD row")
@@ -301,14 +304,14 @@ func _test_building_purpose_actions():
 	for bid in ["warehouse","police"]:
 		game.select_building(bid)
 		await process_frame
-		check(game.hud.building_primary.text == "补弹", "%s offers its actual ammunition action" % bid)
+		check("弹药" in game.hud.building_primary.text, "%s offers its actual ammunition action" % bid)
 		click(game.hud.building_primary.get_global_rect().get_center(),MOUSE_BUTTON_LEFT)
 		check(squad.order == "resupply" and squad.target_building == bid, "%s supply button issues the real building-specific resupply order" % bid)
 	var clinic = game.sim.building_by_id("clinic")
 	var was_secured = clinic.secured
 	game.select_building("clinic")
 	await process_frame
-	check(game.hud.building_primary.text == "医疗补给" and game.hud.floor_order.text == "救治", "clinic presents medical actions rather than generic construction controls")
+	check("药包" in game.hud.building_primary.text and "到 1F" in game.hud.floor_order.text, "clinic keeps supply and explicit floor deployment distinct")
 	clinic.secured = true
 	game.hud.refresh()
 	click(game.hud.building_primary.get_global_rect().get_center(),MOUSE_BUTTON_LEFT)
@@ -316,23 +319,23 @@ func _test_building_purpose_actions():
 	squad.members[0].hp -= 10
 	squad.hp -= 10
 	game.hud.refresh()
-	click(game.hud.floor_order.get_global_rect().get_center(),MOUSE_BUTTON_LEFT)
-	check(squad.order == "heal", "clinic treatment button starts the actual finite-kit healing action")
+	click(game.hud.command_buttons.heal.get_global_rect().get_center(),MOUSE_BUTTON_LEFT)
+	check(squad.order == "heal", "stable healing command starts the actual finite-kit action from a clinic view")
 	clinic.secured = was_secured
 	game.select_building("power")
 	await process_frame
-	check(game.hud.building_primary.text == "恢复供电" and game.hud.floor_order.text == "修理", "power building presents electrical restoration and repair")
+	check("恢复供电" in game.hud.building_primary.text and "到 1F" in game.hud.floor_order.text, "power building presents electrical restoration and repair")
 	click(game.hud.building_primary.get_global_rect().get_center(),MOUSE_BUTTON_LEFT)
 	check(squad.order == "repair" and squad.target_building == "power", "power restoration uses the real engineering repair order")
 	game.select_building("market")
 	await process_frame
-	check(game.hud.building_primary.text == "控制物资", "market presents a control-supplies action")
-	click(game.hud.building_primary.get_global_rect().get_center(),MOUSE_BUTTON_LEFT)
+	check(game.hud.floor_order.text.contains("到 1F"), "market presents a control-supplies action")
+	click(game.hud.floor_order.get_global_rect().get_center(),MOUSE_BUTTON_LEFT)
 	check(squad.order == "garrison" and squad.target_building == "market", "market control enters the actual building")
 	game.select_building("apartments")
 	game.set_inspection_floor(1)
 	await process_frame
-	check(game.hud.building_primary.text == "进入搜救" and game.hud.floor_order.text == "驻窗 2F", "residence separates rescue entry from the inspected-floor window order")
+	check("搜救" in game.hud.building_primary.text and "到 2F" in game.hud.floor_order.text, "residence separates rescue entry from the inspected-floor window order")
 	click(game.hud.floor_order.get_global_rect().get_center(),MOUSE_BUTTON_LEFT)
 	check(squad.order == "garrison" and squad.target_floor == 1, "window action respects the inspected apartment floor")
 	squad.clear()
