@@ -29,6 +29,7 @@ static func street_obstacles() -> Array[Dictionary]:
 		{"pos": Vector2(8,48.3), "size": Vector2(4.2,1.9)},
 		{"pos": Vector2(89,39.7), "size": Vector2(4.2,1.9)},
 		{"pos": Vector2(54.4,51.5), "size": Vector2(5,1.9)},
+		{"pos":Vector2(58.3,54.4),"size":Vector2(0.82,2.4)},
 		food_cart()]
 
 # Shared by movement, combat and the renderer. Coordinates are in world X/Z.

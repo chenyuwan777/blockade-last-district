@@ -139,6 +139,7 @@ func setup(buildings: Array):
 
 	_make_props()
 	_make_surface_patches()
+	preload("res://scripts/clinic_street.gd").build(self)
 	_make_skyline()
 	var ring_mesh = CylinderMesh.new()
 	ring_mesh.top_radius = 1.1
@@ -218,7 +219,7 @@ func _make_roads():
 				for zz in range(-12, 13, 3):
 					Assets.spawn(ground, "Sidewalk_NoCurb_3m", Vector3(cx + xx, 0.16, cz + zz))
 	# Two traffic lanes, broken centre markings and clear gaps through intersections.
-	var paint = mat("road_paint", Color("c2bda5"), 1.0)
+	var paint=ShaderMaterial.new();paint.shader=preload("res://assets/city/worn_road_paint.gdshader")
 	var yellow = mat("road_yellow", Color("b8a360"), 1.0)
 	for x in range(-12, 112, 4):
 		if absf(x - 32) < 7 or absf(x - 64) < 7: continue

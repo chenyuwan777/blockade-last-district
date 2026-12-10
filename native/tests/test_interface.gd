@@ -62,9 +62,11 @@ func run():
 	check(not game.hud.bottom_bar.get_global_rect().intersects(game.overlay.map_rect.grow(6)), "minimap does not overlap squad controls")
 	game.select_squad("alpha")
 	await process_frame
-	check(game.hud.command_row.visible and not game.hud.selection_panel.visible, "selecting a squad reveals commands without opening personnel details")
+	check(game.hud.command_row.visible and game.hud.selection_panel.visible and game.hud.personnel_group.visible, "selecting a squad opens its live personnel roster")
 	click(game.hud.details_button.get_global_rect().get_center(), MOUSE_BUTTON_LEFT)
-	check(game.hud.selection_panel.visible, "personnel details open only when requested")
+	check(not game.hud.selection_panel.visible, "personnel button can fold the live roster away")
+	click(game.hud.details_button.get_global_rect().get_center(), MOUSE_BUTTON_LEFT)
+	check(game.hud.selection_panel.visible, "personnel button reopens the live roster")
 	var paused_before = game.sim.paused
 	var pause_key = InputEventKey.new()
 	pause_key.keycode = KEY_SPACE
@@ -222,7 +224,7 @@ func _test_camera_controls():
 	game.hud.hide_help()
 	key(KEY_TAB)
 	game._update_camera(1.0)
-	check(game.camera_mode == "tactical" and game.camera.projection == Camera3D.PROJECTION_ORTHOGONAL, "Tab returns from close view to the tactical camera")
+	check(game.camera_mode == "tactical" and game.camera.projection == Camera3D.PROJECTION_PERSPECTIVE and is_equal_approx(game.camera.fov,32.0), "Tab returns from close view to the tactical camera")
 	check(game.sim.to_save() == before_camera, "the complete camera interaction preserves the simulation")
 	game.sim.issue(["alpha"], "hold")
 	check(game.overlay._route_segments(squad).is_empty(), "holding position removes the active route overlay")
@@ -345,7 +347,7 @@ func _test_progression_ui():
 	game.camera_home()
 	game.select_squad("alpha")
 	await process_frame
-	click(game.hud.details_button.get_global_rect().get_center(),MOUSE_BUTTON_LEFT)
+	check(game.hud.personnel_group.visible,"selecting a squad keeps progression roster available")
 	var squad = game.sim.squads[0]
 	var originals = squad.members.duplicate(true)
 	var top_height = game.hud.top_bar.size.y
@@ -354,24 +356,24 @@ func _test_progression_ui():
 		for field in ["xp","rank","rank_name","kills"]: member.erase(field)
 	game.hud.refresh()
 
-	check(game.hud.member_widgets[0].career.text == "新兵 · 经验 0 · 击杀 0", "legacy soldiers without progression fields display safe defaults")
-	check(not "老兵" in game.hud.squad_cards.alpha.title.text, "squad cards omit an empty veteran count")
+	check(game.hud.member_widgets[0].career.text.begins_with("新兵 · 弹匣") and "经验 0 · 击杀 0" in game.hud.member_widgets[0].career.tooltip_text, "legacy soldiers without progression fields display safe defaults")
+	check("老兵 0" in game.hud.squad_cards.alpha.title.tooltip_text, "squad cards omit an empty veteran count")
 	var member = squad.members[0]
 	member.merge({"xp":135,"rank":2,"rank_name":"老兵","kills":9},true)
 	squad.members[1].merge({"xp":null,"rank":null,"rank_name":null,"kills":null},true)
 	game.hud.refresh()
-	check(game.hud.member_widgets[0].career.text == "老兵 · 经验 135 · 击杀 9", "personnel details display real rank name experience and kills")
-	check(game.hud.member_widgets[0].health.text == "● 健康" and "生命" in game.hud.member_widgets[0].row.tooltip_text, "healthy personnel use a compact condition label with exact health in the tooltip")
-	check(game.hud.member_widgets[1].career.text == "新兵 · 经验 0 · 击杀 0", "null optional progression values remain safe to display")
-	check("老兵1" in game.hud.squad_cards.alpha.title.text, "squad cards count living promoted soldiers")
+	check(game.hud.member_widgets[0].career.text.begins_with("老兵 · 弹匣") and "经验 135 · 击杀 9" in game.hud.member_widgets[0].career.tooltip_text, "personnel details display real rank name experience and kills")
+	check(game.hud.member_widgets[0].health.text == "健康" and "生命" in game.hud.member_widgets[0].row.tooltip_text, "healthy personnel use a compact condition label with exact health in the tooltip")
+	check(game.hud.member_widgets[1].career.text.begins_with("新兵 · 弹匣") and "经验 0 · 击杀 0" in game.hud.member_widgets[1].career.tooltip_text, "null optional progression values remain safe to display")
+	check("老兵 1" in game.hud.squad_cards.alpha.title.tooltip_text, "squad cards count living promoted soldiers")
 	member.rank = 1
 	game.hud.refresh()
-	check(not "老兵" in game.hud.squad_cards.alpha.title.text, "rank-one soldiers are not mislabeled as veterans")
+	check("老兵 0" in game.hud.squad_cards.alpha.title.tooltip_text, "rank-one soldiers are not mislabeled as veterans")
 	member.rank = 2
 	check(game.hud.top_bar.size.y == top_height and game.hud.bottom_bar.size.y == bottom_height, "progression details do not enlarge persistent HUD strips")
 	member.hp = 0
 	game.hud.refresh()
-	check(not "老兵" in game.hud.squad_cards.alpha.title.text, "casualties are excluded from the active veteran count")
+	check("老兵 0" in game.hud.squad_cards.alpha.title.tooltip_text, "casualties are excluded from the active veteran count")
 	for i in range(squad.members.size()):
 		squad.members[i].clear()
 		squad.members[i].merge(originals[i],true)
@@ -416,6 +418,8 @@ func _test_scene_room_markers():
 	# Deliberately place an otherwise hittable world marker underneath the real top HUD.
 	window = _scene_marker("window_0")
 	var before_ui = game.sim.to_save()
+	# Continuous orbit preserves heading: explicitly face this fixture marker.
+	game.camera.look_at(window.world,Vector3.UP)
 	var hud_point = game.hud.top_bar.get_global_rect().get_center()
 	var depth = -game.camera.to_local(window.world).z
 	var projected_world = game.camera.project_position(hud_point,depth)

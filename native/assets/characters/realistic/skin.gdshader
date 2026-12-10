@@ -10,6 +10,11 @@ void fragment(){
  vec3 skin=texture(skin_color,UV).rgb*complexion.rgb;
  float oil=texture(skin_specular,UV).r;
  float pore=hash(floor(rest_position*3200.));
+ // Dirt collects unevenly on exposed skin; keep the photographic skin
+ // texture and its specular variation visible underneath.
+ float grime=hash(floor(rest_position*37.))*hash(floor(rest_position*91.));
+ float dirt=smoothstep(.42,.87,grime)*.14;
+ skin=mix(skin,vec3(.17,.145,.11),dirt);
  float aa=1.-smoothstep(.0006,.003,length(fwidth(rest_position)));
  ALBEDO=skin*(.98+pore*.035*aa);
  NORMAL_MAP=texture(skin_normal,UV).rgb;

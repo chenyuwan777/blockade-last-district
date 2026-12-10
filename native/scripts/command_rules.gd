@@ -1,6 +1,7 @@
 extends RefCounted
 # One read-only gate for buttons, shortcuts, queued orders and world clicks.
-const LABELS={"move":"移动","attack_move":"接敌","garrison":"驻防","room_move":"室内移动","retreat":"撤退","heal":"救治","resupply":"补给","repair":"修复","hold":"坚守","face":"观察","grenade":"手雷","interact":"搜索"}
+const Medicine = preload("res://scripts/field_medicine.gd")
+const LABELS={"move":"移动","attack_move":"接敌","garrison":"驻防","room_move":"室内移动","retreat":"撤退","heal":"自救","aid":"派医疗兵","resupply":"补给","repair":"修复","hold":"坚守","face":"观察","grenade":"手雷","interact":"搜索"}
 
 static func check(sim,s:Dictionary,order:Dictionary,target_known=true) -> Dictionary:
 	var kind=order.kind;var target:Vector2=order.target;var floor_index=int(order.get("floor",0))
@@ -14,7 +15,10 @@ static func check(sim,s:Dictionary,order:Dictionary,target_known=true) -> Dictio
 	elif kind=="heal":
 		if not alive.any(func(m):return m.hp<m.max_hp-0.1):reason="没有伤员"
 		elif s.medkits<=0:reason="随身医疗包耗尽，需先补给"
-		elif s.order=="heal":reason="正在救治"
+		elif s.order in ["heal", "aid"]:reason="正在救治"
+		elif Medicine.own_patient(sim,s).is_empty():reason="请等待伤员到达楼梯平台或完成已有救治"
+	elif kind=="aid":
+		reason=Medicine.check(sim,s,order.get("patient_id","")).message
 	elif kind=="grenade":
 		if sim.phase!="combat":reason="行动开始后才能投掷"
 		elif s.grenades<=0:reason="手雷已用完"
@@ -52,16 +56,19 @@ static func availability(sim,ids:Array,kind:String,target=Vector2.ZERO,bid="",le
 		if result.ok:
 			accepted.append(s.id)
 			if kind=="heal":
-				wounded+=sim._living(s).filter(func(m):return m.hp<m.max_hp-0.1).size();costs+=1
+				wounded+=1;costs+=1
 		else:rejected.append("%s：%s"%[s.name,result.message])
 	var hint="；".join(rejected)
 	if ids.is_empty():hint="请先选择小队（1–4）"
-	elif kind=="heal" and not accepted.is_empty():hint="救治 %d 名伤员 · 消耗 %d 个随身医疗包%s"%[wounded,costs,"\n"+hint if hint!="" else ""]
+	elif kind=="heal" and not accepted.is_empty():hint="优先自救 %d 名伤员 · 消耗 %d 个随身医疗包%s"%[wounded,costs,"\n"+hint if hint!="" else ""]
 	return {"ok":not accepted.is_empty(),"message":hint,"accepted":accepted,"rejected":rejected,"wounded":wounded,"cost":costs}
 
 static func order_text(sim,order:Dictionary) -> String:
 	var b=sim.building_by_id(order.get("building_id",""))
 	var title=LABELS.get(order.kind,order.kind)
+	if order.kind == "aid":
+		var patient=sim.member_by_id(order.get("patient_id",""))
+		return title+" · "+patient.get("name","伤员")
 	if not b.is_empty():return "%s · %s %dF"%[title,b.name,int(order.get("floor",0))+1]
 	if order.kind in ["move","attack_move","face","grenade"]:return "%s · 街道 %d,%d"%[title,order.target.x,order.target.y]
 	return title
@@ -79,7 +86,9 @@ static func presentation(sim,s:Dictionary) -> Dictionary:
 		var arrived=alive.filter(func(m):return m.building_id==s.target_building and m.floor==s.target_floor and m.path.is_empty()).size()
 		action="%s %s%dF · %d/%d"%["正在上楼" if stairs>0 else "前往",b.get("name",""),s.target_floor+1,arrived,alive.size()]
 	elif s.order in ["move","attack_move","retreat"]:action="%s → %d,%d"%[LABELS[s.order],s.target.x,s.target.y]
-	elif s.order=="heal":action="救治中 · %.1f秒"%maxf(0,s.action_timer)
+	elif s.order in ["heal","aid"]:
+		action=s.status
+		if s.get("medical_job",{}).get("stage","") in ["treat","recover"]:action+=" · %.1f秒"%maxf(0,s.action_timer)
 	elif s.order=="hold" and s.building_id!="":
 		var windows=alive.filter(func(m):return m.slot>=0 and m.path.is_empty()).size()
 		action="%d 人已驻窗"%windows if windows>0 else "室内警戒"

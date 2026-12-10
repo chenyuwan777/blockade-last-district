@@ -77,7 +77,7 @@ func test_controller():
 	game._process(0.05)
 	check(game.first_command_saved and game.save_store.load_operation("action",first_id).data.checkpoint,"first complete command batch creates a milestone")
 	check(game.new_operation("trial"),"independent trial can be entered from an active action")
-	check(game.operation_kind=="trial" and game.sim.squads[0].members[3].hp==55,"trial has its own wounded exercise fixture")
+	check(game.operation_kind=="trial" and game.sim.squads[0].members[3].hp==100 and game.sim.mission.has("escort"),"trial starts its own actual escort with healthy four-person squads")
 	var trial_id=game.operation_id
 	game.sim.squads[0].members[3].hp=42;game.sim._update_totals(game.sim.squads[0]);game.save_game(false)
 	game.open_operation_menu();await process_frame;await process_frame
@@ -89,4 +89,10 @@ func test_controller():
 	game.save_store.fail_before_publish=true
 	check(not game.new_operation("action") and game.operation_id==current_id and game.sim.to_save()==current,"a failed switch preserves the active action")
 	game.save_store.fail_before_publish=false
+	# Exercise the actual player restart branch against the same isolated store.
+	game.review_mode=false
+	game.restart_mission()
+	check(game.operation_kind=="trial" and game.operation_id!=trial_id and game.sim.mission.has("escort") and game.sim.squads.all(func(s):return s.members.all(func(m):return m.hp==m.max_hp)),"replaying a trial creates another healthy escort instead of switching to the full action")
+	check(game.save_store.load_operation("trial",trial_id).data.sim.squads[0].members[3].hp==42,"replaying does not overwrite the previous wounded trial")
+	game.review_mode=true
 	game.queue_free();await process_frame;await process_frame

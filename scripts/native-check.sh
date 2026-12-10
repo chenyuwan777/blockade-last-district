@@ -20,7 +20,7 @@ if grep -Eq 'SCRIPT ERROR:|Parse Error:|ERROR:' "$check_log.import"; then
 fi
 rm -f "$check_log.import"
 
-for suite in test_simulation test_interface test_lifecycle test_operations test_command_feedback test_command_ui test_audio test_street_life test_field_art; do
+for suite in test_simulation test_interface test_lifecycle test_operations test_command_feedback test_command_ui test_audio test_street_life test_field_art test_escort test_camera_tracks test_field_medicine test_escort_ui; do
   "$godot_bin" --headless --audio-driver Dummy --path "$project_root/native" --script "res://tests/$suite.gd" --log-file "$check_log" 2>&1 | tee "$check_log.test"
   if grep -Eq 'SCRIPT ERROR:|Parse Error:|ERROR:' "$check_log.test"; then
     exit 1

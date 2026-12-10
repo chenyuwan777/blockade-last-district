@@ -5,8 +5,13 @@ var map_rect = Rect2(14, 600, 160, 112)
 var font = SystemFont.new()
 var map_input: Control
 var map_dragging = false
+var ground_route
+var route_clock=0.0
 
 func _ready():
+	ground_route=preload("res://scripts/ground_route.gd").new()
+	ground_route.controller=controller
+	controller.add_child.call_deferred(ground_route)
 	font.font_names = PackedStringArray(["PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Arial"])
 	z_index = 50
 	map_input = Control.new()
@@ -43,6 +48,7 @@ func _map_gui_input(event: InputEvent):
 		if event.pressed:
 			controller.dragging = false
 			controller.pan_drag = false
+			controller.orbit_drag = false
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			map_dragging = event.pressed and _map_inner().has_point(event.position + map_input.position)
 			if map_dragging:
@@ -100,9 +106,6 @@ func _draw():
 		draw_circle(inner.position+e.pos*scale2,1.6,Color("ce8572"))
 	var center = inner.position+Vector2(controller.camera_center.x,controller.camera_center.z)*scale2
 	draw_rect(Rect2(center-Vector2(22,16),Vector2(44,32)),Color("bfc3b7"),false,1)
-	for s in controller.sim.squads:
-		for segment in _route_segments(s):
-			draw_dashed_line(segment[0],segment[1],Color(0.73,0.72,0.66,0.52),1.1,5.0,true,true)
 	if controller.dragging and controller.drag_start.distance_to(controller.drag_position)>12:
 		var rect=Rect2(controller.drag_start,controller.drag_position-controller.drag_start).abs()
 		draw_rect(rect,Color(0.85,0.71,0.47,0.1))
@@ -121,36 +124,38 @@ func _draw():
 		draw_string(font,pos+Vector2(-4,-2),str(marker.number),HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("d9b678"))
 		draw_rect(Rect2(pos+Vector2(-10,2),Vector2(20*marker.health,2)),Color("93af8e"))
 
-func _route_segments(squad: Dictionary) -> Array:
-	var segments: Array = []
-	if controller.get("camera_mode") == "close" or squad.id not in controller.selected_ids or squad.hp <= 0:
-		return segments
-	if squad.get("order", "hold") not in ["move","attack_move","garrison","room_move","retreat","repair","resupply"]:
-		return segments
-	var member = {}
+func _route_path(squad: Dictionary) -> Array:
+	if controller.get("camera_mode")=="close" or squad.id not in controller.selected_ids or squad.hp<=0:return []
+	var member={}
 	for candidate in squad.get("members",[]):
-		if candidate.hp > 0 and not candidate.get("path",[]).is_empty():
-			member = candidate
+		if candidate.hp>0 and not candidate.get("path",[]).is_empty():
+			member=candidate
 			break
-	if member.is_empty(): return segments
-	var route = member.path
-	var elevations = member.get("path_heights",[])
-	var points: Array[Vector3] = [_route_point(member.pos,float(member.get("elevation",0)))]
-	for i in range(route.size()):
-		points.append(_route_point(route[i],float(elevations[i]) if i < elevations.size() else float(member.get("elevation",0))))
+	if member.is_empty():return []
+	var points:Array=[_route_point(member.pos,float(member.get("elevation",0)))]
+	var elevations=member.get("path_heights",[])
+	for i in range(member.path.size()):
+		points.append(_route_point(member.path[i],float(elevations[i]) if i<elevations.size() else float(member.get("elevation",0))))
+	return points
+
+func _route_segments(squad: Dictionary) -> Array:
+	# Projection query retained for picking/review; rendering uses depth-tested soles.
+	var segments:Array=[]
+	var points=_route_path(squad)
 	for i in range(points.size()-1):
-		var camera = controller.camera
-		# Never project through the camera plane: perspective points there diverge.
-		if camera.is_position_behind(points[i]) or camera.is_position_behind(points[i+1]): continue
-		var a = camera.unproject_position(points[i])
-		var b = camera.unproject_position(points[i+1])
-		if not a.is_finite() or not b.is_finite(): continue
-		if a.distance_to(b) > get_viewport_rect().size.length()*2: continue
-		segments.append(PackedVector2Array([a,b]))
+		var camera=controller.camera
+		if camera.is_position_behind(points[i]) or camera.is_position_behind(points[i+1]):continue
+		var a=camera.unproject_position(points[i]);var b=camera.unproject_position(points[i+1])
+		if a.is_finite() and b.is_finite() and a.distance_to(b)<get_viewport_rect().size.length()*2:segments.append(PackedVector2Array([a,b]))
 	return segments
 
 func _route_point(point: Vector2, elevation: float) -> Vector3:
-	var surface = 0.18
+	# Imported asphalt is at -0.01 m; pavement slabs top out at +0.16 m.
+	# Use their actual surfaces rather than the old screen-overlay lift.
+	var surface=-0.006
+	for x in [16.0,48.0,80.0]:
+		for z in [23.0,65.0]:
+			if Rect2(Vector2(x-13.5,z-13.5),Vector2(27,27)).has_point(point):surface=0.166
 	for building in controller.sim.buildings:
 		if Rect2(building.pos-building.size/2,building.size).has_point(point):
 			surface = 0.53
@@ -185,5 +190,15 @@ func _panel():
 	s.set_corner_radius_all(2)
 	return s
 
-func _process(_delta):
-	if controller!=null and controller.command_mode!="":queue_redraw()
+func _process(delta):
+	if controller==null:return
+	if controller.command_mode!="":queue_redraw()
+	if not is_instance_valid(ground_route) or ground_route.multimesh==null:return
+	var enabled=not controller.in_menu and controller.camera_mode!="close" and not controller.hud.modal_open
+	ground_route.visible=enabled
+	route_clock+=delta
+	if route_clock<0.1:return
+	route_clock=0.0
+	var paths:Array=[]
+	for squad in controller.sim.squads:paths.append(_route_path(squad))
+	ground_route.update_paths(paths,enabled)

@@ -43,6 +43,13 @@ var close_pitch = 0.22
 var close_goal_pitch = 0.22
 var follow_member_id = ""
 var camera_transition = 0.0
+var camera_view_blend = 0.0
+var camera_blend_from = 0.0
+var camera_blend_goal = 0.0
+var camera_blend_elapsed = 1.0
+var tactical_pitch = 0.762
+var tactical_goal_pitch = 0.762
+var orbit_drag = false
 var drag_start = Vector2.ZERO
 var dragging = false
 var pan_drag = false
@@ -72,7 +79,7 @@ func _ready():
 	add_child(city)
 	city.setup(sim.buildings)
 	camera = Camera3D.new()
-	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	camera.near = 0.1
 	camera.far = 420
 	camera.current = true
@@ -171,23 +178,37 @@ func _update_camera(dt):
 			camera_target += (right * axis.x + down * axis.y).normalized() * dt * (close_distance if camera_mode=="close" else camera_size*0.65)
 			camera_target.x = clampf(camera_target.x, 8, 88)
 			camera_target.z = clampf(camera_target.z, 5, 83)
-	camera_center = camera_center.lerp(camera_target, minf(1, dt * 7))
-	camera_size = lerpf(camera_size, camera_goal_size, minf(1, dt * 9))
-	camera_angle = lerp_angle(camera_angle, camera_goal_angle, minf(1, dt * 7))
+	# One perspective lens throughout: changing projection type caused a one-frame
+	# scale jump even while the position was still interpolating.
+	var gain = 1.0 if dt >= 0.5 else 1.0-exp(-7.0*dt)
+	camera_center = camera_center.lerp(camera_target,gain)
+	camera_size = lerpf(camera_size,camera_goal_size,gain)
+	camera_angle = lerp_angle(camera_angle,camera_goal_angle,gain)
+	close_distance = lerpf(close_distance,close_goal_distance,gain)
+	close_pitch = lerpf(close_pitch,close_goal_pitch,gain)
+	tactical_pitch=lerpf(tactical_pitch,tactical_goal_pitch,gain)
+	var view_goal=1.0 if camera_mode=="close" else 0.0
+	if view_goal!=camera_blend_goal:
+		camera_blend_from=camera_view_blend
+		camera_blend_goal=view_goal
+		camera_blend_elapsed=0.0
+	camera_blend_elapsed=minf(0.85,camera_blend_elapsed+dt)
+	camera_view_blend=lerpf(camera_blend_from,camera_blend_goal,smoothstep(0.0,0.85,camera_blend_elapsed))
+	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	camera.size = camera_size
-	if camera_mode=="close":
-		camera.projection=Camera3D.PROJECTION_PERSPECTIVE
-		camera.fov=56
-		close_distance=lerpf(close_distance,close_goal_distance,minf(1,dt*10))
-		close_pitch=lerpf(close_pitch,close_goal_pitch,minf(1,dt*9))
-		var offset=Vector3(sin(camera_angle)*cos(close_pitch),sin(close_pitch),cos(camera_angle)*cos(close_pitch))*close_distance
-		var destination=_camera_clear_position(camera_center,camera_center+offset)
-		camera.position=camera.position.lerp(destination,minf(1,dt*9)) if camera_transition>0 else destination
-		camera_transition=maxf(0,camera_transition-dt)
-	else:
-		camera.projection=Camera3D.PROJECTION_ORTHOGONAL
-		camera.position = camera_center + Vector3(sin(camera_angle) * 88, 84, cos(camera_angle) * 88)
-	camera.look_at(camera_center, Vector3.UP)
+	camera.fov = lerpf(32.0,56.0,camera_view_blend)
+	var tactical_distance = camera_size/(2.0*tan(deg_to_rad(32.0)*0.5))
+	# Log distance keeps apparent zoom speed even from a city block to a person.
+	var distance = exp(lerpf(log(tactical_distance),log(close_distance),camera_view_blend))
+	var pitch = lerpf(tactical_pitch,close_pitch,camera_view_blend)
+	var offset = Vector3(sin(camera_angle)*cos(pitch),sin(pitch),cos(camera_angle)*cos(pitch))*distance
+	var destination = camera_center+offset
+	if camera_view_blend>0.65:
+		var clear = _camera_clear_position(camera_center,destination)
+		destination = destination.lerp(clear,smoothstep(0.65,1.0,camera_view_blend))
+	camera.position=destination
+	camera.look_at(camera_center,Vector3.UP)
+	camera_transition=maxf(0.0,camera_transition-dt)
 	if is_instance_valid(city):city.update_view_lighting(camera_mode=="close")
 
 func _followed_member() -> Dictionary:
@@ -212,9 +233,10 @@ func toggle_camera_mode():
 		camera_mode="close"
 		camera_transition=0.7
 		follow_selected_soldier()
-		hud.show_notice("近景：中键拖动旋转，滚轮拉近。WASD 自由平移，C 跟随队员，Tab 返回战术视角。",6)
+		hud.show_notice("近景：双指平移／捏合缩放；Shift＋双指或 Option＋拖动旋转。C 跟随，Tab 返回。",6)
 	else:
 		camera_mode="tactical"
+		camera_transition=0.7
 		follow_member_id=""
 		camera_target.y=inspection_floor*3.4 if inspect_interior else 0
 		hud.show_notice("战术视角：右键下令；Tab 可再次贴近观察。",3)
@@ -222,14 +244,41 @@ func toggle_camera_mode():
 
 func follow_selected_soldier():
 	if selected_ids.is_empty(): selected_ids.assign(["alpha"])
+	var chosen = {}
 	for squad in sim.squads:
 		if squad.id not in selected_ids: continue
 		for member in squad.members:
-			if member.hp<=0: continue
-			follow_member_id=member.id
-			camera_target=Vector3(member.pos.x,member.get("elevation",0)+1.35,member.pos.y)
-			camera_goal_angle=member.heading+PI+0.55
-			return
+			if member.hp<=0:continue
+			if chosen.is_empty():chosen=member
+			# A personnel-row focus survives Tab out and Tab back in.
+			if member.id==focused_member_id:
+				chosen=member
+				break
+		if not chosen.is_empty() and chosen.id==focused_member_id:break
+	if not chosen.is_empty():
+		follow_member_id=chosen.id
+		focused_member_id=chosen.id
+		camera_target=Vector3(chosen.pos.x,chosen.get("elevation",0)+1.35,chosen.pos.y)
+		# Keep the player's orbit heading instead of spinning around every Tab.
+
+func _pan_camera(delta: Vector2):
+	follow_member_id=""
+	var right=Vector3(cos(camera_angle),0,-sin(camera_angle))
+	var down=Vector3(sin(camera_angle),0,cos(camera_angle))
+	var span=close_distance*1.2 if camera_mode=="close" else camera_size
+	camera_target-=(right*delta.x+down*delta.y*1.3)*span/maxf(1,get_viewport().get_visible_rect().size.y)
+	camera_target.x=clampf(camera_target.x,1,95)
+	camera_target.z=clampf(camera_target.z,1,87)
+
+func _zoom_camera(factor: float):
+	if not is_finite(factor) or factor<=0:return
+	if camera_mode=="close":close_goal_distance=clampf(close_goal_distance/factor,1.4,28)
+	else:camera_goal_size=clampf(camera_goal_size/factor,20,110)
+
+func _orbit_camera(delta: Vector2):
+	camera_goal_angle-=delta.x*0.008
+	if camera_mode=="close":close_goal_pitch=clampf(close_goal_pitch+delta.y*0.005,-0.05,1.1)
+	else:tactical_goal_pitch=clampf(tactical_goal_pitch+delta.y*0.003,0.55,1.2)
 
 func _update_actors(dt):
 	for s in sim.squads:
@@ -345,6 +394,17 @@ func _update_effects(dt):
 		combat_audio.configure(sound_enabled,sound_level,in_menu or sim.paused or sim.phase in ["victory","defeat"])
 		combat_audio.play_events(sound_events,camera,camera_center,camera_mode=="close",_audio_building())
 
+func _input(event):
+	# Release is observed even over a Control that consumes GUI mouse events.
+	# Only an already-active orbit/pan is captured; normal UI clicks are untouched.
+	if event is InputEventMouseButton and not event.pressed:
+		if event.button_index==MOUSE_BUTTON_LEFT and orbit_drag:
+			orbit_drag=false;dragging=false
+			get_viewport().set_input_as_handled()
+		elif event.button_index==MOUSE_BUTTON_MIDDLE and pan_drag:
+			pan_drag=false
+			get_viewport().set_input_as_handled()
+
 func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F10:
 		toggle_sound();return
@@ -387,17 +447,29 @@ func _unhandled_input(event):
 		elif event.keycode == KEY_F12: _screenshot()
 	if hud.modal_open:
 		return
+	if event is InputEventMagnifyGesture:
+		dragging=false
+		_zoom_camera(event.factor)
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventPanGesture:
+		dragging=false
+		# Godot reports trackpad delta in wheel-like units, not mouse pixels.
+		if event.shift_pressed or event.alt_pressed:_orbit_camera(event.delta*9.0)
+		else:_pan_camera(event.delta*18.0)
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
-			if camera_mode=="close": close_goal_distance=maxf(1.4,close_goal_distance*0.86)
-			else: camera_goal_size = maxf(20, camera_goal_size * 0.88)
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
-			if camera_mode=="close": close_goal_distance=minf(28,close_goal_distance*1.16)
-			else: camera_goal_size = minf(110, camera_goal_size * 1.13)
+		if event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN] and event.pressed:
+			_zoom_camera(pow(1.13,(1.0 if event.button_index==MOUSE_BUTTON_WHEEL_UP else -1.0)*maxf(0.01,event.factor)))
 		elif event.button_index == MOUSE_BUTTON_MIDDLE:
 			pan_drag = event.pressed
 		elif event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed:
+			if event.pressed and event.alt_pressed:
+				orbit_drag=true;dragging=false
+			elif not event.pressed and orbit_drag:
+				orbit_drag=false;dragging=false
+			elif event.pressed:
 				drag_start = event.position
 				drag_position = event.position
 				dragging = true
@@ -413,14 +485,10 @@ func _unhandled_input(event):
 			_click(event.position, true, event.shift_pressed)
 	if event is InputEventMouseMotion:
 		drag_position = event.position
-		if pan_drag:
-			if camera_mode=="close":
-				camera_goal_angle-=event.relative.x*0.008
-				close_goal_pitch=clampf(close_goal_pitch+event.relative.y*0.005,-0.05,1.1)
-			else:
-				var right = Vector3(cos(camera_angle), 0, -sin(camera_angle))
-				var down = Vector3(sin(camera_angle), 0, cos(camera_angle))
-				camera_target -= (right * event.relative.x + down * event.relative.y * 1.3) * camera_size / get_viewport().get_visible_rect().size.y
+		if orbit_drag:_orbit_camera(event.relative)
+		elif pan_drag:
+			if camera_mode=="close":_orbit_camera(event.relative)
+			else:_pan_camera(event.relative)
 		if dragging: overlay.queue_redraw()
 
 func ground_point(screen: Vector2) -> Vector2:
@@ -535,6 +603,7 @@ func select_squad(id, add = false):
 		selected_building = ""
 	command_mode = ""
 	if camera_mode=="close": follow_selected_soldier()
+	hud.reveal_squad()
 	hud.refresh()
 
 func focus_squad(id):
@@ -669,7 +738,7 @@ func start_mission():
 func restart_mission():
 	if is_instance_valid(combat_audio):combat_audio.stop_all()
 	if not review_mode:
-		new_operation("action");return
+		new_operation("trial" if operation_kind=="trial" else "action");return
 	for v in soldiers.values(): v.queue_free()
 	for v in infected.values(): v.queue_free()
 	for v in civilians.values(): v.queue_free()
@@ -686,6 +755,8 @@ func restart_mission():
 	hud.refresh()
 
 func camera_home():
+	orbit_drag=false;pan_drag=false;dragging=false
+	tactical_goal_pitch=0.762
 	camera_mode="tactical"
 	follow_member_id=""
 	inspect_interior = false
@@ -731,14 +802,15 @@ func new_operation(kind:String)->bool:
 	if active_operation and not save_game(false,"切换行动"):return false
 	var candidate=Simulation.new()
 	if kind=="trial":
-		candidate.squads[0].members[3].hp=55.0
-		candidate._update_totals(candidate.squads[0])
+		preload("res://scripts/escort_scenario.gd").setup(candidate)
 	var result=save_store.create(kind,{"sim":candidate.to_save(),"camera":Vector3(48,0,44),"zoom":66.0,"angle":0.55,"first_command_saved":false})
 	if not result.ok:
 		operation_menu.show_error(result.message);return false
 	if not _install_operation(result.data):return false
 	selected_ids.assign(["alpha"])
-	hud.show_notice("指挥演练：步兵组有一名伤员。H 救治；G 选择建筑；Shift 追加命令。" if kind=="trial" else "行动已建立。先安排小队和楼层，再开始行动。",7)
+	if kind=="trial":
+		camera_target=Vector3(48,0,49);camera_goal_size=36
+	hud.show_notice("护送样段：四队各 4 人。带诊所 3 名居民到中央路口，90 秒后接应。选中队伍查看动作与伤员；空格暂停下令。" if kind=="trial" else "行动已建立。先安排小队和楼层，再开始行动。",7)
 	hud.refresh();return true
 
 func resume_operation(kind:String,id:String,previous=false)->bool:
@@ -899,3 +971,8 @@ func _screenshot():
 	var path = "user://blockade-screenshot.png"
 	get_viewport().get_texture().get_image().save_png(path)
 	hud.show_notice("截图已保存到 " + ProjectSettings.globalize_path(path), 6)
+
+func call_medic(patient_id:String):
+	var result=sim.issue_aid(["charlie"],patient_id,false)
+	command_feedback(result)
+	hud.refresh()

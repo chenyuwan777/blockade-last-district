@@ -155,7 +155,8 @@ func _two_hand_aim():
 	flash.position=Vector3(0.10,1.32,0.84)
 
 func pose(data: Dictionary,dt: float,selected=false,paused=false):
-	_interaction="Search" if data.get("interacting",false) else "Reload" if data.get("reload",0)>0 else ""
+	var aid=str(data.get("medical_pose",""))
+	_interaction="Duck" if aid in ["kneel","wounded"] else "Search" if aid=="pack" or data.get("interacting",false) else "Reload" if data.get("reload",0)>0 else ""
 	super.pose(data,dt,selected,paused)
 	if not is_infected and not civilian and not _dying:
 		weapon.visible=not data.get("interacting",false)

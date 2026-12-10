@@ -38,7 +38,7 @@ func update(dt,paused):
 	var phase=fmod(a.clock+variant*.371,3.9+variant*.13)
 	var blink=sin(phase/.16*PI) if phase<.16 else 0.0
 	focus=lerpf(focus,1.0 if a._attack_grace>0 else .15,minf(1.,dt*8.))
-	pain=lerpf(pain,clampf(a._hit_time*3.,0.,.85),minf(1.,dt*14.))
+	pain=lerpf(pain,maxf(0.34 if a.medical_pose=="wounded" else 0.0,clampf(a._hit_time*3.,0.,.85)),minf(1.,dt*14.))
 	for face in faces:
 		face.set_blend_shape_value(0,.94 if a._dying else minf(1.,blink+pain*.35))
 		face.set_blend_shape_value(1,.94 if a._dying else minf(1.,blink+pain*.35))

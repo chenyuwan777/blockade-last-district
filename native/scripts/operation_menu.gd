@@ -28,8 +28,8 @@ func setup(owner_controller):
 	var controls=HBoxContainer.new();controls.add_theme_constant_override("separation",12);column.add_child(controls)
 	resume_button=_button("返回现场",func():controller.close_operation_menu());controls.add_child(resume_button)
 	new_button=_button("新行动",func():controller.new_operation("action"));controls.add_child(new_button)
-	trial_button=_button("试玩样段",func():controller.new_operation("trial"));controls.add_child(trial_button)
-	trial_button.tooltip_text="独立指挥演练：含一名伤员，可练习救治、楼层部署与命令队列。不会覆盖正式行动。"
+	trial_button=_button("诊所护送 · 2 分钟",func():controller.new_operation("trial"));controls.add_child(trial_button)
+	trial_button.tooltip_text="独立护送样段：四队各 4 人，接应 3 名诊所居民；可用医疗组跨队救治。不会覆盖正式行动。"
 	message=_label("",13,Color("d9b678"));message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;column.add_child(message)
 	scroll=ScrollContainer.new();scroll.custom_minimum_size.y=320;scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;column.add_child(scroll)
 	rows=VBoxContainer.new();rows.size_flags_horizontal=Control.SIZE_EXPAND_FILL;rows.add_theme_constant_override("separation",12);scroll.add_child(rows)

@@ -347,7 +347,7 @@ func pose(data: Dictionary, dt: float, selected = false, paused = false):
 		clip = "Run_Attack" if _melee_time > 0 and moving else "Idle_Attack" if _melee_time > 0 else "Run_Arms" if moving and role == "runner" else "Walk" if moving else "Idle"
 	elif reloading:
 		clip = "Idle"
-	elif tending:
+	elif tending and not moving:
 		clip = "Duck"
 	elif moving:
 		clip = "Run_Shoot" if firing else "Run_Gun" if _motion_speed > 2.8 else "Walk"

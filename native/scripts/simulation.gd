@@ -3,8 +3,10 @@ class_name SiegeSimulation
 
 signal command_issued(result: Dictionary)
 const Commands=preload("res://scripts/command_rules.gd")
+const Medicine = preload("res://scripts/field_medicine.gd")
 var command_receipts: Dictionary = {}
 
+const Escort=preload("res://scripts/escort_scenario.gd")
 const StreetLife = preload("res://scripts/street_life.gd")
 const City = preload("res://scripts/world_data.gd")
 const WORLD_SIZE = Vector2(96.0, 88.0)
@@ -112,7 +114,7 @@ func start() -> void:
 	if phase != "preparation":
 		return
 	phase = "combat"
-	_message("警报拉响。尸群将从城外进入；中央路口将在 8 分钟后开放撤离。")
+	_message("护送开始。步枪组接应诊所居民；点中央路口下达移动，火力组掩护街口。" if mission.has("escort") else "警报拉响。尸群将从城外进入；中央路口将在 8 分钟后开放撤离。")
 
 func _message(text: String) -> void:
 	log.push_front(text)
@@ -258,6 +260,25 @@ func _occupied_slots(bid: String, except_squad: String, floor_index: int = 0) ->
 func issue(ids: Array, kind: String, target: Vector2 = Vector2.ZERO, building_id: String = "", append: bool = false) -> Dictionary:
 	return _issue_order(ids, kind, target, building_id, append, 0)
 
+func member_by_id(id: String) -> Dictionary:
+	return Medicine.member(self, id)
+
+func squad_for_member(id: String) -> Dictionary:
+	return Medicine.owner(self, id)
+
+func issue_aid(ids: Array, patient_id: String, append: bool = false) -> Dictionary:
+	var patient = member_by_id(patient_id)
+	return _issue_order(ids, "aid", patient.get("pos", Vector2.ZERO), patient.get("building_id", ""), append, int(patient.get("floor", 0)), patient_id)
+
+func aid_availability(ids: Array, patient_id: String) -> Dictionary:
+	var accepted = []; var rejected = []; var messages = []
+	for squad in squads:
+		if squad.id not in ids: continue
+		var result = Commands.check(self, squad, {"kind": "aid", "target": Vector2.ZERO, "building_id": "", "patient_id": patient_id})
+		if result.ok: accepted.append(squad.id)
+		else: rejected.append(squad.id); messages.append(squad.name + "：" + result.message)
+	return {"ok": not accepted.is_empty(), "accepted": accepted, "rejected": rejected, "message": "；".join(messages) if not ids.is_empty() else "请先选择医疗组"}
+
 func issue_floor(ids: Array, building_id: String, floor_index: int, append: bool = false) -> Dictionary:
 	return _issue_order(ids, "garrison", Vector2.ZERO, building_id, append, floor_index)
 
@@ -286,11 +307,12 @@ func cancel_queued(id:String,index:int) -> Dictionary:
 		return result
 	return {"ok":false,"message":"小队不存在。"}
 
-func _issue_order(ids: Array, kind: String, target: Vector2, building_id: String, append: bool, floor_index: int) -> Dictionary:
+func _issue_order(ids: Array, kind: String, target: Vector2, building_id: String, append: bool, floor_index: int, patient_id: String = "") -> Dictionary:
 	var accepted=[];var rejected=[];var details=[]
 	for s in squads:
 		if s.id not in ids:continue
 		var order={"kind":kind,"target":target,"building_id":building_id,"floor":floor_index}
+		if kind == "aid": order.patient_id = patient_id
 		var result=Commands.check(self,s,order)
 		var queued=append and s.order!="hold"
 		if result.ok:
@@ -324,6 +346,7 @@ func _execute_order(s: Dictionary, order: Dictionary) -> Dictionary:
 		return {"ok": false, "message": "目标超出城区。"}
 	if kind == "grenade":
 		return _grenade(s, target)
+	if kind != "grenade": Medicine.interrupt_for_order(self, s)
 	if kind == "face":
 		if target.distance_squared_to(s.pos) < 0.01:
 			return {"ok": false, "message": "请指定与小队位置不同的观察目标。"}
@@ -337,18 +360,8 @@ func _execute_order(s: Dictionary, order: Dictionary) -> Dictionary:
 		for m in _living(s):
 			m.heading = s.heading
 		return {"ok": true, "message": "调整观察方向。"}
-	if kind == "heal":
-		if s.medkits <= 0:
-			return {"ok": false, "message": "随身医疗包耗尽。前往医疗站补给。"}
-		if s.hp >= s.max_hp - 0.1:
-			return {"ok": false, "message": "该队没有伤员。"}
-		_stop_members(s)
-		s.order = kind
-		s.action_timer = 2.5
-		s.status = "救治伤员"
-		_speak(s,"heal")
-		for m in _living(s): m.task = "治疗"
-		return {"ok": true, "message": "开始救治。"}
+	if kind in ["heal", "aid"]:
+		return Medicine.begin(self, s, order.get("patient_id", ""), kind)
 	if kind == "hold":
 		_stop_members(s)
 		s.order = "hold"
@@ -643,13 +656,15 @@ func tick(dt: float) -> void:
 	if phase == "combat":
 		time += dt
 		mission.progress = minf(1.0, time / mission.evac_time)
+		if mission.has("escort"):Escort.queue_threats(self)
 		_spawn_logic(dt)
 	for b in buildings:
 		b.attack_flash = maxf(0.0, b.attack_flash - dt)
 	for s in squads:
 		_tick_squad(s, dt)
 	_tick_buildings(dt)
-	StreetLife.tick(self,dt)
+	if mission.has("escort"):Escort.civilians_tick(self,dt)
+	else:StreetLife.tick(self,dt)
 	if phase == "combat":
 		_tick_enemies(dt)
 		_remove_dead()
@@ -659,6 +674,7 @@ func _tick_squad(s: Dictionary, dt: float) -> void:
 	s.grenade_cooldown = maxf(0, s.grenade_cooldown - dt)
 	var alive = _living(s)
 	if alive.is_empty():
+		Medicine.cancel(self, s, "医疗组全员失联")
 		s.status = "全员失联"
 		_depart_building(s)
 		_update_totals(s)
@@ -677,27 +693,15 @@ func _tick_squad(s: Dictionary, dt: float) -> void:
 				m.task = "移动" if not m.path.is_empty() else "窗位驻防" if m.building_id != "" else "坚守"
 		var target_enemy = _soldier_target(m)
 		var engage_stop: bool = s.order == "attack_move" and not target_enemy.is_empty()
-		if not m.path.is_empty() and m.entry_delay <= 0 and not engage_stop:
+		if not m.path.is_empty() and m.entry_delay <= 0 and not engage_stop and not Medicine.busy(m):
 			_move_member(m, s, dt)
 		if not m.path.is_empty():
 			all_arrived = false
-		if phase == "combat" and s.order != "heal" and not m.get("interacting",false):
+		if phase == "combat" and not Medicine.busy(m) and not m.get("interacting",false):
 			_soldier_fire(m, s, target_enemy)
 	_update_totals(s)
-	if s.order == "heal":
-		s.action_timer -= dt
-		if s.action_timer <= 0:
-			s.medkits -= 1
-			var restored_health = 0.0
-			for m in alive:
-				var old_hp: float = m.hp
-				m.hp = minf(m.max_hp, m.hp + (50.0 if s.role == "medic" else 35.0))
-				restored_health += m.hp - old_hp
-				effects.append({"type": "heal", "from": m.pos, "to": m.pos, "life": 1.2, "max_life": 1.2, "from_elevation": m.elevation, "to_elevation": m.elevation})
-			if restored_health > 0:
-				for m in alive: _award_xp(m, minf(4.0, restored_health / 12.0))
-			_complete_order(s)
-			_update_totals(s)
+	if s.order in ["heal", "aid"]:
+		Medicine.tick(self, s, dt)
 	elif all_arrived and s.order != "hold":
 		if s.order=="interact":
 			_service_object(s,dt)
@@ -716,7 +720,8 @@ func _move_member(m: Dictionary, s: Dictionary, dt: float) -> void:
 	var goal_height: float = m.path_heights[0] if not m.path_heights.is_empty() else m.elevation
 	var vertical: float = goal_height - m.elevation
 	var distance: float = Vector3(delta.x, vertical, delta.y).length()
-	var step_length: float = m.speed * dt * _surface_speed(m) * (1.25 if s.order == "retreat" else 1.0)
+	var march_speed:float=Escort.march_speed(self,s,m) if mission.has("escort") else m.speed
+	var step_length: float = march_speed * dt * _surface_speed(m) * (1.25 if s.order == "retreat" else 1.0)
 	if absf(vertical) > 0.03:
 		step_length *= 0.58
 	if distance <= maxf(step_length, 0.08):
@@ -727,7 +732,7 @@ func _move_member(m: Dictionary, s: Dictionary, dt: float) -> void:
 	else:
 		m.heading = atan2(delta.x, delta.y)
 		var direction: Vector2 = delta.normalized()
-		if m.building_id == "" and not s.order in ["garrison", "room_move", "interact"]:
+		if m.building_id == "" and not s.order in ["garrison", "room_move", "interact", "aid"]:
 			var separation = Vector2.ZERO
 			for other_s in squads:
 				for other in other_s.members:
@@ -738,7 +743,7 @@ func _move_member(m: Dictionary, s: Dictionary, dt: float) -> void:
 		var next: Vector2 = m.pos + direction * step_length * delta.length() / maxf(distance, 0.001)
 		# Static geometry is authoritative. Only an explicit enter/exit trail may cross a wall.
 		var indoors: bool = m.building_id != "" or _inside_any(m.pos)
-		if s.order in ["garrison", "room_move", "interact"] or indoors or is_walkable(next):
+		if s.order in ["garrison", "room_move", "interact", "aid"] or indoors or is_walkable(next):
 			m.pos = next
 			m.elevation += vertical / distance * step_length
 		else:
@@ -992,7 +997,7 @@ func _tick_buildings(dt: float) -> void:
 			_message(b.name + "的库存已转入公共补给。")
 
 func _spawn_logic(dt: float) -> void:
-	if time >= _wave_at and time < mission.evac_time:
+	if not mission.has("escort") and time >= _wave_at and time < mission.evac_time:
 		wave += 1
 		_wave_at += 46.0
 		var count: int = 10 + wave * 3
@@ -1181,6 +1186,8 @@ func _remove_dead() -> void:
 		_update_totals(s)
 
 func _check_mission() -> void:
+	if mission.has("escort"):
+		Escort.check_mission(self);return
 	var alive: int = 0
 	var at_evac: int = 0
 	for s in squads:
@@ -1244,7 +1251,7 @@ func from_save(data: Dictionary) -> bool:
 		return false
 	if data.squads.size() != 4 or data.buildings.size() != 7 or not data.get("phase", "") in ["preparation", "combat", "victory", "defeat"]:
 		return false
-	var valid_orders = ["move", "attack_move", "garrison", "room_move", "retreat", "heal", "resupply", "repair", "hold", "face", "grenade", "interact"]
+	var valid_orders = ["move", "attack_move", "garrison", "room_move", "retreat", "heal", "resupply", "repair", "hold", "face", "grenade", "interact", "aid"]
 	var squad_ids = ["alpha", "bravo", "charlie", "delta"]
 	var building_ids = ["police", "warehouse", "apartments", "market", "clinic", "power", "laundry"]
 	for i in range(4):
@@ -1295,6 +1302,8 @@ func from_save(data: Dictionary) -> bool:
 		seen_civilians[c.id]=true
 	for id in data.searched:
 		if not id is String or not data.searched[id] is bool:return false
+	if not Escort.validate(data):return false
+	if not Medicine.validate_save(self, data): return false
 	command_receipts.clear()
 	civilians.assign(data.civilians.duplicate(true))
 	searched=data.searched.duplicate(true)
@@ -1302,6 +1311,7 @@ func from_save(data: Dictionary) -> bool:
 	squads.assign(data.squads.duplicate(true))
 	for squad in squads:
 		for member in squad.members: _apply_rank(member)
+	Medicine.restore_pose(self)
 	buildings.assign(data.buildings.duplicate(true))
 	enemies.assign(data.get("enemies", []).duplicate(true))
 	resources = data.resources.duplicate(true)

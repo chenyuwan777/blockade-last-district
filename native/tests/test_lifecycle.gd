@@ -137,4 +137,4 @@ func _test_rebuild_and_restart():
 	game._update_camera(1.0)
 	game._update_effects(0.0)
 	check(game.soldiers.size() == 16 and game.soldiers.values().all(func(node): return node.is_inside_tree()), "the next update recreates exactly sixteen current soldier actors")
-	check(game.camera.projection == Camera3D.PROJECTION_ORTHOGONAL and game.effect_meshes.is_empty() and _city_count() == 1, "the restarted frame remains tactical with one clean city and no stale effects")
+	check(game.camera.projection == Camera3D.PROJECTION_PERSPECTIVE and is_equal_approx(game.camera.fov,32.0) and game.effect_meshes.is_empty() and _city_count() == 1, "the restarted frame remains tactical with one clean city and no stale effects")

@@ -5,8 +5,9 @@ const Commands=preload("res://scripts/command_rules.gd")
 const CommandButton=preload("res://scripts/command_button.gd")
 const BuildingPlan = preload("res://scripts/building_plan.gd")
 const City = preload("res://scripts/world_data.gd")
+const HazardBadge = preload("res://scripts/field_hazard_badge.gd")
 
-# Persistent controls; the battlefield stays visible until the player asks for details.
+# The selected team opens a live field roster; wider operation data stays folded.
 const WHITE = Color("e5e2d8")
 const MUTED = Color("9caaa9")
 const AMBER = Color("d9b678")
@@ -65,6 +66,11 @@ var member_title: Label
 var member_list: VBoxContainer
 var member_widgets = {}
 var resource_labels = {}
+var threat_label: Label
+var district_label: Label
+var hazard_badge: Control
+var triage_group: VBoxContainer
+var triage_rows: VBoxContainer
 var phase_label: Label
 var clock_label: Label
 var pause_button: Button
@@ -129,7 +135,7 @@ func _style(fill = PANEL, border = Color.TRANSPARENT, padding = 8):
 	box.bg_color = fill
 	box.border_color = border
 	box.set_border_width_all(0 if border == Color.TRANSPARENT else 1)
-	box.set_corner_radius_all(2)
+	box.set_corner_radius_all(0)
 	box.content_margin_left = padding
 	box.content_margin_right = padding
 	box.content_margin_top = padding
@@ -216,22 +222,33 @@ func _build_ui():
 func _build_top():
 	top_bar = PanelContainer.new()
 	ui_root.add_child(top_bar)
-	top_bar.add_theme_stylebox_override("panel", _style(Color(0.055, 0.065, 0.07, 0.96), Color.TRANSPARENT, 9))
+	var top_style = _style(Color(0.055,0.065,0.065,0.88),Color.TRANSPARENT,7)
+	top_style.border_width_bottom = 1
+	top_style.border_color = Color("5b6054")
+	top_bar.add_theme_stylebox_override("panel",top_style)
 	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
+	row.add_theme_constant_override("separation",10)
 	top_bar.add_child(row)
-	row.add_child(_label("河港 · 第七区", 17))
-	phase_label = _label("部署阶段", 12, MUTED)
+	hazard_badge = HazardBadge.new()
+	row.add_child(hazard_badge)
+	var district = VBoxContainer.new()
+	district.add_theme_constant_override("separation",0)
+	row.add_child(district)
+	district_label = _label("封控线 / 第七区",13,WHITE)
+	district.add_child(district_label)
+	threat_label = _label("近域未接敌",10,MUTED)
+	district.add_child(threat_label)
+	phase_label = _label("部署阶段",11,MUTED)
 	row.add_child(phase_label)
 	camera_button = _button("战术视角", func(): _call("toggle_camera_mode"); refresh(), "Tab 切换视角 · C 跟随所选队员")
 	camera_button.add_theme_font_size_override("font_size", 12)
 	row.add_child(camera_button)
 	row.add_child(_spacer())
 	for key in ["ammo", "medicine", "parts", "power"]:
-		var label = _label("", 13, MUTED)
+		var label = _label("", 12, MUTED)
 		row.add_child(label)
 		resource_labels[key] = label
-	clock_label = _label("00:00", 17, WHITE)
+	clock_label = _label("00:00", 15, WHITE)
 	row.add_child(clock_label)
 	pause_button = _button("暂停", func(): _call("toggle_pause"), "空格：暂停时可以下达命令")
 	row.add_child(pause_button)
@@ -270,7 +287,12 @@ func _build_top():
 func _build_tasks():
 	task_toggle = _button("行动目标", func(): _tasks_open = not _tasks_open; task_panel.visible = _tasks_open)
 	ui_root.add_child(task_toggle)
-	task_toggle.add_theme_stylebox_override("normal", _style(Color(0.07, 0.085, 0.09, 0.84), Color.TRANSPARENT, 7))
+	var objective_style = _style(Color(0.07,0.085,0.09,0.84),Color.TRANSPARENT,7)
+	objective_style.border_width_left = 2
+	objective_style.border_color = AMBER
+	task_toggle.add_theme_stylebox_override("normal",objective_style)
+	task_toggle.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	task_toggle.add_theme_font_size_override("font_size",12)
 	start_button = _button("开始行动", _mission_button)
 	start_button.add_theme_color_override("font_color", AMBER)
 	ui_root.add_child(start_button)
@@ -286,7 +308,7 @@ func _build_tasks():
 	mission_bar = _bar(AMBER)
 	task_column.add_child(mission_bar)
 	var destinations=HBoxContainer.new();destinations.add_theme_constant_override("separation",4);task_column.add_child(destinations)
-	for item in [["apartments","公寓搜救"],["power","变电站"],["evac","撤离路口"]]:
+	for item in [["apartments","公寓搜救"],["power","变电站"],["clinic","诊所接应"],["evac","撤离路口"]]:
 		var destination=_button(item[1],func():_call("focus_objective",[item[0]]))
 		destination.add_theme_font_size_override("font_size",12)
 		destinations.add_child(destination);objective_buttons[item[0]]=destination
@@ -395,7 +417,7 @@ func _build_selection():
 	interior_button = _button("外观",func(): _call("toggle_interior"); refresh(),"切换楼层剖面 / 建筑外观")
 	_compact_control(interior_button)
 	header.add_child(interior_button)
-	var close = _button("×",func(): _selection_collapsed = true; refresh(),"收起楼内指挥")
+	var close = _button("×",func(): _selection_collapsed = true; refresh(),"收起当前指挥卡")
 	_compact_control(close)
 	header.add_child(close)
 	building_group = VBoxContainer.new()
@@ -438,13 +460,17 @@ func _build_selection():
 	personnel_group.add_child(member_title)
 	var scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	personnel_group.add_child(scroll)
 	member_list = VBoxContainer.new()
 	member_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	member_list.add_theme_constant_override("separation",12)
+	member_list.add_theme_constant_override("separation",5)
 	scroll.add_child(member_list)
+	triage_group = VBoxContainer.new()
+	triage_group.add_theme_constant_override("separation",4)
+	member_list.add_child(triage_group)
+	triage_group.hide()
 	selection_reopen = _button("楼内 ‹",func(): _selection_collapsed = false; refresh())
 	ui_root.add_child(selection_reopen)
 	selection_panel.hide()
@@ -481,7 +507,7 @@ func _layout():
 	phase_label.visible = size.x >= 1180
 	resource_labels.parts.visible=size.x>=1100
 	top_bar.position = Vector2.ZERO
-	top_bar.size = Vector2(size.x, 52)
+	top_bar.size = Vector2(size.x, 48)
 	task_toggle.position = Vector2(16, 64)
 	task_toggle.size = Vector2(342, 32)
 	start_button.position = Vector2(366, 64)
@@ -534,6 +560,19 @@ func refresh():
 	resource_labels.parts.text = "零件 %d" % resources.get("parts",0)
 	resource_labels.power.text = "已供电" if resources.get("power",false) else "电力中断"
 	resource_labels.power.add_theme_color_override("font_color", GREEN if resources.get("power",false) else MUTED)
+	var nearby=0
+	for enemy in _items("enemies"):
+		if enemy.hp<=0:continue
+		var close=false
+		for squad in _items("squads"):
+			for member in squad.members:
+				if member.hp>0 and member.pos.distance_to(enemy.pos)<24:close=true;break
+			if close:break
+		if close:nearby+=1
+	hazard_badge.contacts=nearby
+	threat_label.text="近域感染者 %d"%nearby if nearby>0 else "近域未接敌"
+	threat_label.add_theme_color_override("font_color",RED if nearby>0 else MUTED)
+	district_label.tooltip_text="河港第七区 · 近域指距存活队员 24 米内的感染者"
 	var mission = _value(simulation, "mission", {})
 	var remaining = maxi(0, int(ceil(float(mission.get("evac_time",480))-elapsed)))
 	task_toggle.text = "%s 救援 %d/%d　·　撤离 %02d:%02d" % ["▾" if _tasks_open else "▸", mission.get("rescued",0),mission.get("target",12),remaining/60,remaining%60]
@@ -550,6 +589,21 @@ func refresh():
 			if at_evac>0:arrived.append("%s%d人"%[squad.name,at_evac])
 			if inside>0:upstairs.append("%s%d人"%[squad.name,inside])
 		evacuation_label.text+="\n已到路口："+("、".join(arrived) if not arrived.is_empty() else "无人")+"\n尚在楼内："+("、".join(upstairs) if not upstairs.is_empty() else "无人")
+	var escort=mission.get("escort",{})
+	objective_buttons.apartments.visible=escort.is_empty()
+	objective_buttons.power.visible=escort.is_empty()
+	objective_buttons.clinic.visible=not escort.is_empty()
+	objective_buttons.evac.text="中央接应点" if not escort.is_empty() else "撤离路口"
+	if not escort.is_empty():
+		remaining=maxi(0,int(ceil(float(escort.get("limit",120))-float(escort.get("elapsed",0)))))
+		task_toggle.text="%s 护送 %d/%d　·　%02d:%02d"%["▾" if _tasks_open else "▸",escort.get("delivered",0),escort.get("total",3),remaining/60,remaining%60]
+		var waiting=0
+		for c in _items("civilians"):
+			if c.hp>0 and c.pos.distance_to(Vector2(48,44))<=2.2:waiting+=1
+		var stage={"rendezvous":"等待步枪组接应","escort":"带居民穿过街口","hold":"守住集合点","complete":"护送完成","failed":"护送中止"}.get(escort.get("stage",""),"护送中")
+		mission_detail.text="%s · %s\n路口等候 %d 人 · 已接应 %d/%d 人"%[escort.get("route_label","诊所 → 中央路口"),stage,waiting,escort.get("delivered",0),escort.get("total",3)]
+		var pickup=maxi(0,ceili(float(escort.get("ready_at",90))-float(escort.get("elapsed",0))))
+		evacuation_label.text=("接应车队 %d 秒后抵达。"%pickup if pickup>0 else "接应窗口已开放。")+"步枪组放慢脚步照看居民；点伤员旁的呼叫医疗可派医疗兵接近救治。"
 	mission_bar.max_value = 1
 	mission_bar.value = mission.get("progress",0)
 	start_button.visible = phase != "combat"
@@ -585,8 +639,8 @@ func _refresh_squads():
 				count += 1
 				if _progress_value(member,"rank") >= 2: veterans += 1
 		var info=Commands.presentation(simulation,squad)
-		card.title.text="%d %s · %d人"%[card.index+1,squad.name.get_slice(" · ",0),count]
-		if veterans>0:card.title.text+=" · 老兵%d"%veterans
+		card.title.text="%d %s  %d/%d"%[card.index+1,_role(squad.role).replace("小队", ""),count,squad.members.size()]
+		card.title.tooltip_text="存活 %d / 编制 %d · 老兵 %d"%[count,squad.members.size(),veterans]
 		card.location.text=info.location
 		card.state.text=info.action
 		card.state.add_theme_color_override("font_color",RED if simulation.command_receipts.get(squad.id,{}).get("interrupted",false) else MUTED)
@@ -594,7 +648,7 @@ func _refresh_squads():
 		card.event.text=info.event
 		card.event.tooltip_text=info.event+" · 点击定位并查看此人"
 		card.event_member=info.event_member
-		card.button.tooltip_text="%s\n%s\n弹药 %d · 后续命令 %d\n双击定位 · Shift 多选"%[info.location,info.action,squad.ammo,squad.queue.size()]
+		card.button.tooltip_text="%s · 存活 %d / 编制 %d\n%s · %s\n弹药 %d · 后续命令 %d\n点击查看队员动作 · 双击定位 · Shift 多选"%[squad.name,count,squad.members.size(),info.location,info.action,squad.ammo,squad.queue.size()]
 		card.hp.max_value = maxf(1,squad.get("max_hp",1))
 		card.hp.value = squad.get("hp",0)
 		var style = _style(Color("3d3e32") if ids.has(squad.id) else Color("222b2d"), Color.TRANSPARENT, 5)
@@ -634,11 +688,12 @@ func _refresh_selection():
 	if signature != _last_selection:
 		_last_selection = signature
 		_selection_collapsed = false
-		_details_open = false
+		_details_open = not ids.is_empty() and bid == ""
 	if ids.is_empty(): _details_open = false
 	var wants_panel = bid != "" or (_details_open and not ids.is_empty())
 	selection_panel.visible = wants_panel and not _selection_collapsed
 	selection_reopen.visible = wants_panel and _selection_collapsed
+	selection_reopen.text = "人员 ‹" if bid == "" else "楼内 ‹"
 	if not wants_panel: return
 	var building = _find(_items("buildings"),bid)
 	var show_building = not building.is_empty() and not _details_open
@@ -646,7 +701,7 @@ func _refresh_selection():
 	personnel_group.visible = not show_building
 	interior_button.visible = show_building
 	profile_back.visible = _details_open and not building.is_empty()
-	_selection_height = 340 if show_building else 360
+	_selection_height = 340 if show_building else 378
 	if show_building:
 		var floor_index = clampi(int(_value(controller,"inspection_floor",0)),0,int(building.floors)-1)
 		selected_title.text = "%s %dF"%[building.name,floor_index+1]
@@ -673,8 +728,8 @@ func _refresh_selection():
 	var rows = []
 	var selected = _find(_items("squads"),ids[0]) if not ids.is_empty() else {}
 	if selected.is_empty(): return
-	selected_title.text = _role(selected.role) if ids.size() == 1 else "%d 支小队" % ids.size()
-	selected_stats.text = "医疗包 %d · 手雷 %d" % [selected.get("medkits",0),selected.get("grenades",0)]
+	selected_title.text = selected.name.get_slice(" · ",0) if ids.size() == 1 else "%d 支小队" % ids.size()
+	selected_stats.text = "%s · 药包 %d · 手雷 %d" % [_role(selected.role),selected.get("medkits",0),selected.get("grenades",0)]
 	for squad in _items("squads"):
 		if ids.has(squad.id):
 			for member in squad.members: rows.append({"member":member,"squad":_role(squad.role)})
@@ -683,8 +738,17 @@ func _refresh_selection():
 		var ap=0 if am.hp>0 and am.hp<am.max_hp else 1 if am.hp>0 and am.ammo<am.max_ammo/3.0 else 2 if am.hp>0 else 3
 		var bp=0 if bm.hp>0 and bm.hp<bm.max_hp else 1 if bm.hp>0 and bm.ammo<bm.max_ammo/3.0 else 2 if bm.hp>0 else 3
 		return ap<bp if ap!=bp else am.id<bm.id)
-	member_title.text = "人员 · %d 人" % rows.size()
+	var living = rows.filter(func(row):return row.member.hp > 0).size()
+	var wounded = rows.filter(func(row):return row.member.hp > 0 and row.member.hp < row.member.max_hp).size()
+	member_title.text = "存活 %d/%d　伤员 %d" % [living,rows.size(),wounded]
 	_refresh_members(rows)
+	_refresh_triage(selected)
+
+func reveal_squad():
+	# Re-selecting a folded team is an explicit request to inspect that team.
+	if str(_value(controller,"selected_building",""))=="" and not _ids().is_empty():
+		_selection_collapsed=false
+		_details_open=true
 
 func _refresh_building_actions(building:Dictionary,floor_index:int):
 	_primary_kind="resupply" if building.type in ["clinic","warehouse","police"] else "repair" if building.type=="power" else "garrison"
@@ -722,41 +786,120 @@ func _refresh_members(rows):
 			child.queue_free()
 		member_widgets.clear()
 		for i in range(rows.size()):
+			var card = PanelContainer.new()
+			member_list.add_child(card)
 			var column = VBoxContainer.new()
-			column.add_theme_constant_override("separation",3)
-			member_list.add_child(column)
+			column.add_theme_constant_override("separation",1)
+			card.add_child(column)
 			var heading = HBoxContainer.new()
 			column.add_child(heading)
 			var title = _button("",func():_call("focus_member",[rows[i].member.id]))
 			title.clip_text=true
+			title.custom_minimum_size.y=21
 			title.add_theme_font_size_override("font_size",13)
 			title.add_theme_stylebox_override("normal",_style(Color.TRANSPARENT,Color.TRANSPARENT,0))
 			title.alignment=HORIZONTAL_ALIGNMENT_LEFT
 			title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			heading.add_child(title)
-			var health = _label("",11)
+			var health = _label("",10)
 			heading.add_child(health)
-			var detail = _label("",12,MUTED,true)
-			var career = _label("",11,MUTED,true)
+			var detail = _label("",12,MUTED)
+			detail.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 			column.add_child(detail)
-			column.add_child(career)
-			member_widgets[i] = {"title":title,"health":health,"detail":detail,"career":career,"row":column}
+			var equipment = HBoxContainer.new()
+			column.add_child(equipment)
+			var career = _label("",10,MUTED)
+			career.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+			career.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+			equipment.add_child(career)
+			var aid = _button("呼叫医疗",func():_call("call_medic",[rows[i].member.id]);refresh())
+			_compact_control(aid)
+			aid.custom_minimum_size.y=19
+			aid.add_theme_font_size_override("font_size",10)
+			equipment.add_child(aid)
+			member_widgets[i] = {"title":title,"health":health,"detail":detail,"career":career,"row":card,"aid":aid}
+		triage_group = VBoxContainer.new()
+		triage_group.add_theme_constant_override("separation",4)
+		member_list.add_child(triage_group)
+		triage_group.hide()
 	for i in range(rows.size()):
 		var m = rows[i].member
 		var widget = member_widgets[i]
 		var location = "%dF" % (int(m.get("floor",0))+1) if m.get("building_id","") != "" else "街道"
-		widget.title.text = ("▸ " if m.id==_value(controller,"focused_member_id","") else "")+"%s · %s" % [m.get("name","队员"),location]
+		var focused = m.id==_value(controller,"focused_member_id","")
+		widget.title.text = ("▸ " if focused else "")+"%s · %s" % [m.get("name","队员"),location]
 		var health = float(m.hp)/maxf(1,float(m.max_hp))
-		widget.health.text = "× 阵亡" if m.hp <= 0 else "● 健康" if health >= 0.99 else "● 轻伤" if health >= 0.65 else "● 重伤" if health >= 0.35 else "● 危急"
-		widget.health.add_theme_color_override("font_color",GREEN if health >= 0.99 else AMBER if health >= 0.65 else RED)
-		widget.detail.text = "弹匣 %d/%d · %s" % [m.get("ammo",0),m.get("max_ammo",0),m.get("task","待命")]
-		widget.row.tooltip_text = "%s\n生命 %d/%d · 弹匣 %d/%d · 备弹 %d" % [m.get("name","队员"),m.hp,m.max_hp,m.get("ammo",0),m.get("max_ammo",0),m.get("reserve",0)]
+		var color = GREEN if health >= 0.99 else AMBER if health >= 0.65 else RED
+		widget.health.text = "阵亡" if m.hp <= 0 else "健康" if health >= 0.99 else "轻伤" if health >= 0.65 else "重伤" if health >= 0.35 else "危急"
+		widget.health.add_theme_color_override("font_color",color)
+		widget.detail.text = _member_action(m)
+		widget.detail.add_theme_color_override("font_color",WHITE if focused or m.get("medical_pose","")!="" else MUTED)
+		widget.row.tooltip_text = "%s\n生命 %d/%d · 弹匣 %d/%d · 备弹 %d\n%s" % [m.get("name","队员"),m.hp,m.max_hp,m.get("ammo",0),m.get("max_ammo",0),m.get("reserve",0),widget.detail.text]
+		var style = _style(Color(0.15,0.17,0.16,0.8) if focused else Color(0.11,0.13,0.13,0.76),Color.TRANSPARENT,4)
+		style.border_width_left = 2
+		style.border_color = color if m.hp<m.max_hp else AMBER if focused else Color("47524a")
+		widget.row.add_theme_stylebox_override("panel",style)
 		var rank = clampi(_progress_value(m,"rank"),0,3)
 		var rank_name = m.get("rank_name","")
 		if not rank_name is String or rank_name.is_empty(): rank_name = ["新兵","熟练","老兵","精英"][rank]
-		widget.career.text = "%s · 经验 %d · 击杀 %d" % [rank_name,_progress_value(m,"xp"),_progress_value(m,"kills")]
+		widget.career.text = "%s · 弹匣 %d/%d" % [rank_name,m.get("ammo",0),m.get("max_ammo",0)]
+		widget.career.tooltip_text = "经验 %d · 击杀 %d · 备弹 %d"%[_progress_value(m,"xp"),_progress_value(m,"kills"),m.get("reserve",0)]
 		widget.career.add_theme_color_override("font_color",AMBER if rank > 0 else MUTED)
+		widget.aid.visible = m.hp>0 and m.hp<m.max_hp
+		if widget.aid.visible:
+			var available=simulation.aid_availability(["charlie"],m.id) if simulation.has_method("aid_availability") else {"ok":false,"message":"医疗兵尚未就绪"}
+			widget.aid.disabled=not available.ok
+			widget.aid.tooltip_text=available.message if not available.ok else "医疗组派人前来救治 %s；其余队员保持当前任务。"%m.get("name","伤员")
+
+func _member_action(member:Dictionary) -> String:
+	if member.hp<=0:return "失去生命体征"
+	var pose=str(member.get("medical_pose",""))
+	var task=str(member.get("task","待命"))
+	if pose!="":
+		var progress=clampf(float(member.get("medical_progress",0)),0,1)
+		if pose=="kneel":return "蹲姿救治 · %d%%"%roundi(progress*100)
+		if pose=="pack":return "收拢药包，准备归队"
+		if pose=="wounded":return "压住伤口 · "+task
+		if pose=="approach":return task
+	if float(member.get("reload",0))>0:return "更换弹匣 · %.1f 秒"%member.reload
+	if float(member.get("attack_flash",0))>0:return "肩射开火 · 压制感染者"
+	if not member.get("path",[]).is_empty():
+		if task=="楼梯移动":return "沿楼梯转移 → %dF"%(int(member.get("target_floor",0))+1)
+		return task+" · 保持队形"
+	if member.get("interacting",false):return task
+	return task
+
+func _refresh_triage(selected:Dictionary):
+	if not is_instance_valid(triage_group):return
+	var casualties=[]
+	if selected.role=="medic":
+		for squad in _items("squads"):
+			if squad.id==selected.id:continue
+			for member in squad.members:
+				if member.hp>0 and member.hp<member.max_hp:casualties.append({"member":member,"squad":squad})
+	triage_group.visible=not casualties.is_empty()
+	member_list.move_child(triage_group,0 if triage_group.visible else member_list.get_child_count()-1)
+	var signature=""
+	for casualty in casualties:signature+=casualty.member.id+","
+	if triage_group.get_meta("casualties","uninitialized")!=signature:
+		triage_group.set_meta("casualties",signature)
+		for child in triage_group.get_children():triage_group.remove_child(child);child.queue_free()
+		if casualties.is_empty():return
+		triage_group.add_child(_label("其他小队 · 请求救治",11,AMBER))
+		for casualty in casualties:
+			var id=casualty.member.id
+			var button=_button("",func():_call("call_medic",[id]);refresh())
+			_compact_control(button)
+			button.alignment=HORIZONTAL_ALIGNMENT_LEFT
+			triage_group.add_child(button)
+	for i in range(casualties.size()):
+		var casualty=casualties[i]
+		var button=triage_group.get_child(i+1)
+		button.text="救治 %s · %s"%[casualty.member.name,_role(casualty.squad.role)]
+		var available=simulation.aid_availability([selected.id],casualty.member.id) if simulation.has_method("aid_availability") else {"ok":false,"message":"医疗兵尚未就绪"}
+		button.disabled=not available.ok
+		button.tooltip_text=available.message if not available.ok else "派一名医疗兵接近此人，其余医疗队员保持警戒。"
 
 func _progress_value(member: Dictionary, field: String) -> int:
 	var value = member.get(field,0)
@@ -808,7 +951,7 @@ func _build_help():
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(scroll)
-	scroll.add_child(_label("调动小队\n左键选队，1–4 快速切换；Shift 多选，左键拖框选择多队。双击队卡定位。右键街道移动，右键建筑驻防；Shift 下令追加行动队列。\n\n街区与楼层\nTab 或顶部视角按钮切换战术总览与近景，C 跟随所选队员。近景中键旋转，WASD 平移，滚轮拉近或拉远。战术视角中键拖动、Q/E 旋转，Home 返回全景。小地图左键定位，右键下令。\n\n建筑内部\n点击建筑后用楼层按钮或 PageUp/PageDown 查看内部。右侧平面图读取真实房间：点队员选队，点空地安排本层站位；剖面中也能右键空地调动。驻窗命令会沿楼梯前往所看楼层，搜救、补弹、医疗与供电按钮随建筑用途变化。查看楼层不会自动调兵。\n\n战术命令\nM 移动、X 推进、G 驻防，随后点击目标。H 救治、B 补给、R 撤退。选队后下方显示固守、修复、手雷和人员详情。空格暂停时仍可下令。F 切换建筑剖面，Esc 取消命令。\n\n老兵与地形\n击杀、消耗物资完成医疗或修理可积累经验；30/90/180 经验逐级晋升，提升伤害并加快装填。碎石与积水降低移动速度，室内路径会避开家具和楼梯井。\n\n撤离\n救出至少 12 名居民并恢复变电站供电。8 分钟后撤离窗口开放 60 秒，至少 4 名队员抵达中央路口；不足 4 人存活时需要全部到达。楼内撤离需经过楼梯与入口。",15,WHITE,true))
+	scroll.add_child(_label("调动小队\n左键选队，1–4 快速切换；Shift 多选，左键拖框选择多队。双击队卡定位。右键街道移动，右键建筑驻防；Shift 下令追加行动队列。\n\n街区与楼层\nTab 或顶部视角按钮切换战术总览与近景，C 跟随所选队员。触控板双指平移、捏合缩放，Shift＋双指拖动旋转；也可 Alt＋左键拖动旋转。WASD 平移，滚轮缩放，Q/E 旋转，Home 返回全景。小地图左键定位，右键下令。\n\n建筑内部\n点击建筑后用楼层按钮或 PageUp/PageDown 查看内部。右侧平面图读取真实房间：点队员选队，点空地安排本层站位；剖面中也能右键空地调动。驻窗命令会沿楼梯前往所看楼层，搜救、补弹、医疗与供电按钮随建筑用途变化。查看楼层不会自动调兵。\n\n战术命令\nM 移动、X 推进、G 驻防，随后点击目标。H 救治、B 补给、R 撤退。选队后右侧显示具名队员与实时动作；伤员行的「呼叫医疗」会派医疗兵接近救治，其余队员继续原任务。下方保留固守、修复与手雷。空格暂停时仍可下令。F 切换建筑剖面，Esc 取消命令。\n\n老兵与地形\n击杀、消耗物资完成医疗或修理可积累经验；30/90/180 经验逐级晋升，提升伤害并加快装填。碎石与积水降低移动速度，室内路径会避开家具和楼梯井。\n\n诊所护送样段\n四队各四人健康开局，步枪队接应诊所门口三名居民并带到中央路口。队伍配合居民放慢脚步；90 秒后接应开始，120 秒窗口关闭。点伤员行的呼叫医疗可跨队救治；H 原地自救会停下本队。\n\n正式行动撤离\n救出至少 12 名居民并恢复变电站供电。8 分钟后撤离窗口开放 60 秒，至少 4 名队员抵达中央路口；不足 4 人存活时需要全部到达。楼内撤离需经过楼梯与入口。",15,WHITE,true))
 	column.add_child(_label("F5 保存 · F9 行动档案 · F10 静音 · 菜单 → 声音调音量 · F1 帮助",13,MUTED))
 	column.add_child(_button("返回行动",hide_help))
 
@@ -855,7 +998,7 @@ func _show_results(phase):
 	for squad in _items("squads"):
 		for m in squad.members:
 			if m.hp > 0: living += 1
-	result_title.text = "撤离完成" if phase == "victory" else "防线失守"
+	result_title.text = ("护送完成" if phase=="victory" else "护送中止") if mission.has("escort") else ("撤离完成" if phase == "victory" else "防线失守")
 	result_summary.text = str(mission.get("result","行动结束"))
 	result_stats.text = "获救居民  %d\n存活队员  %d / 16\n行动时间  %s" % [mission.get("rescued",0),living,clock_label.text]
 	result_overlay.show()

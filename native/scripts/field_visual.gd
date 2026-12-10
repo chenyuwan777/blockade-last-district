@@ -3,6 +3,10 @@ extends "res://scripts/human_visual.gd"
 const UNIFORM=preload("res://assets/characters/adult/field_cloth.gdshader")
 const Sleeves=preload("res://scripts/field_uniform.gd")
 var hands_busy=false
+var treatment_kit:Node3D
+var stowed_rifle:MeshInstance3D
+var medical_pose=""
+var medical_progress=0.0
 var face_detail
 var rifle_pose=preload("res://scripts/rifle_pose.gd").new()
 func _dress(node,color):
@@ -30,6 +34,12 @@ func _add_tactical_equipment(color):
 	super._add_tactical_equipment(color)
 	weapon.mesh=preload("res://scripts/field_rifle.gd").make_mesh();weapon.material_override=null
 	var bounds=weapon.mesh.get_aabb();_rifle_ratio=.85/bounds.size.x;_rifle_center=bounds.get_center()
+	treatment_kit=preload("res://scripts/medical_props.gd").build(self)
+	var sling_anchor=_anchor("Torso")
+	stowed_rifle=MeshInstance3D.new();stowed_rifle.name="SlungRifle";stowed_rifle.mesh=weapon.mesh
+	var sling_basis=Basis(Vector3.FORWARD,1.14).scaled(Vector3.ONE*_rifle_ratio)
+	stowed_rifle.transform=Transform3D(sling_basis,Vector3(0.15,1.02,0.28)-sling_basis*_rifle_center)
+	sling_anchor.add_child(stowed_rifle);stowed_rifle.visible=false
 func _two_hand_aim():
 	if civilian or hands_busy or _interaction!="" or not is_instance_valid(weapon):return
 	rifle_pose.solve(self)
@@ -43,9 +53,20 @@ func _anchor(bone_name:String) -> Node3D:
 	return reference
 
 func pose(data:Dictionary,dt:float,selected=false,paused=false):
+	medical_pose=str(data.get("medical_pose",""))
+	medical_progress=float(data.get("medical_progress",0))
 	var task=str(data.get("task",""))
-	hands_busy=data.get("interacting",false) or data.get("reload",0)>0 or "治疗" in task or "救治" in task or "修理" in task
+	hands_busy=medical_pose in ["kneel","pack","wounded"] or data.get("interacting",false) or data.get("reload",0)>0 or "治疗" in task or "救治" in task or "修理" in task
 	if not paused:rifle_pose.update(self,dt)
 	super.pose(data,dt,selected,paused)
 	if face_detail!=null:face_detail.update(dt,paused)
+	if is_instance_valid(treatment_kit):
+		treatment_kit.visible=medical_pose in ["kneel","pack"] and not _dying
+		stowed_rifle.visible=medical_pose in ["kneel","pack","wounded"] and not _dying
+		if medical_pose=="kneel" and not _dying:
+			# Reach towards the same real patient the simulation approaches.
+			var work=0.5+0.5*sin(clock*4.0)
+			_aim_arm("L",global_transform*Vector3(-0.12,0.54,0.48),global_transform*Vector3(-0.38,0.54,0.20))
+			_aim_arm("R",global_transform*Vector3(0.10,0.51+work*0.035,0.51),global_transform*Vector3(0.38,0.52,0.24))
+			_offset_bone("Head_2",Quaternion(Vector3.RIGHT,0.18))
 	if not is_infected and not civilian and hands_busy and not _dying:weapon.visible=false

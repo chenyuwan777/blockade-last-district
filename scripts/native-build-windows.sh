@@ -7,7 +7,7 @@ template_archive="$project_root/tools/downloads/Godot_v4.7.2-stable_export_templ
 template_dir="$project_root/tools/templates"
 template_output="$template_dir/windows_release_x86_64.exe"
 build_dir="$project_root/builds"
-package_name="Blockade-v0.8.1-Windows-x86_64"
+package_name="Blockade-v0.9.0-Windows-x86_64"
 package_output="$build_dir/$package_name"
 zip_output="$build_dir/$package_name.zip"
 prepare_only=false
@@ -77,7 +77,7 @@ done
 mkdir -p "$prepared_package/ThirdPartyNotices"
 cp "$project_root/native/assets/licenses/"*.txt "$prepared_package/ThirdPartyNotices/"
 cat > "$prepared_package/READ-ME.txt" <<'NOTICE'
-Blockade 0.8.1 — Windows x86_64 development build
+Blockade 0.9.0 — Windows x86_64 development build
 
 Extract the whole archive before launching Blockade.exe.
 Keep Blockade.pck and ThirdPartyNotices next to the executable.

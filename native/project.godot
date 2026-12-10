@@ -6,7 +6,7 @@ config/name="封锁线 · 最后街区"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/description="A native 3D squad tactics survival game."
-config/version="0.8.1"
+config/version="0.9.0"
 config/icon="res://assets/icon.svg"
 
 [display]
