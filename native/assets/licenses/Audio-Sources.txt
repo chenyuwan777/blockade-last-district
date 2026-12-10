@@ -1,0 +1,30 @@
+Combat audio in Blockade v0.8.1
+
+The Free Firearm Sound Library
+Recorded by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney.
+License: CC0 1.0 Universal / Public Domain Dedication
+Source and authors' CC0 statement: https://opengameart.org/node/21826
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Archive: https://opengameart.org/sites/default/files/Prepared%20SFX%20Library.7z
+SHA-256: cc1ab5a99a0a365105c7c5dd783f4b0b1fe90938114d3ceec53856bfe005f7d6
+
+Source files (96 kHz stereo, AR-15 / M4 rifle):
+  Prepared SFX Library/AR-15/D_32P.wav — near microphone
+  Prepared SFX Library/AR-15/D_24P.wav — mid-distance microphone
+The archive's Prepared Master Sheet.csv identifies these recordings.
+
+Runtime files: assets/audio/rifle-near-{0,1,2}.wav and
+assets/audio/rifle-distant-{0,1,2}.wav.
+Edits: isolated single shots, mono microphone blends, 80 Hz high-pass,
+10/8.5 kHz or 2.3 kHz low-pass, 48 kHz signed 16-bit PCM, finite fade-in
+and fade-out, silent endpoints, bounded peak normalization. The third
+variation reuses the first take with another microphone blend/EQ; these
+are three variations from two shots, not three independent recordings.
+Original recording transients are not claimed to be studio-perfect.
+
+Reproduction: scripts/prepare-combat-audio.py; exact segments and output
+checksums: scripts/combat-audio-sources.json. Only edited runtime clips
+are distributed; the original 194 MB archive remains in ignored tools/.
+
+Removed: generated 8-bit gunshot noise and the synthetic looping wind.
+No music or recorded character dialogue is included in this audio patch.

@@ -6,7 +6,7 @@ func _init():call_deferred('run')
 func run():
  AudioServer.set_bus_mute(0,true)
  root.size=Vector2i(1280,800)
- var game=load('res://scripts/main.gd').new();game.review_mode=true;root.add_child(game);game.set_process(false);game.ambient.stop()
+ var game=load('res://scripts/main.gd').new();game.review_mode=true;root.add_child(game);game.set_process(false)
  var samples=[]
  for mode in ['overview','near','busy','crowded']:
   if mode=='near':game.selected_ids.assign(['alpha']);game.toggle_camera_mode()

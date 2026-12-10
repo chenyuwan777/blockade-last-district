@@ -4,8 +4,8 @@ set -euo pipefail
 project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 godot_bin="${GODOT_BIN:-$project_root/tools/Godot.app/Contents/MacOS/Godot}"
 build_dir="$project_root/builds"
-app_output="$build_dir/Blockade-v0.8.app"
-zip_output="$build_dir/Blockade-v0.8-macOS.zip"
+app_output="$build_dir/Blockade-v0.8.1.app"
+zip_output="$build_dir/Blockade-v0.8.1-macOS.zip"
 
 if [[ "$(uname -s)" != Darwin ]]; then
   printf 'This packaging script requires macOS (ditto and codesign).\n' >&2
@@ -19,14 +19,14 @@ if [[ ! -s "$project_root/tools/templates/macos.zip" ]]; then
   printf 'Missing Godot 4.7.2 macOS template: tools/templates/macos.zip\n' >&2
   exit 1
 fi
-for notice in Godot-LICENSE.txt Godot-COPYRIGHT.txt SOURCES.txt Characters-CC0.txt Characters-SOURCES.txt City-Downtown-License.txt City-Sources.txt Interiors-Sources.txt Street-Props-Sources.txt Adult-Base-License.txt Adult-Outfits-License.txt Adult-Animations-License.txt Adult-Zombies-License.txt Adult-Sources.txt Scanned-Surfaces-Sources.txt Field-Art-Sources.txt MakeHuman-Assets-CC0.txt Realistic-Characters-Sources.txt; do
+for notice in Godot-LICENSE.txt Godot-COPYRIGHT.txt SOURCES.txt Characters-CC0.txt Characters-SOURCES.txt City-Downtown-License.txt City-Sources.txt Interiors-Sources.txt Street-Props-Sources.txt Adult-Base-License.txt Adult-Outfits-License.txt Adult-Animations-License.txt Adult-Zombies-License.txt Adult-Sources.txt Scanned-Surfaces-Sources.txt Field-Art-Sources.txt MakeHuman-Assets-CC0.txt Realistic-Characters-Sources.txt Audio-Sources.txt; do
   if [[ ! -s "$project_root/native/assets/licenses/$notice" ]]; then
     printf 'Required attribution is missing: %s\n' "$notice" >&2
     exit 1
   fi
 done
-if pgrep -f '/Blockade-v0[.]8[.]app/Contents/MacOS/' >/dev/null; then
-  printf 'Close Blockade-v0.8.app before replacing this build. Older builds are left untouched.\n' >&2
+if pgrep -f '/Blockade-v0[.]8[.]1[.]app/Contents/MacOS/' >/dev/null; then
+  printf 'Close Blockade-v0.8.1.app before replacing this build. Older builds are left untouched.\n' >&2
   exit 1
 fi
 
@@ -51,7 +51,7 @@ if [[ ${#exported_apps[@]} -ne 1 ]]; then
   printf 'Expected one application in the Godot export, found %s.\n' "${#exported_apps[@]}" >&2
   exit 1
 fi
-prepared_app="$staging_dir/Blockade-v0.8.app"
+prepared_app="$staging_dir/Blockade-v0.8.1.app"
 mv "${exported_apps[0]}" "$prepared_app"
 
 # Keep readable copies outside the PCK as well as the res:// license resources.
@@ -59,7 +59,7 @@ mkdir -p "$prepared_app/Contents/Resources/ThirdPartyNotices"
 cp "$project_root/native/assets/licenses/"*.txt "$prepared_app/Contents/Resources/ThirdPartyNotices/"
 codesign --force --deep --sign - "$prepared_app"
 codesign --verify --deep --strict "$prepared_app"
-ditto -c -k --sequesterRsrc --keepParent "$prepared_app" "$staging_dir/Blockade-v0.8-macOS.zip"
+ditto -c -k --sequesterRsrc --keepParent "$prepared_app" "$staging_dir/Blockade-v0.8.1-macOS.zip"
 
 # Only replace our versioned output after the new bundle and signature validate.
 # Earlier Blockade.app, Blockade-v0.3.app and Blockade.zip are never modified.
@@ -72,5 +72,5 @@ if ! mv "$prepared_app" "$app_output"; then
   fi
   exit 1
 fi
-mv -f "$staging_dir/Blockade-v0.8-macOS.zip" "$zip_output"
+mv -f "$staging_dir/Blockade-v0.8.1-macOS.zip" "$zip_output"
 printf 'Built application: %s\nDistribution archive: %s\n' "$app_output" "$zip_output"

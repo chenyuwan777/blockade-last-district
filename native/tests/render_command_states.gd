@@ -13,7 +13,7 @@ func run():
 	output=OS.get_cmdline_user_args()[0]
 	DirAccess.make_dir_recursive_absolute(output)
 	game=Main.new();game.review_mode=true;game.sound_enabled=false;game.save_root_override=output.path_join("isolated-saves")
-	root.add_child(game);game.set_process(false);game.ambient.stop()
+	root.add_child(game);game.set_process(false)
 	for extent in [Vector2i(1280,800),Vector2i(1000,680)]:
 		root.size=extent;var prefix="%dx%d-"%[extent.x,extent.y]
 		game.restart_mission();game.selected_ids.clear();game.hud.notice_panel.hide();await capture(prefix+"01-unselected")

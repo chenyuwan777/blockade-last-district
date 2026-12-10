@@ -7,7 +7,7 @@ func _init():
  DirAccess.make_dir_recursive_absolute(output);call_deferred('run')
 func run():
  AudioServer.set_bus_mute(0,true);root.size=Vector2i(1440,900)
- game=load('res://scripts/main.gd').new();game.review_mode=true;root.add_child(game);game.set_process(false);game.ambient.stop()
+ game=load('res://scripts/main.gd').new();game.review_mode=true;root.add_child(game);game.set_process(false)
  game.selected_ids.assign(['alpha']);game.toggle_camera_mode()
  for i in range(30):game._update_actors(1./60);await process_frame
  game.hud.hide();game.overlay.hide()

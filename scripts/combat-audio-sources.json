@@ -1,0 +1,80 @@
+{
+  "source_page": "https://opengameart.org/node/21826",
+  "archive_url": "https://opengameart.org/sites/default/files/Prepared%20SFX%20Library.7z",
+  "archive_sha256": "cc1ab5a99a0a365105c7c5dd783f4b0b1fe90938114d3ceec53856bfe005f7d6",
+  "license": "CC0-1.0",
+  "assets": [
+    {
+      "file": "native/assets/audio/rifle-near-0.wav",
+      "source": "Prepared SFX Library/AR-15/D_32P.wav",
+      "source_start_seconds": 0.693719,
+      "duration_seconds": 0.46,
+      "left_microphone_weight": 0.65,
+      "lowpass_hz": 10000,
+      "sha256": "7a443fec2627170886bb85c02b30b97049b0c8052d3b702369b9b8aa34546f12",
+      "peak": 0.5999755859375,
+      "rms": 0.03959654533773997,
+      "dc": -3.2203784887341487e-07
+    },
+    {
+      "file": "native/assets/audio/rifle-near-1.wav",
+      "source": "Prepared SFX Library/AR-15/D_32P.wav",
+      "source_start_seconds": 5.637406,
+      "duration_seconds": 0.46,
+      "left_microphone_weight": 0.5,
+      "lowpass_hz": 10000,
+      "sha256": "02a080f5ea1f837a640fc01719df37b2f4bc7894a0fa2996df53c3b4afd5e17e",
+      "peak": 0.5999755859375,
+      "rms": 0.033629377430024615,
+      "dc": -6.496042445086051e-08
+    },
+    {
+      "file": "native/assets/audio/rifle-near-2.wav",
+      "source": "Prepared SFX Library/AR-15/D_32P.wav",
+      "source_start_seconds": 0.693719,
+      "duration_seconds": 0.43,
+      "left_microphone_weight": 0.15,
+      "lowpass_hz": 8500,
+      "sha256": "073c33242aa49097ebed992e073a6cea9b0ea71776cb2689c2a0d925e58612b1",
+      "peak": 0.5999755859375,
+      "rms": 0.032746764633150356,
+      "dc": 1.7284422881843507e-06
+    },
+    {
+      "file": "native/assets/audio/rifle-distant-0.wav",
+      "source": "Prepared SFX Library/AR-15/D_24P.wav",
+      "source_start_seconds": 0.538813,
+      "duration_seconds": 0.46,
+      "left_microphone_weight": 0.65,
+      "lowpass_hz": 2300,
+      "sha256": "d5e5918f22d921bba06d64a713f7af7bb88dc638c89dd36471ca6a8404527c5a",
+      "peak": 0.41998291015625,
+      "rms": 0.02565987466845997,
+      "dc": 6.895479948624321e-06
+    },
+    {
+      "file": "native/assets/audio/rifle-distant-1.wav",
+      "source": "Prepared SFX Library/AR-15/D_24P.wav",
+      "source_start_seconds": 3.899813,
+      "duration_seconds": 0.46,
+      "left_microphone_weight": 0.5,
+      "lowpass_hz": 2300,
+      "sha256": "46f9ccf80f54eb32fbdc746a6d21527f9c653336e950a693ed24ce6486e697af",
+      "peak": 0.41998291015625,
+      "rms": 0.025182526584995674,
+      "dc": -1.7359636831974638e-06
+    },
+    {
+      "file": "native/assets/audio/rifle-distant-2.wav",
+      "source": "Prepared SFX Library/AR-15/D_24P.wav",
+      "source_start_seconds": 0.538813,
+      "duration_seconds": 0.43,
+      "left_microphone_weight": 0.15,
+      "lowpass_hz": 2300,
+      "sha256": "b0d2c137911040fbf82094fc8faa8839bc7f04f4714916ad5ae22e837446886f",
+      "peak": 0.41998291015625,
+      "rms": 0.029312520152208844,
+      "dc": 1.962055531583091e-06
+    }
+  ]
+}

@@ -19,7 +19,6 @@ func _run():
 	root.add_child(game)
 	game.set_process(false)
 	game.set_process_unhandled_input(false)
-	game.ambient.stop()
 	game.sim.paused = true
 	await create_timer(1.5).timeout
 	await _capture("01-city")

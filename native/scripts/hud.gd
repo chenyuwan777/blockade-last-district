@@ -16,6 +16,7 @@ const PANEL = Color(0.075, 0.09, 0.095, 0.94)
 const EDGE = Color("3b4445")
 var simulation
 var controller
+var sound_popup:PopupMenu
 var modal_open = false
 var queue_button:Button
 var queue_panel:PanelContainer
@@ -250,6 +251,17 @@ func _build_top():
 	popup.add_item("行动档案    F9", 1)
 	popup.add_separator()
 	popup.add_item("操作说明    F1", 2)
+	sound_popup=PopupMenu.new();sound_popup.name="SoundLevels";popup.add_child(sound_popup)
+	popup.add_submenu_item("声音",sound_popup.name)
+	sound_popup.add_check_item("静音    F10",0)
+	sound_popup.add_separator()
+	for percent in [25,50,75,100]:sound_popup.add_radio_check_item("音效音量 %d%%"%percent,percent)
+	sound_popup.about_to_popup.connect(func():
+		sound_popup.set_item_checked(0,not _value(controller,"sound_enabled",true))
+		for i in range(2,sound_popup.item_count):sound_popup.set_item_checked(i,is_equal_approx(float(_value(controller,"sound_level",0.5))*100,sound_popup.get_item_id(i))))
+	sound_popup.id_pressed.connect(func(id):
+		if id==0:_call("toggle_sound")
+		else:_call("set_sound_level",[id/100.0]))
 	popup.id_pressed.connect(func(id):
 		if id == 2: show_help()
 		else: _call("save_game" if id == 0 else "load_game")
@@ -797,7 +809,7 @@ func _build_help():
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(scroll)
 	scroll.add_child(_label("调动小队\n左键选队，1–4 快速切换；Shift 多选，左键拖框选择多队。双击队卡定位。右键街道移动，右键建筑驻防；Shift 下令追加行动队列。\n\n街区与楼层\nTab 或顶部视角按钮切换战术总览与近景，C 跟随所选队员。近景中键旋转，WASD 平移，滚轮拉近或拉远。战术视角中键拖动、Q/E 旋转，Home 返回全景。小地图左键定位，右键下令。\n\n建筑内部\n点击建筑后用楼层按钮或 PageUp/PageDown 查看内部。右侧平面图读取真实房间：点队员选队，点空地安排本层站位；剖面中也能右键空地调动。驻窗命令会沿楼梯前往所看楼层，搜救、补弹、医疗与供电按钮随建筑用途变化。查看楼层不会自动调兵。\n\n战术命令\nM 移动、X 推进、G 驻防，随后点击目标。H 救治、B 补给、R 撤退。选队后下方显示固守、修复、手雷和人员详情。空格暂停时仍可下令。F 切换建筑剖面，Esc 取消命令。\n\n老兵与地形\n击杀、消耗物资完成医疗或修理可积累经验；30/90/180 经验逐级晋升，提升伤害并加快装填。碎石与积水降低移动速度，室内路径会避开家具和楼梯井。\n\n撤离\n救出至少 12 名居民并恢复变电站供电。8 分钟后撤离窗口开放 60 秒，至少 4 名队员抵达中央路口；不足 4 人存活时需要全部到达。楼内撤离需经过楼梯与入口。",15,WHITE,true))
-	column.add_child(_label("F5 保存 · F9 行动档案 · F10 音效 · F1 帮助",13,MUTED))
+	column.add_child(_label("F5 保存 · F9 行动档案 · F10 静音 · 菜单 → 声音调音量 · F1 帮助",13,MUTED))
 	column.add_child(_button("返回行动",hide_help))
 
 func show_help():

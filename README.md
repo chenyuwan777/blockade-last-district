@@ -1,4 +1,4 @@
-# 封锁线 · 最后街区 / Blockade v0.8
+# 封锁线 · 最后街区 / Blockade v0.8.1
 
 原生 Godot 3D 单人战术生存开发版。四支小队、十六名独立士兵在街区调动，进入不同楼层与房间，利用窗位火力、有限补给和救援行动守到撤离窗口。原来的《岔路工坊》浏览器塔防作为 legacy 版本保留，入口见文末。
 
@@ -12,9 +12,9 @@
 
 ## 原生版试玩
 
-macOS 构建产物为 `builds/Blockade-v0.8.app` 和 `builds/Blockade-v0.8-macOS.zip`；解压后双击同名应用即可运行，不需要 Node.js 或打开网页。目标架构为 Universal（Apple Silicon / Intel），桌面默认使用 Forward+；macOS 使用原生 Metal，最低系统版本 13。当前实机验证来自 Apple M2 Pro，Intel Mac 尚未实测。旧的 v0.7、v0.6、v0.5、v0.4 构建、`builds/Blockade-v0.3.app`、`builds/Blockade.app` 和 `builds/Blockade.zip` 保留。当前包采用本地 ad-hoc 签名，尚未完成 Apple 公证或 Steam 发行流程。
+macOS 构建产物为 `builds/Blockade-v0.8.1.app` 和 `builds/Blockade-v0.8.1-macOS.zip`；解压后双击同名应用即可运行，不需要 Node.js 或打开网页。目标架构为 Universal（Apple Silicon / Intel），桌面默认使用 Forward+；macOS 使用原生 Metal，最低系统版本 13。当前实机验证来自 Apple M2 Pro，Intel Mac 尚未实测。旧的 v0.8、v0.7、v0.6、v0.5、v0.4 构建、`builds/Blockade-v0.3.app`、`builds/Blockade.app` 和 `builds/Blockade.zip` 保留。当前包采用本地 ad-hoc 签名，尚未完成 Apple 公证或 Steam 发行流程。
 
-Windows 构建脚本输出 `builds/Blockade-v0.8-Windows-x86_64.zip`。完整解压后运行 `Blockade.exe`，保留旁边的 `Blockade.pck` 和 `ThirdPartyNotices`。这是预备的 x86_64 交叉导出目标，**尚未在 Windows 机器上实测**，也未进行 Windows 代码签名。
+Windows 构建脚本输出 `builds/Blockade-v0.8.1-Windows-x86_64.zip`。完整解压后运行 `Blockade.exe`，保留旁边的 `Blockade.pck` 和 `ThirdPartyNotices`。这是预备的 x86_64 交叉导出目标，**尚未在 Windows 机器上实测**，也未进行 Windows 代码签名。
 
 开发时用 Godot **4.7.2** 导入 `native/project.godot` 并运行，也可以在仓库根目录执行：
 
@@ -36,6 +36,16 @@ tools/Godot.app/Contents/MacOS/Godot --path native --audio-driver Dummy
 - **小地图与节奏**：小地图左键定位，右键向所选队伍下令，`Shift` 可追加队列。点击「开始行动」，`Space` 暂停/继续；暂停时仍可下令，界面可切换速度。`F5` 保存，`F9` 打开行动档案（试玩也从这里返回正式行动），`F1` 查看帮助，`Esc` 取消命令或关闭帮助，`F10` 切换音效。
 
 一个可行的开局是：步枪队前往公寓救人，火力组驻守仓库，医疗组控制医疗站，工程组先修电再驻防。关注个人弹匣与备用弹，而不只看公共库存；需要实际走到补给点才能补充。
+
+## v0.8.1 音频修复
+
+- 修正原音效的根因：旧代码把无符号 8 位 PCM（加 128）直接写入 Godot 要求有符号 PCM 的数据字段，近静音位置会跨越满幅符号边界，形成失真；见 [Godot AudioStreamWAV 数据格式说明](https://docs.godotengine.org/en/stable/classes/class_audiostreamwav.html#class-audiostreamwav-property-data)。旧的合成枪声和持续循环噪声风声已删除。
+- 新枪声来自 [The Free Firearm Sound Library](https://opengameart.org/node/21826) 的 CC0 AR-15/M4 近、远麦克风录音。裁切单发、去除直流/低频、平滑首尾并限制峰值，使用无损 48 kHz、16 位单声道 PCM。两个原始单发制作三个麦克风/EQ 变体，保持原速，无随机变调。原始瞬态仍有录音设备痕迹，不宣称专业录音棚品质。
+- 六路空间音轨，按观察位置做距离衰减及左右声道定位；战术镜头的听点设在正在观察的街道，近景跟随真实摄像机。远处和不同室内的枪声使用较柔和滤波；不做完整声波传播模拟。单帧优先保留最近的声音，音轨满载时丢弃新声而不切断已有尾音。
+- 默认音量 50%；菜单 → 声音提供 25/50/75/100% 档位和静音，F10 在行动档案中也有效。设置保存在独立 `user://audio-settings.cfg`。暂停、菜单和静音用 35 ms 淡出并停止当前声音，被跳过的事件不在恢复时补播。没有添加音乐或角色配音，也没有继续播放原噪声环境循环。
+- `native/tests/test_audio.gd` 必须使用 Dummy 驱动：程序检查真实驱动名称；内部混音总线保持运行以捕获数据，但无硬件音频输出。覆盖导入格式、采样首尾、直流偏移、并发上限、真实六路混音峰值、距离/室内滤波、暂停、静音、重复事件和独立设置。最高音量下六路同时播放捕获峰值约 0.33，40 项音频检查通过；未做扬声器外放试听。
+
+许可见 `native/assets/licenses/Audio-Sources.txt`；裁切位置、素材哈希见 `scripts/combat-audio-sources.json`。重新生成需要 Python、NumPy、SciPy、bsdtar 与约 194 MB 的原始压缩包，运行 `python3 scripts/prepare-combat-audio.py --archive /绝对路径/Prepared-SFX-Library.7z`。脚本验证源文件 SHA-256 后仅提取两份已知 WAV；正常玩游戏不需要原始压缩包或 Python。已提交的 `.wav.import` 固定 `compress/mode=0`，不要改回默认有损压缩。
 
 ## v0.8 第一批改版：指挥与行动档案
 
@@ -71,11 +81,11 @@ macOS 的 `user://` 默认位于 `~/Library/Application Support/Godot/app_userda
 ./scripts/native-build.sh
 ```
 
-检查脚本先导入资源，再运行 `native/tests/test_simulation.gd`、`native/tests/test_interface.gd` 、`native/tests/test_lifecycle.gd` 、`native/tests/test_street_life.gd` 、`native/tests/test_field_art.gd`、`native/tests/test_operations.gd`、`native/tests/test_command_feedback.gd` 和 `native/tests/test_command_ui.gd`。默认使用仓库 `tools/Godot.app`；其他路径可通过 `GODOT_BIN=/absolute/path/to/Godot` 指定。规则检查覆盖街道与室内寻路、楼梯连续运动、每层窗位容量、楼板与内墙遮挡、破门追击、资源消耗、队员成长、后期感染者特性、旧存档迁移与损坏存档拒绝，以及合法命令和正常资源下的撤离策略。界面检查通过实际 Viewport 事件分发验证交互；生命周期检查覆盖跟随对象阵亡后的镜头行为、恢复城市与重新开局时旧地图/角色/射击特效的清理，以及新场景与当前建筑尺寸的一致性。性能复查脚本 `native/tests/profile_scene.gd` 会静音、强制实际绘制，并在每个短场景预热 15 帧后记录 30 帧。v0.7 历史测量的总览/近景中位耗时约 28.6 / 19.6 ms，78 名感染者的人工拥挤场景约 33.1 ms；性能记录见 `artifacts/v07/performance.txt`，设备为 M2 Pro、1280 × 800；短样本并不代表所有设备或整局帧率。`native/tests/render_scene.gd` 保存实际游戏截图，自动检查与截图均不读写玩家存档。
+检查脚本先导入资源，再运行 `native/tests/test_simulation.gd`、`native/tests/test_interface.gd` 、`native/tests/test_lifecycle.gd` 、`native/tests/test_street_life.gd` 、`native/tests/test_field_art.gd`、`native/tests/test_operations.gd`、`native/tests/test_command_feedback.gd` 、`native/tests/test_command_ui.gd` 和 `native/tests/test_audio.gd`。默认使用仓库 `tools/Godot.app`；其他路径可通过 `GODOT_BIN=/absolute/path/to/Godot` 指定。规则检查覆盖街道与室内寻路、楼梯连续运动、每层窗位容量、楼板与内墙遮挡、破门追击、资源消耗、队员成长、后期感染者特性、旧存档迁移与损坏存档拒绝，以及合法命令和正常资源下的撤离策略。界面检查通过实际 Viewport 事件分发验证交互；生命周期检查覆盖跟随对象阵亡后的镜头行为、恢复城市与重新开局时旧地图/角色/射击特效的清理，以及新场景与当前建筑尺寸的一致性。性能复查脚本 `native/tests/profile_scene.gd` 会静音、强制实际绘制，并在每个短场景预热 15 帧后记录 30 帧。v0.7 历史测量的总览/近景中位耗时约 28.6 / 19.6 ms，78 名感染者的人工拥挤场景约 33.1 ms；性能记录见 `artifacts/v07/performance.txt`，设备为 M2 Pro、1280 × 800；短样本并不代表所有设备或整局帧率。`native/tests/render_scene.gd` 保存实际游戏截图，自动检查与截图均不读写玩家存档。
 
 行人/物件检查覆盖追逃受伤、抵达家具后工作、打断、一次性物资和保存恢复。新增角色检查在 200 帧的跑动、转向、受伤和开火中测量双手与武器的接触误差，并检查表情触发、暂停、收枪和叶片近远网格。`render_anatomy.gd` 输出实际角色面部、眨眼、受击表情、手部与树叶近景；`render_field_details.gd` 检查装备和三类树形。所有引擎测试均使用 Dummy 无声音频驱动。自动检查不代替真人操作、美术评价或 Windows 实机兼容性测试。v0.8 新增故障注入、校验损坏回退、旧档只读导入、试玩隔离、操作中断保留状态、队列重校验/取消、两种真实窗口尺寸的事件分发测试。`native/tests/render_command_states.gd -- /绝对输出目录` 渲染五种指挥状态及队列/行动档案；这些测试只用 `artifacts/v08` 中的隔离存档目录。
 
-macOS 打包脚本需要 macOS、Godot 4.7.2 及 `tools/templates/macos.zip`。它在临时目录导出，附带引擎与资产许可，进行本地 ad-hoc 签名并验证后生成 `builds/Blockade-v0.8.app` 和 `builds/Blockade-v0.8-macOS.zip`。重新打包前关闭 v0.8 应用；脚本不改动旧版产物。
+macOS 打包脚本需要 macOS、Godot 4.7.2 及 `tools/templates/macos.zip`。它在临时目录导出，附带引擎与资产许可，进行本地 ad-hoc 签名并验证后生成 `builds/Blockade-v0.8.1.app` 和 `builds/Blockade-v0.8.1-macOS.zip`。重新打包前关闭 v0.8.1 应用；脚本不改动旧版产物。
 
 Windows 可在当前 Mac 上交叉导出，不需要安装 Wine、rcedit 或 Visual Studio：
 

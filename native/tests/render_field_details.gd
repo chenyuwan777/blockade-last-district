@@ -7,7 +7,7 @@ func _init():
  call_deferred('run')
 func run():
  AudioServer.set_bus_mute(0,true);root.size=Vector2i(1440,900)
- var game=load('res://scripts/main.gd').new();game.review_mode=true;root.add_child(game);game.set_process(false);game.ambient.stop()
+ var game=load('res://scripts/main.gd').new();game.review_mode=true;root.add_child(game);game.set_process(false)
  game.selected_ids.assign(['delta']);game.toggle_camera_mode();game.camera_goal_angle=game.sim.squads[3].members[0].heading+PI+0.55;game.close_goal_distance=2.4;game.close_goal_pitch=.14
  for i in range(45):game._update_camera(1./60);game._update_actors(1./60);await process_frame
  await shot('10-equipment-detail')

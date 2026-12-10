@@ -2,6 +2,7 @@ extends Node3D
 
 const OperationStore=preload("res://scripts/operation_store.gd")
 const OperationMenu=preload("res://scripts/operation_menu.gd")
+const CombatAudio=preload("res://scripts/combat_audio.gd")
 const Commands=preload("res://scripts/command_rules.gd")
 
 const Simulation = preload("res://scripts/simulation.gd")
@@ -26,6 +27,9 @@ var inspection_floor = 0
 var command_mode = ""
 var speed = 1.0
 var sound_enabled = true
+var sound_level = 0.5
+var combat_audio
+var audio_settings_path="user://audio-settings.cfg"
 var camera_center = Vector3(48, 0, 44)
 var camera_target = Vector3(48, 0, 44)
 var camera_size = 66.0
@@ -45,12 +49,7 @@ var pan_drag = false
 var drag_position = Vector2.ZERO
 var hud_clock = 0.0
 var save_clock = 0.0
-var sound_clock = 0.0
 var effect_meshes: Array = []
-var shot_stream: AudioStreamWAV
-var audio_pool: Array = []
-var audio_cursor = 0
-var ambient: AudioStreamPlayer
 var _last_phase = ""
 var review_mode = false
 var save_root_override=""
@@ -109,18 +108,9 @@ func _notification(what):
 			save_game(false)
 		get_tree().quit()
 
-func _exit_tree():
-	# Release looping playback before the audio server shuts down.
-	if is_instance_valid(ambient):
-		ambient.stop()
-		ambient.stream = null
-	for player in audio_pool:
-		if is_instance_valid(player):
-			player.stop()
-			player.stream = null
-	shot_stream = null
-
 func _process(delta):
+	if is_instance_valid(combat_audio) and sim!=null:
+		combat_audio.configure(sound_enabled,sound_level,in_menu or sim.paused or sim.phase in ["victory","defeat"])
 	if sim == null or in_menu:
 		return
 	var dt = minf(delta, 0.08)
@@ -135,7 +125,6 @@ func _process(delta):
 	_update_effects(dt)
 	hud_clock += dt
 	save_clock += dt
-	sound_clock = maxf(0.0, sound_clock - dt)
 	if hud_clock > 0.12:
 		hud_clock = 0.0
 		hud.refresh()
@@ -299,6 +288,7 @@ func _actor_visible(data):
 	return float(data.get("elevation",0)) <= inspection_floor*3.4+0.5 and float(data.get("elevation",0)) >= inspection_floor*3.4-3.3
 
 func _update_effects(dt):
+	var sound_events=[]
 	for item in effect_meshes:
 		item.life -= dt
 		if item.kind == "blast":
@@ -337,8 +327,7 @@ func _update_effects(dt):
 			mesh.quaternion = Quaternion(Vector3.UP, direction)
 			material.albedo_color = Color("c9ba92")
 			effect_meshes.append({"node":mesh,"life":0.04,"kind":"shot","velocity":direction*maxf(0,distance-streak_length)/0.04})
-			if sound_enabled and sound_clock <= 0:
-				_play_shot()
+			sound_events.append(effect)
 		else:
 			var sphere = SphereMesh.new()
 			sphere.radius = 0.35
@@ -352,8 +341,13 @@ func _update_effects(dt):
 		mesh.material_override = material
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mesh)
+	if is_instance_valid(combat_audio):
+		combat_audio.configure(sound_enabled,sound_level,in_menu or sim.paused or sim.phase in ["victory","defeat"])
+		combat_audio.play_events(sound_events,camera,camera_center,camera_mode=="close",_audio_building())
 
 func _unhandled_input(event):
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F10:
+		toggle_sound();return
 	if in_menu:
 		if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:close_operation_menu()
 		return
@@ -391,10 +385,6 @@ func _unhandled_input(event):
 				inspect_interior=false;selected_building=""
 			hud.refresh()
 		elif event.keycode == KEY_F12: _screenshot()
-		elif event.keycode == KEY_F10:
-			sound_enabled = not sound_enabled
-			hud.show_notice("音效已开启" if sound_enabled else "音效已静音")
-			ambient.volume_db = -31 if sound_enabled else -80
 	if hud.modal_open:
 		return
 	if event is InputEventMouseButton:
@@ -646,6 +636,7 @@ func execute_action(kind):
 
 func toggle_pause():
 	sim.paused = not sim.paused
+	if is_instance_valid(combat_audio):combat_audio.configure(sound_enabled,sound_level,sim.paused or in_menu)
 	hud.refresh()
 
 func set_speed(value):
@@ -676,6 +667,7 @@ func start_mission():
 	hud.refresh()
 
 func restart_mission():
+	if is_instance_valid(combat_audio):combat_audio.stop_all()
 	if not review_mode:
 		new_operation("action");return
 	for v in soldiers.values(): v.queue_free()
@@ -724,6 +716,7 @@ func open_operation_menu():
 	if review_mode and save_root_override=="":return
 	if active_operation and not in_menu and not save_game(false,"返回行动菜单"):return
 	in_menu=true;sim.paused=true;command_mode="";dragging=false;pan_drag=false
+	if is_instance_valid(combat_audio):combat_audio.configure(sound_enabled,sound_level,true)
 	hud.help_overlay.hide();hud.result_overlay.hide();hud.modal_open=true
 	hud.ui_root.hide();operation_menu.open()
 
@@ -781,6 +774,7 @@ func _install_operation(data:Dictionary)->bool:
 
 func _restore_snapshot(data:Dictionary)->bool:
 	if not sim.from_save(data.sim):return false
+	if is_instance_valid(combat_audio):combat_audio.stop_all()
 	_rebuild_city()
 	for v in soldiers.values(): v.queue_free()
 	for v in infected.values(): v.queue_free()
@@ -865,49 +859,41 @@ func _rebuild_city():
 	effect_meshes.clear()
 
 func _make_audio():
-	var data = PackedByteArray()
-	var rng = RandomNumberGenerator.new()
-	rng.seed = 46
-	for i in range(3300):
-		var t = i / 22050.0
-		var envelope = exp(-t * 35)
-		var sample = (rng.randf_range(-1,1) * 0.65 + sin(t * 220) * 0.35) * envelope
-		data.append(int(clampf(sample * 110 + 128, 0, 255)))
-	shot_stream = AudioStreamWAV.new()
-	shot_stream.format = AudioStreamWAV.FORMAT_8_BITS
-	shot_stream.mix_rate = 22050
-	shot_stream.data = data
-	for i in range(8):
-		var player = AudioStreamPlayer.new()
-		player.stream = shot_stream
-		player.volume_db = -25
-		add_child(player)
-		audio_pool.append(player)
-	var wind = PackedByteArray()
-	var value = 0.0
-	for i in range(44100):
-		value = lerpf(value, rng.randf_range(-1,1), 0.035)
-		wind.append(int(clampf(value * 100 + 128, 0,255)))
-	var stream = AudioStreamWAV.new()
-	stream.format = AudioStreamWAV.FORMAT_8_BITS
-	stream.mix_rate = 22050
-	stream.data = wind
-	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	stream.loop_end = 44100
-	ambient = AudioStreamPlayer.new()
-	ambient.stream = stream
-	ambient.volume_db = -31
-	add_child(ambient)
-	# Headless rule checks have no audio device to consume the looping playback.
-	if DisplayServer.get_name() != "headless":
-		ambient.play()
+	if not review_mode:_load_audio_preferences()
+	combat_audio=CombatAudio.new();add_child(combat_audio)
+	combat_audio.configure(sound_enabled,sound_level,true)
 
-func _play_shot():
-	sound_clock = 0.055
-	var player = audio_pool[audio_cursor % audio_pool.size()]
-	audio_cursor += 1
-	player.pitch_scale = 0.86 + fmod(float(audio_cursor) * 0.17, 0.3)
-	player.play()
+func _audio_building()->String:
+	# Audio occlusion follows the listener's actual room, not the inspected UI.
+	if camera_mode!="close":return ""
+	for building in sim.buildings:
+		if Rect2(building.pos-building.size/2,building.size).has_point(Vector2(camera.position.x,camera.position.z)) and camera.position.y<building.floors*3.4:return building.id
+	return ""
+
+func _load_audio_preferences():
+	var config=ConfigFile.new()
+	if config.load(audio_settings_path)!=OK:return
+	var on=config.get_value("sound","enabled",true)
+	var value=config.get_value("sound","volume",0.5)
+	sound_enabled=on if on is bool else true
+	sound_level=clampf(float(value),0,1) if typeof(value) in [TYPE_FLOAT,TYPE_INT] and is_finite(float(value)) else 0.5
+
+func _save_audio_preferences():
+	if review_mode:return
+	var config=ConfigFile.new();config.set_value("sound","enabled",sound_enabled);config.set_value("sound","volume",sound_level)
+	config.save(audio_settings_path)
+
+func set_sound_level(value:float):
+	sound_level=clampf(value,0,1)
+	if is_instance_valid(combat_audio):combat_audio.configure(sound_enabled,sound_level,in_menu or sim.paused)
+	_save_audio_preferences();hud.refresh()
+
+func toggle_sound():
+	sound_enabled=not sound_enabled
+	if is_instance_valid(combat_audio):combat_audio.configure(sound_enabled,sound_level,in_menu or sim.paused)
+	_save_audio_preferences()
+	hud.show_notice("音效已开启 · %d%%"%roundi(sound_level*100) if sound_enabled else "音效已静音")
+	hud.refresh()
 
 func _screenshot():
 	var path = "user://blockade-screenshot.png"
