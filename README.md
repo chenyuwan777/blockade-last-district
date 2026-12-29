@@ -1,4 +1,16 @@
-# 封锁线 · 滨河公寓 / Blockade v0.14.26
+# 封锁线 · 滨河公寓 / Blockade
+
+**试玩版 [v0.14.26](https://github.com/chenyuwan777/blockade-last-district/tree/v0.14.26)** 已完成 45 组无窗口回归。主分支保留 v0.14.27 开发中的改动，尚未完成回归和打包。下文的试玩结果对应 v0.14.26。
+
+| 项目 | 入口 |
+| --- | --- |
+| 封锁线 · 滨河公寓 | 用 Godot 4.7.2 导入 [native/project.godot](native/project.godot)，查看[操作说明](design/blockade/first-night.md)和[素材来源](native/assets/licenses/) |
+| 封锁线与城墙守卫队手机网页 | [触屏版工程与构建说明](mobile/README.md) |
+| 城墙守卫队 | [网页、微信及抖音小游戏工程](minigames/wall-guard/README.md) |
+| 岔路工坊 | 在仓库根目录执行 `npm start`，打开终端显示的本地地址 |
+| 我就下楼十分钟 | 用 Godot 导入 [ten_minutes/project.godot](ten_minutes/project.godot)，查看[第一章操作说明](ten_minutes/PLAN.md) |
+
+本仓库保留各项目的素材来源和许可说明。引擎、导出模板、本机存档及第三方游戏本体不在源码中。
 
 ## 第一晚
 

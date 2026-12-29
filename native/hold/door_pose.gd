@@ -83,6 +83,10 @@ func set_arm(a,r,j,active):
 	folded.z+=.119*r.brace
 	var goal=Vector3(r.anchor.x,r.anchor.y-.033,edge+.024)
 	var target=folded.lerp(goal,drive) if active else a.global_position+Vector3(x*.242,.893+.159*r.lift,-.238+.105*r.drive)
+	# The unused fingertips fold inwards beside the bent ribs. Give
+	# the passive elbow room when a walker twists into the door.
+	if not active and not r.runner:
+		target+=Vector3(.076*x,0.,-.036)
 	var pole=shoulder+Vector3(x*.26,-.25 if r.runner else .085,.52)
 	var aim=start.lerp(target,w)
 	var axis=shoulder.direction_to(aim)

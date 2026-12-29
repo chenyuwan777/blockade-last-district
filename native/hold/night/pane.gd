@@ -267,6 +267,7 @@ func tick(dt):
 		c.v.y-=9.81*dt
 		if not c.large:c.v+=Vector3(breeze.x,0,breeze.y)*dt*.17
 		var b=a+c.v*dt
+		var old_angle=c.angle
 		c.angle+=c.spin*dt
 		var hit=crossing(a,b)
 		# Swept perimeter catches thin rails and the sides of plates, even
@@ -283,6 +284,15 @@ func tick(dt):
 					offset=v
 					hit=edge
 					best=d
+		if minf(a.y,b.y)<H+.46 and maxf(a.y,b.y)>=H:
+			var limit=1.
+			if not hit.is_empty() and hit.part!="chair_leg":
+				limit=clampf(a.distance_to(hit.p-offset)/maxf(a.distance_to(b),.0000001),0.,1.)
+			var leg=Dining.chair_sweep(c,a,b,old_angle,limit)
+			if not leg.is_empty():
+				c.angle=lerpf(old_angle,c.angle,leg.time)
+				hit=leg
+				offset=Vector3.ZERO
 		if hit.is_empty():
 			c.p=b+Vector3.UP*half
 			continue

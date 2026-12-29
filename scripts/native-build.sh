@@ -4,8 +4,8 @@ set -euo pipefail
 project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 godot_bin="${GODOT_BIN:-$project_root/tools/Godot.app/Contents/MacOS/Godot}"
 build_dir="$project_root/builds"
-app_output="$build_dir/Blockade-v0.14.26.app"
-zip_output="$build_dir/Blockade-v0.14.26-macOS.zip"
+app_output="$build_dir/Blockade-v0.14.27.app"
+zip_output="$build_dir/Blockade-v0.14.27-macOS.zip"
 
 if [[ "$(uname -s)" != Darwin ]]; then
   printf 'This packaging script requires macOS (ditto and codesign).\n' >&2
@@ -26,7 +26,7 @@ for notice in Sentinel-Sources.txt Infinite-Scan_License.txt Godot-LICENSE.txt G
   fi
 done
 if pgrep -f '/Blockade-v0[.]14[.]26[.]app/Contents/MacOS/' >/dev/null; then
-  printf 'Close Blockade-v0.14.26.app before replacing this build. Older builds are left untouched.\n' >&2
+  printf 'Close Blockade-v0.14.27.app before replacing this build. Older builds are left untouched.\n' >&2
   exit 1
 fi
 
@@ -51,7 +51,7 @@ if [[ ${#exported_apps[@]} -ne 1 ]]; then
   printf 'Expected one application in the Godot export, found %s.\n' "${#exported_apps[@]}" >&2
   exit 1
 fi
-prepared_app="$staging_dir/Blockade-v0.14.26.app"
+prepared_app="$staging_dir/Blockade-v0.14.27.app"
 mv "${exported_apps[0]}" "$prepared_app"
 
 # Keep readable copies outside the PCK as well as the res:// license resources.
@@ -68,7 +68,7 @@ if grep -Eq 'ERROR:|Parse Error:' "$staging_dir/preview.out" || ! grep -q 'FIRST
   printf 'The packaged apartment scene failed its headless startup check.\n' >&2
   exit 1
 fi
-ditto -c -k --sequesterRsrc --keepParent "$prepared_app" "$staging_dir/Blockade-v0.14.26-macOS.zip"
+ditto -c -k --sequesterRsrc --keepParent "$prepared_app" "$staging_dir/Blockade-v0.14.27-macOS.zip"
 
 # Only replace our versioned output after the new bundle and signature validate.
 # Earlier Blockade.app, Blockade-v0.3.app and Blockade.zip are never modified.
@@ -81,5 +81,5 @@ if ! mv "$prepared_app" "$app_output"; then
   fi
   exit 1
 fi
-mv -f "$staging_dir/Blockade-v0.14.26-macOS.zip" "$zip_output"
+mv -f "$staging_dir/Blockade-v0.14.27-macOS.zip" "$zip_output"
 printf 'Built application: %s\nDistribution archive: %s\n' "$app_output" "$zip_output"

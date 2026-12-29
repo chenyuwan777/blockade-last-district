@@ -56,7 +56,7 @@ class Film:
 			for y in range(cell.y-2,cell.y+3):
 				for x in range(cell.x-2,cell.x+3):
 					var p=area.position+(Vector2(x,y)+Vector2(.5,.5))/scale
-					if maxf(absf(p.x-point.x),absf(p.y-point.y))<.058:excluded[y*size.x+x]=true
+					if Dining.in_foot(p,.0225):excluded[y*size.x+x]=true
 
 	func land(at:Vector2):
 		hits+=1

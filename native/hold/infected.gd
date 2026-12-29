@@ -183,6 +183,17 @@ func step_live(data,dt):
 		# Preserve the measured gait on uninterrupted steps. A stop can
 		# restart the foot plan on the opposite side of the stride cycle.
 		var phase=cos(motion.clock)
+		# A lunge plants both feet and freezes the old stride clock.
+		# Move the shoulder load to the trailing support before the
+		# reaching foot lifts. Rejoin the actual swing during toe-off.
+		var grip=data.get("swing")
+		if grip!=null and grip.resolved and grip.elapsed>=grip.finish-.175:
+			var to_lift=grip.finish-.065-grip.elapsed
+			var seed=1. if grip.arm=="L" else -1.
+			if to_lift>0.:
+				phase=lerpf(phase,seed,1.-smoothstep(-.012,.11,to_lift))
+			elif grip.elapsed<grip.finish:
+				phase=lerpf(seed,phase,smoothstep(0.,.065,-to_lift))
 		if motion.settling:stride_pose.braking=true
 		if stride_pose.braking:
 			stride_pose.arm_wave=move_toward(stride_pose.arm_wave,phase,dt*13.4)
