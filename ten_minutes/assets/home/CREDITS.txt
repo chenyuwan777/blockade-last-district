@@ -1,0 +1,28 @@
+# 室内美术来源
+
+以下素材由 Poly Haven 以 CC0 1.0 发布。项目使用 1K 模型和 PBR 材质，调整了模型尺度、贴图压缩和色调。
+https://polyhaven.com/license
+
+chinese_sofa — Kirill Sannikov — https://polyhaven.com/a/chinese_sofa
+television_02 — Benny Weimer — https://polyhaven.com/a/television_02
+chinese_tea_table — Kirill Sannikov — https://polyhaven.com/a/chinese_tea_table
+chinese_cabinet — Kirill Sannikov — https://polyhaven.com/a/chinese_cabinet
+desk_lamp_arm_01 — Yann Kervran, Kuutti Siitonen — https://polyhaven.com/a/desk_lamp_arm_01
+folding_wooden_stool — Ulan Cabanilla — https://polyhaven.com/a/folding_wooden_stool
+wooden_cutting_board — Kuutti Siitonen — https://polyhaven.com/a/wooden_cutting_board
+wooden_broom — Balen — https://polyhaven.com/a/wooden_broom
+painted_wooden_chair_01 — Kuutti Siitonen — https://polyhaven.com/a/painted_wooden_chair_01
+wooden_table_02 — Serhii Khromov — https://polyhaven.com/a/wooden_table_02
+old_wooden_floor_02 — Charlotte Baglioni, Jenelle van Heerden — https://polyhaven.com/a/old_wooden_floor_02
+wood_cabinet_worn_long — Dimitrios Savva, Rico Cilliers — https://polyhaven.com/a/wood_cabinet_worn_long
+white_plaster_02 — Rob Tuytel — https://polyhaven.com/a/white_plaster_02
+quatrefoil_jacquard_fabric — colormass, Rico Cilliers — https://polyhaven.com/a/quatrefoil_jacquard_fabric
+urban_courtyard_02 — Sergej Majboroda — https://polyhaven.com/a/urban_courtyard_02
+
+建筑、窗帘、床上软装、课程表、练习页和校运动会海报为本项目制作。厨房窗景取自 Urban Courtyard 02 全景，经过裁切与傍晚调色。卧室窗外的小区景观、合照的楼下背景及番茄炒蛋表面图为本项目原创的 AI 生成图像。青花线米碗、餐盘和菜肴的体积在游戏中建模。合照里的同学、表情和脚下的阴影在游戏内实时绘制。
+potted_plant_01 — Rico Cilliers — https://polyhaven.com/a/potted_plant_01
+wicker_basket_01 — Kuutti Siitonen — https://polyhaven.com/a/wicker_basket_01
+pot_enamel_01 — Kuutti Siitonen — https://polyhaven.com/a/pot_enamel_01
+vintage_electric_kettle — SV Garip — https://polyhaven.com/a/vintage_electric_kettle
+binder_notebook — DaDrood — https://polyhaven.com/a/binder_notebook
+throw_pillows_01 — Serhii Khromov — https://polyhaven.com/a/throw_pillows_01

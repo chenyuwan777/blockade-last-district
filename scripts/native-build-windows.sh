@@ -7,7 +7,7 @@ template_archive="$project_root/tools/downloads/Godot_v4.7.2-stable_export_templ
 template_dir="$project_root/tools/templates"
 template_output="$template_dir/windows_release_x86_64.exe"
 build_dir="$project_root/builds"
-package_name="Blockade-v0.9.0-Windows-x86_64"
+package_name="Blockade-v0.14.26-Windows-x86_64"
 package_output="$build_dir/$package_name"
 zip_output="$build_dir/$package_name.zip"
 prepare_only=false
@@ -27,7 +27,7 @@ if [[ ! -x "$godot_bin" ]]; then
   printf 'Godot executable not found: %s\nSet GODOT_BIN to the Godot 4.7.2 editor executable.\n' "$godot_bin" >&2
   exit 1
 fi
-for notice in Godot-LICENSE.txt Godot-COPYRIGHT.txt SOURCES.txt Characters-CC0.txt Characters-SOURCES.txt City-Downtown-License.txt City-Sources.txt Interiors-Sources.txt Street-Props-Sources.txt Adult-Base-License.txt Adult-Outfits-License.txt Adult-Animations-License.txt Adult-Zombies-License.txt Adult-Sources.txt Scanned-Surfaces-Sources.txt Field-Art-Sources.txt MakeHuman-Assets-CC0.txt Realistic-Characters-Sources.txt Audio-Sources.txt; do
+for notice in Sentinel-Sources.txt Infinite-Scan_License.txt Godot-LICENSE.txt Godot-COPYRIGHT.txt SOURCES.txt Characters-CC0.txt Characters-SOURCES.txt City-Downtown-License.txt City-Sources.txt Interiors-Sources.txt Street-Props-Sources.txt Adult-Base-License.txt Adult-Outfits-License.txt Adult-Animations-License.txt Adult-Zombies-License.txt Adult-Sources.txt Scanned-Surfaces-Sources.txt Field-Art-Sources.txt MakeHuman-Assets-CC0.txt Realistic-Characters-Sources.txt Audio-Sources.txt; do
   if [[ ! -s "$project_root/native/assets/licenses/$notice" ]]; then
     printf 'Required attribution is missing: %s\n' "$notice" >&2
     exit 1
@@ -77,11 +77,12 @@ done
 mkdir -p "$prepared_package/ThirdPartyNotices"
 cp "$project_root/native/assets/licenses/"*.txt "$prepared_package/ThirdPartyNotices/"
 cat > "$prepared_package/READ-ME.txt" <<'NOTICE'
-Blockade 0.9.0 — Windows x86_64 development build
+Blockade 0.14.26 — Windows x86_64 development build
 
 Extract the whole archive before launching Blockade.exe.
 Keep Blockade.pck and ThirdPartyNotices next to the executable.
-Mouse and keyboard are required; press F1 for controls.
+F1-F4 select a defender. 1-4 order a move. R repairs the gate.
+Space starts or pauses. M switches drills. P opens the solo viewer. H toggles the interface.
 
 This build is cross-exported from Godot 4.7.2. It is unsigned and has not
 been tested on a Windows machine. It is not a finished Steam release.

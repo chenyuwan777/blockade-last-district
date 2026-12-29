@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121b1d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>封锁线 · 最后街区</title><link rel="stylesheet" href="field.css">
+</head><body>
+<main>
+<header>
+<div class="row"><button data-op="menu" aria-label="保存并回到行动档案">档案</button>
+<strong id="clock">00:00</strong><b id="wave">部署</b>
+<button data-op="speed" id="speed">1×</button><button class="gold" data-op="start" id="run">开始行动</button></div>
+<div class="line" id="objective"></div>
+</header>
+<section id="map" aria-label="街区战场，轻点路面下令，单指拖动，双指缩放">
+<canvas id="world"></canvas><canvas id="marks"></canvas>
+<div class="tools"><button data-op="overview">全景</button><button data-op="follow">跟队</button></div>
+<div id="report" role="status" hidden></div>
+</section>
+<footer>
+<div id="teams"></div>
+<div id="room" hidden>
+<div class="row"><strong id="roomName"></strong><button data-op="overview">收起</button></div>
+<div id="floors" class="row"></div>
+<div class="line" id="roomInfo"></div>
+<div class="row"><button class="gold" data-op="garrison" id="deploy">驻防</button><button data-op="repair" id="repair">修复</button><button data-op="resupply" id="restock">补给</button></div>
+</div>
+<div id="street">
+<div id="hint" class="line"></div>
+<div class="row"><button id="advance" data-kind="attack_move">推进</button><button id="grenade" data-kind="grenade">手雷</button><button data-op="hold">坚守</button><button data-op="junction" id="meeting">去路口</button><button data-panel="unit">队员</button></div>
+</div>
+</footer>
+</main>
+<section class="shade" id="roster" hidden><article>
+<div class="row"><h2 id="teamName"></h2><button data-panel="close">关闭</button></div>
+<p id="teamInfo"></p><div id="members"></div>
+<div class="row"><button data-op="heal">原地自救</button><button data-op="resupply">补给</button><button data-op="retreat">撤退</button></div>
+<p id="supply"></p><small>呼叫医疗会派医疗兵接近伤员。原地自救会停下本队。查看队员时战斗继续，可先暂停。</small>
+</article></section>
+<section id="home" class="shade"><article>
+<div class="district">河港 / 第七区　　行动档案</div><h1>封锁线<em>最后街区</em></h1>
+<div id="loading" role="status">正在接入街区 · 首次加载约 12 MB</div>
+<button id="retry" hidden>重新加载</button>
+<div id="choices" hidden>
+<button class="gold" id="trial" data-new="trial">诊所护送 <span>02:00</span></button>
+<p>带 3 名居民到中央路口。点「开始行动」后，选步枪队，点「去路口」。接应从 01:30 开始。</p>
+<button class="resume" data-load="trial" hidden>继续上次护送</button>
+<button id="action" data-new="action">街区行动 <span>08:00 撤离</span></button>
+<p>救出公寓 12 人，修好变电站。撤离窗口持续一分钟，带至少 4 名队员在路口集合。</p>
+<button class="resume" data-load="action" hidden>继续街区行动</button>
+<details><summary>触屏操作与存档</summary>
+<p>点队卡选队，点路面移动。单指拖动地图，双指缩放。点「跟队」拉近，点「全景」找回街区。黄点是居民，红点是感染者。</p>
+<p>点建筑名查看内部，切楼层后点「驻防」。点金色搜索标记搜柜台，点室内空地调动。工程组要在变电站点「恢复供电」。</p>
+<p>战斗中可以暂停下令。点「队员」查状态或叫医疗兵。两种任务各有一个本机存档，离开页面时自动暂停。清除浏览器数据会失去进度。</p></details>
+</div>
+<div id="result" hidden><h2 id="outcome"></h2><p id="summary"></p><button class="gold" data-op="menu">返回档案</button></div>
+<div class="links"><a href="guide.html" target="_blank" rel="noopener">电脑版操作指南</a><a href="Godot-LICENSE.txt" target="_blank" rel="noopener">Godot</a><a href="Godot-COPYRIGHT.txt" target="_blank" rel="noopener">许可</a><a href="Characters-SOURCES.txt" target="_blank" rel="noopener">角色</a><a href="Characters-CC0.txt" target="_blank" rel="noopener">CC0</a></div>
+</article></section>
+<script src="district.js"></script><script src="field.js"></script>
+</body></html>

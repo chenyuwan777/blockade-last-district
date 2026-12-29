@@ -1,0 +1,326 @@
+封锁线 · 滨河公寓 v0.14.23
+Godot 4.7.2  /  60 Hz  /  --headless --audio-driver Dummy  /  独立 HOME 与数据目录
+不含画面、帧率或真机触控板验收。
+
+统一检查  scripts/native-check.sh  ·  42 组通过
+01  test_orders    ORDERS: 281 checks, 0 failures
+02  test_relief    RELIEF: 155 checks, 0 failures
+03  test_shelter    SHELTER: 181 checks, 0 failures
+04  test_rounds    ROUNDS: 101 checks, 0 failures
+05  test_detail    FIELD DETAIL: 351 checks, 0 failures
+06  test_stride    STRIDE: 218 checks, 0 failures
+07  test_stair_load    STAIR LOAD: 279 checks, 0 failures
+08  test_turn    TURN: 92 checks, 0 failures
+09  test_bearing    BEARING: 824 checks, 0 failures
+10  test_aid    FIELD AID: 259 checks, 0 failures
+11  test_grapple    STAIR GRAPPLE: 605 checks, 0 failures
+12  test_impact    IMPACT: 397 checks, 0 failures
+13  test_rainwear    SOUTH RAINWEAR: 189 checks, 0 failures
+14  test_rain    SOUTH RAIN: 327 checks, 0 failures
+15  test_dining    DINING: 121 checks, 0 failures
+16  test_stair_glass    STAIR GLASS: 2214 checks, 0 failures
+17  test_door_contact    ENTRY: 1218 checks, 0 failures
+18  test_panel    PANEL: 1334 checks, 0 failures
+19  test_feet    FOOTING: 127 checks, 0 failures
+20  test_medic    MEDIC: 436 checks, 0 failures
+21  test_gate    GATE: 539 checks, 0 failures
+22  test_duo    SOUTH DUO: 272 checks, 0 failures
+23  test_grip    SOUTH HAND: 212 checks, 0 failures
+24  test_eyes    SOUTH EYES: 49 checks, 0 failures
+25  test_night    FIRST NIGHT: 235 checks, 0 failures
+26  test_ten_nights    TEN NIGHTS: 20 checks, 0 failures
+27  test_live_nights    LIVE NIGHTS: 49 checks, 0 failures
+28  test_sentinel    SENTINEL regression   checks complete   errors=0   gear=528   bar=(661.0, 62.0)
+29  test_hold    HOLD3D: 124 checks, 0 failures
+30  test_simulation    Native simulation: 28 cases, 66793 checks, 0 failures
+31  test_interface    103 PASS
+32  test_lifecycle    Native lifecycle: 23 checks, 0 failures
+33  test_operations    Native operations: 28 checks, 0 failures
+34  test_command_feedback    Native command feedback: 15 checks, 0 failures
+35  test_command_ui    Native command UI: 58 checks, 0 failures
+36  test_audio    Native audio: 40 checks, 0 failures
+37  test_street_life    Native street life: 39 checks, 0 failures
+38  test_field_art    Native field art: 23 checks, 0 failures; worst palm error 0.00000 m
+39  test_escort    Native escort: 20 checks, 0 failures
+40  test_camera_tracks    Camera and ground routes: 21 checks, 0 failures
+41  test_field_medicine    Field medicine: 46 checks, 0 failures
+42  test_escort_ui    Native escort UI: 12 checks, 0 failures
+
+Mac 应用已通过本地签名、隔离启动和压缩文件校验。新旧应用版本为 0.14.23 和 0.14.22。
+安装包中的资源包与本地应用内容一致。以下路径已在实际资源包中找到。
+hold/night/command_pointer.gdc
+hold/night/order_history.gdc
+hold/night/field_aid.gdc
+hold/night/gauze.gdc
+hold/night/aid_view.gdc
+hold/night/shot_effects.gdc
+hold/night/field_detail.gdc
+hold/night/street_rain.gdc
+hold/infected_stride.gdc
+hold/infected_legs.gdc
+hold/infected_tailor.gdc
+hold/night/footwork.gdc
+hold/infected_clothing.gdshader
+hold/night/stair_clock.gdc
+hold/night/weapon_sling.gdc
+hold/night/weapon_sling.gdshader
+hold/night/cheek_rest.gdc
+hold/night/turn_course.gdc
+hold/night/stair_rail.gdc
+hold/night/rail_brace.gdc
+hold/grapple_pose.gdc
+hold/night/shoulder_pad.gdc
+hold/night/shoulder_pad.gdshader
+sentinel/head_mid.bin
+sentinel/head_far.bin
+hold/night/watch.gdc
+hold/night/rifleman.gdc
+scripts/rifle_pose.gdc
+hold/night/support_hand.gdc
+hold/night/screen.gdc
+hold/night/dining_surface.gdc
+hold/night/evidence.gdc
+hold/night/pane.gdc
+hold/night/window_rain.gdc
+hold/night/rain_view.gdc
+hold/night/weather.gdc
+hold/rooms.gdc
+hold/night/glass.gdshader
+hold/night/moisture.gdshaderinc
+hold/night/stair_glass.gdc
+hold/apartment.gdc
+hold/night/rain.gdshader
+hold/defense.gdc
+hold/door_contact.gdc
+hold/door_pose.gdc
+hold/infected.gdc
+hold/infected_face.gdc
+hold/night/tracks.gdc
+hold/night/first.gdc
+hold/game.gdc
+hold/night/relief.gdc
+hold/night/relief_menu.gdc
+hold/night/care_space.gdc
+
+SHA-256
+ee0d4b2124d58ef3617b134bf7b905740c2d64f3596075b434e84d2e2e66a49d  Blockade-v0.14.23-macOS.zip
+adf542daef591ff950ea33a5de6db5533e7aec831cb5e9fc3f08b80255bbb3d8  Blockade-v0.14.23-source.zip
+a6510ea2e5ca5f549cbecbbcb4c95646977cfeeaf8ae10f8e16315978ecf5fb9  Blockade-v0.14.23-live-audit.zip
+f0cc90276f803c2b6d3c38024c3e9fc77f622c1564a2119c315a897e80068dd7  Blockade-v0.14.23-live.html
+
+after  189 checks, 0 failures
+LIVE NIGHT idle {"ammo":[7,6,15,13],"bad_rig":0,"breach":[[2026,6,"walker",[6372,32400,-42800]],[2036,8,"walker",[14028,32400,-42800]],[2041,9,"walker",[6372,32400,-42800]]],"care":[0,0,0],"door":0.0,"fired":[11,12,3,23],"flashes":[11,12,3,23],"gap":0.0,"guard_foe":[0,547],"history":[],"hits":17,"kits":2,"life":[100.0,100.0,0.0,100.0],"melee":6,"mode":"lost","nodes":[1685,0,5752,1370466693],"opened":1447,"shots":49,"snapshot":[34.016666666666,0.0,0.0166666666666667,3,0,0,0,-1,0,false,0,false,93,1,48,30,164,0,3,0,1,8,2,"(-9.253083, 21.2467, 21.44077)",[11,12,3,23],0.0,2,true,false,false,[7,6,15,13],true,34.016666666666],"spawn":25,"stopped":14,"ticks":2041,"waiting":[0,0,0,0]}
+LIVE RESET idle [1386, 0, 4997, 1329088213] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE NIGHT lens {"ammo":[7,6,15,13],"bad_rig":0,"breach":[[2026,6,"walker",[6372,32400,-42800]],[2036,8,"walker",[14028,32400,-42800]],[2041,9,"walker",[6372,32400,-42800]]],"care":[0,0,0],"door":0.0,"fired":[11,12,3,23],"flashes":[11,12,3,23],"gap":0.0,"guard_foe":[0,547],"history":[],"hits":17,"kits":2,"life":[100.0,100.0,0.0,100.0],"melee":6,"mode":"lost","nodes":[1685,0,5758,1372049945],"opened":1447,"shots":49,"snapshot":[34.016666666666,0.0,0.0166666666666667,3,0,0,0,-1,0,false,0,false,93,1,48,30,164,0,3,0,1,8,2,"(-6.441415, 19.19879, 17.05045)",[11,12,3,23],0.0,2,true,false,false,[7,6,15,13],true,34.016666666666],"spawn":25,"stopped":14,"ticks":2041,"waiting":[0,0,0,0]}
+LIVE RESET lens [1386, 0, 4997, 1329182933] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE NIGHT single {"ammo":[7,6,15,13],"bad_rig":0,"breach":[[2026,6,"walker",[6372,32400,-42800]],[2036,8,"walker",[14028,32400,-42800]],[2041,9,"walker",[6372,32400,-42800]]],"care":[0,0,0],"door":0.0,"fired":[11,12,3,23],"flashes":[11,12,3,23],"gap":0.0,"guard_foe":[0,547],"history":[],"hits":17,"kits":2,"life":[100.0,100.0,0.0,100.0],"melee":6,"mode":"lost","nodes":[1685,0,5758,1372050561],"opened":1447,"shots":49,"snapshot":[34.016666666666,0.0,0.0166666666666667,3,0,0,0,-1,0,false,0,false,93,1,48,30,164,0,3,0,1,8,2,"(-6.441415, 19.19879, 17.05045)",[11,12,3,23],0.0,2,true,false,false,[7,6,15,13],true,34.016666666666],"spawn":25,"stopped":14,"ticks":2041,"waiting":[0,0,0,0]}
+LIVE RESET single [1386, 0, 4997, 1329182933] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE NIGHT pair {"ammo":[4,13,7,0],"bad_rig":0,"breach":[[3659,32,"runner",[14028,32400,-42800]],[3669,34,"walker",[10200,32400,-42800]],[3679,35,"walker",[14028,32400,-42800]]],"care":[0,0,0],"door":0.0,"fired":[32,23,11,54],"flashes":[32,23,11,54],"gap":0.0,"guard_foe":[42,1255],"history":[[0.0,3,1,""],[44.9999999999987,3,2,""],[51.9999999999983,3,1,""]],"hits":17,"kits":2,"life":[100.0,100.0,0.0,100.0],"melee":7,"mode":"lost","nodes":[1644,0,5650,1369869149],"opened":1648,"shots":120,"snapshot":[61.3166666666645,0.0,0.0166666666666667,3,3,0,0,-1,0,false,0,false,137,0,48,30,164,0,3,0,0,6,2,"(-9.253083, 21.2467, 21.44077)",[32,23,11,54],0.0,2,true,false,false,[4,13,7,0],true,61.3166666666645],"spawn":48,"stopped":39,"ticks":3679,"waiting":[0,0,0,0]}
+LIVE RESET pair [1386, 0, 4997, 1329109317] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE NIGHT swap {"ammo":[10,3,18,11],"bad_rig":0,"breach":[[2035,8,"walker",[14028,32400,-42800]],[2037,7,"walker",[10200,32400,-42800]],[2222,13,"runner",[10200,32400,-42800]]],"care":[0,0,0],"door":45.0,"fired":[8,15,0,43],"flashes":[8,15,0,43],"gap":0.0,"guard_foe":[69,486],"history":[[0.0,1,0,"relief"],[12.0000000000002,3,1,""],[24.9999999999999,2,3,""],[32.9999999999994,2,3,"gate"],[34.616666666666,2,3,"done"]],"hits":17,"kits":1,"life":[100.0,100.0,100.0,100.0],"melee":3,"mode":"lost","nodes":[1577,0,5479,1351799377],"opened":1544,"shots":66,"snapshot":[37.0333333333325,0.0,0.0333333333333333,2,5,0,0,-1,0,false,0,false,91,0,48,30,124,0,3,0,0,5,0,"(-9.253083, 21.2467, 21.44077)",[8,15,0,43],45.0,1,true,false,false,[10,3,18,11],true,37.0333333333325],"spawn":27,"stopped":19,"ticks":2222,"waiting":[0,0,0,0]}
+LIVE RESET swap [1386, 0, 5008, 1337848569] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE NIGHT queue {"ammo":[16,1,14,12],"bad_rig":0,"breach":[[2202,4,"runner",[10200,32400,-42800]],[2212,6,"walker",[6372,32400,-42800]],[2222,13,"runner",[10200,32400,-42800]]],"care":[1,0,0],"door":0.0,"fired":[20,17,4,24],"flashes":[20,17,4,24],"gap":0.0,"guard_foe":[146,662],"history":[[0.0,2,3,""],[0.0,3,3,""],[11.0000000000001,2,2,""],[11.0000000000001,3,1,""],[15.0000000000003,2,3,"gate"],[18.0333333333336,2,3,"done"],[18.0333333333336,2,2,""],[34.1999999999993,3,2,"aid"],[35.4666666666659,3,1,""]],"hits":25,"kits":1,"life":[100.0,100.0,0.0,100.0],"melee":6,"mode":"lost","nodes":[1575,0,5471,1352110725],"opened":1506,"shots":65,"snapshot":[37.0333333333325,0.0,0.0333333333333333,2,9,0,0,-1,0,false,0,false,107,0,48,30,164,0,3,0,0,4,1,"(-0.427023, 4.929338, -5.234456)",[20,17,4,24],0.0,1,true,false,false,[16,1,14,12],true,37.0333333333325],"spawn":27,"stopped":20,"ticks":2222,"waiting":[0,0,155,140]}
+LIVE RESET queue [1386, 0, 5008, 1337858377] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE NIGHT gate {"ammo":[0,18,15,12],"bad_rig":0,"breach":[[2585,17,"walker",[14028,32400,-42800]],[2589,9,"walker",[6372,32400,-42800]],[2604,15,"walker",[6372,32400,-42800]]],"care":[1,0,0],"door":0.0,"fired":[18,18,3,24],"flashes":[18,18,3,24],"gap":0.0,"guard_foe":[52,944],"history":[[0.0,2,3,""],[18.0000000000003,2,3,"gate"],[19.6166666666668,2,3,"done"],[21.0000000000001,2,3,"gate"],[22.6166666666667,2,3,"done"],[28.9999999999996,3,2,""],[31.3999999999995,3,3,"aid"],[33.7333333333327,3,2,""]],"hits":31,"kits":0,"life":[100.0,100.0,0.0,0.0],"melee":12,"mode":"lost","nodes":[1755,0,5943,1376854365],"opened":1825,"shots":63,"snapshot":[43.3999999999988,0.0,0.1,2,8,0,0,-1,0,false,0,false,91,0,48,30,164,0,3,0,0,13,0,"(-1.04096, 2.13785, 3.796638)",[18,18,3,24],0.0,0,true,false,true,[0,18,15,12],true,43.3999999999988],"spawn":31,"stopped":15,"ticks":2604,"waiting":[0,0,0,0]}
+LIVE RESET gate [1386, 0, 5008, 1337859433] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE NIGHT left {"ammo":[9,11,11,1],"bad_rig":0,"breach":[[3458,29,"runner",[14028,32400,-42800]],[3471,30,"runner",[6372,32400,-42800]],[3483,31,"runner",[10200,32400,-42800]]],"care":[0,0,0],"door":0.0,"fired":[27,25,7,53],"flashes":[27,25,7,53],"gap":0.0,"guard_foe":[49,1048],"history":[[0.0,1,1,""],[11.0000000000001,3,1,""],[39.999999999999,3,2,""],[49.9999999999984,3,1,""]],"hits":17,"kits":2,"life":[100.0,100.0,0.0,100.0],"melee":5,"mode":"lost","nodes":[1674,0,5747,1379920741],"opened":1976,"shots":112,"snapshot":[58.049999999998,0.0,0.05,3,4,0,0,-1,0,false,0,false,122,2,48,30,164,0,3,0,1,7,2,"(5.526035, 4.815468, 3.59781)",[27,25,7,53],0.0,2,true,false,false,[9,11,11,1],true,58.049999999998],"spawn":44,"stopped":34,"ticks":3483,"waiting":[0,0,0,0]}
+LIVE RESET left [1386, 0, 5008, 1337862313] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE NIGHT care {"ammo":[10,12,11,1],"bad_rig":0,"breach":[[3396,28,"runner",[10200,32400,-42800]],[3406,29,"runner",[14028,32400,-42800]],[3420,30,"runner",[6372,32400,-42800]]],"care":[1,1,1],"door":0.0,"fired":[26,24,7,53],"flashes":[26,24,7,53],"gap":0.0,"guard_foe":[51,989],"history":[[0.0,1,1,""],[11.0000000000001,3,1,""],[39.999999999999,3,2,"aid"],[47.3666666666653,2,1,"dressed"],[47.3666666666653,3,1,""]],"hits":17,"kits":2,"life":[100.0,100.0,0.0,100.0],"melee":8,"mode":"lost","nodes":[1627,0,5620,1378383809],"opened":1976,"shots":110,"snapshot":[56.999999999998,0.0,0.1,3,5,0,0,-1,0,false,9,false,112,0,48,30,164,1,2,1,0,5,2,"(-0.427023, 4.929338, -5.234456)",[26,24,7,53],0.0,2,true,false,false,[10,12,11,1],true,56.999999999998],"spawn":43,"stopped":35,"ticks":3420,"waiting":[0,0,0,0]}
+LIVE RESET care [1386, 0, 5008, 1337863681] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE NIGHT rotate {"ammo":[6,9,2,12],"bad_rig":0,"breach":[],"care":[0,0,0],"door":0.0,"fired":[48,45,16,96],"flashes":[48,45,16,96],"gap":0.0,"guard_foe":[37,1817],"history":[[0.0,3,1,""],[0.0,1,0,""],[52.4999999999983,3,2,""]],"hits":17,"kits":2,"life":[100.0,100.0,28.0,100.0],"melee":7,"mode":"won","nodes":[1575,0,5464,1375239457],"opened":3139,"shots":205,"snapshot":[90.0,0.0,0.1,3,3,0,0,-1,0,false,0,false,156,1,48,30,164,0,3,0,0,4,1,"(-9.253083, 21.2467, 21.44077)",[48,45,16,96],0.0,2,true,false,false,[6,9,2,12],true,89.9999999999962],"spawn":72,"stopped":68,"ticks":5400,"waiting":[0,0,0,0]}
+LIVE RESET rotate [1386, 0, 5008, 1338001993] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+
+repeat23  71 checks, 0 failures
+LIVE NIGHT rotate {"ammo":[6,9,2,12],"bad_rig":0,"breach":[],"care":[0,0,0],"door":0.0,"fired":[48,45,16,96],"flashes":[48,45,16,96],"gap":0.0,"guard_foe":[37,1817],"history":[[0.0,3,1,""],[0.0,1,0,""],[52.4999999999983,3,2,""]],"hits":17,"kits":2,"life":[100.0,100.0,28.0,100.0],"melee":7,"mode":"won","nodes":[1574,0,5446,1372883417],"opened":3139,"shots":205,"snapshot":[90.0,0.0,0.0833333333333333,3,3,0,0,-1,0,false,0,false,156,0,48,30,164,0,3,0,0,4,1,"(-9.253083, 21.2467, 21.44077)",[48,45,16,96],0.0,2,true,false,false,[6,9,2,12],true,89.9999999999962],"spawn":72,"stopped":68,"ticks":5400,"waiting":[0,0,0,0]}
+LIVE RESET rotate [1386, 0, 4998, 1337049117] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE NIGHT swap {"ammo":[10,3,18,11],"bad_rig":0,"breach":[[2035,8,"walker",[14028,32400,-42800]],[2037,7,"walker",[10200,32400,-42800]],[2222,13,"runner",[10200,32400,-42800]]],"care":[0,0,0],"door":45.0,"fired":[8,15,0,43],"flashes":[8,15,0,43],"gap":0.0,"guard_foe":[69,486],"history":[[0.0,1,0,"relief"],[12.0000000000002,3,1,""],[24.9999999999999,2,3,""],[32.9999999999994,2,3,"gate"],[34.616666666666,2,3,"done"]],"hits":17,"kits":1,"life":[100.0,100.0,100.0,100.0],"melee":3,"mode":"lost","nodes":[1577,0,5476,1351558493],"opened":1544,"shots":66,"snapshot":[37.0333333333325,0.0,0.0333333333333333,2,5,0,0,-1,0,false,0,false,91,0,48,30,124,0,3,0,0,5,0,"(-9.253083, 21.2467, 21.44077)",[8,15,0,43],45.0,1,true,false,false,[10,3,18,11],true,37.0333333333325],"spawn":27,"stopped":19,"ticks":2222,"waiting":[0,0,0,0]}
+LIVE RESET swap [1386, 0, 5005, 1337607685] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE NIGHT swap {"ammo":[10,3,18,11],"bad_rig":0,"breach":[[2035,8,"walker",[14028,32400,-42800]],[2037,7,"walker",[10200,32400,-42800]],[2222,13,"runner",[10200,32400,-42800]]],"care":[0,0,0],"door":45.0,"fired":[8,15,0,43],"flashes":[8,15,0,43],"gap":0.0,"guard_foe":[69,486],"history":[[0.0,1,0,"relief"],[12.0000000000002,3,1,""],[24.9999999999999,2,3,""],[32.9999999999994,2,3,"gate"],[34.616666666666,2,3,"done"]],"hits":17,"kits":1,"life":[100.0,100.0,100.0,100.0],"melee":3,"mode":"lost","nodes":[1577,0,5476,1351558493],"opened":1544,"shots":66,"snapshot":[37.0333333333325,0.0,0.0333333333333333,2,5,0,0,-1,0,false,0,false,91,0,48,30,124,0,3,0,0,5,0,"(-9.253083, 21.2467, 21.44077)",[8,15,0,43],45.0,1,true,false,false,[10,3,18,11],true,37.0333333333325],"spawn":27,"stopped":19,"ticks":2222,"waiting":[0,0,0,0]}
+LIVE RESET swap [1386, 0, 5005, 1337607685] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE NIGHT swap {"ammo":[10,3,18,11],"bad_rig":0,"breach":[[2035,8,"walker",[14028,32400,-42800]],[2037,7,"walker",[10200,32400,-42800]],[2222,13,"runner",[10200,32400,-42800]]],"care":[0,0,0],"door":45.0,"fired":[8,15,0,43],"flashes":[8,15,0,43],"gap":0.0,"guard_foe":[69,486],"history":[[0.0,1,0,"relief"],[12.0000000000002,3,1,""],[24.9999999999999,2,3,""],[32.9999999999994,2,3,"gate"],[34.616666666666,2,3,"done"]],"hits":17,"kits":1,"life":[100.0,100.0,100.0,100.0],"melee":3,"mode":"lost","nodes":[1577,0,5476,1351558493],"opened":1544,"shots":66,"snapshot":[37.0333333333325,0.0,0.0333333333333333,2,5,0,0,-1,0,false,0,false,91,0,48,30,124,0,3,0,0,5,0,"(-9.253083, 21.2467, 21.44077)",[8,15,0,43],45.0,1,true,false,false,[10,3,18,11],true,37.0333333333325],"spawn":27,"stopped":19,"ticks":2222,"waiting":[0,0,0,0]}
+LIVE RESET swap [1386, 0, 5005, 1337607685] [false, false, false, false] [0.0, 0.0, 0.0, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+
+before  189 checks, 40 failures
+LIVE NIGHT idle {"ammo":[7,6,15,13],"bad_rig":0,"breach":[[2026,6,"walker",[6372,32400,-42800]],[2036,8,"walker",[14028,32400,-42800]],[2041,9,"walker",[6372,32400,-42800]]],"care":[0,0,0],"door":0.0,"fired":[11,12,3,23],"flashes":[11,12,3,22],"gap":0.0,"guard_foe":[0,547],"history":[],"hits":17,"kits":2,"life":[100.0,100.0,0.0,100.0],"melee":6,"mode":"lost","nodes":[1685,0,5752,1370449892],"opened":1447,"shots":49,"snapshot":[34.016666666666,0.0833333333333428,0.0166666666666667,3,0,0,0,-1,0,false,0,false,93,1,48,30,164,0,3,0,1,8,2,"(-9.253083, 21.2467, 21.44077)",[11,12,3,22],0.0,2,true,false,false,[7,6,15,13],true,34.016666666666],"spawn":25,"stopped":14,"ticks":2041,"waiting":[0,0,0,0]}
+LIVE ISSUE idle 2041 every final flash visible
+LIVE ISSUE idle 2041 settlement shields map
+LIVE RESET idle [1386, 0, 4997, 1329072852] [false, false, false, false] [0.0, 0.0, 0.01666666666667, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE ISSUE idle 2041 clean deployment
+LIVE NIGHT lens {"ammo":[7,6,15,13],"bad_rig":0,"breach":[[2026,6,"walker",[6372,32400,-42800]],[2036,8,"walker",[14028,32400,-42800]],[2041,9,"walker",[6372,32400,-42800]]],"care":[0,0,0],"door":0.0,"fired":[11,12,3,23],"flashes":[11,12,3,22],"gap":0.0,"guard_foe":[0,547],"history":[],"hits":17,"kits":2,"life":[100.0,100.0,0.0,100.0],"melee":6,"mode":"lost","nodes":[1685,0,5758,1372033976],"opened":1447,"shots":49,"snapshot":[34.016666666666,0.0833333333333428,0.0166666666666667,3,0,0,0,-1,0,false,0,false,93,1,48,30,164,0,3,0,1,8,2,"(-6.441415, 19.19879, 17.05045)",[11,12,3,22],0.0,2,true,false,false,[7,6,15,13],true,34.016666666666],"spawn":25,"stopped":14,"ticks":2041,"waiting":[0,0,0,0]}
+LIVE ISSUE lens 2041 every final flash visible
+LIVE ISSUE lens 2041 settlement shields map
+LIVE RESET lens [1386, 0, 4997, 1329167284] [false, false, false, false] [0.0, 0.0, 0.01666666666667, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE ISSUE lens 2041 clean deployment
+LIVE ISSUE single 2041 grouping and lens 1
+LIVE ISSUE single 2041 grouping and lens 2
+LIVE NIGHT single {"ammo":[7,6,15,13],"bad_rig":0,"breach":[[2026,6,"walker",[6372,32400,-42800]],[2036,8,"walker",[14028,32400,-42800]],[2041,9,"walker",[6372,32400,-42800]]],"care":[0,0,0],"door":0.0,"fired":[11,12,3,23],"flashes":[11,12,3,22],"gap":0.0,"guard_foe":[0,547],"history":[],"hits":17,"kits":2,"life":[100.0,100.0,0.0,100.0],"melee":6,"mode":"lost","nodes":[1685,0,5758,1372034592],"opened":1447,"shots":49,"snapshot":[34.016666666666,0.0,0.0333333333333333,3,0,0,0,-1,0,false,0,false,93,1,48,30,164,0,3,0,1,8,2,"(-6.441415, 19.19879, 17.05045)",[11,12,3,22],0.0,2,true,false,false,[7,6,15,13],true,34.016666666666],"spawn":25,"stopped":14,"ticks":2041,"waiting":[0,0,0,0]}
+LIVE ISSUE single 2041 every final flash visible
+LIVE ISSUE single 2041 settlement shields map
+LIVE RESET single [1386, 0, 4997, 1329167284] [false, false, false, false] [0.0, 0.0, 0.03333333333333, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE ISSUE single 2041 clean deployment
+LIVE ISSUE pair 3679 shooting from the assigned root
+LIVE NIGHT pair {"ammo":[4,13,7,0],"bad_rig":0,"breach":[[3659,32,"runner",[14028,32400,-42800]],[3669,34,"walker",[10200,32400,-42800]],[3679,35,"walker",[14028,32400,-42800]]],"care":[0,0,0],"door":0.0,"fired":[32,23,11,54],"flashes":[32,23,11,54],"gap":0.0215868949890137,"guard_foe":[42,1255],"history":[[0.0,3,1,""],[44.9999999999987,3,2,""],[51.9999999999983,3,1,""]],"hits":17,"kits":2,"life":[100.0,100.0,0.0,100.0],"melee":7,"mode":"lost","nodes":[1644,0,5650,1369853244],"opened":1648,"shots":120,"snapshot":[61.3166666666645,0.0833333333333504,0.0166666666666667,3,3,0,0,-1,0,false,0,false,137,0,48,30,164,0,3,0,0,6,2,"(-9.253083, 21.2467, 21.44077)",[32,23,11,54],0.0,2,true,false,false,[4,13,7,0],true,61.3166666666645],"spawn":48,"stopped":39,"ticks":3679,"waiting":[0,0,0,0]}
+LIVE ISSUE pair 3679 settlement shields map
+LIVE RESET pair [1386, 0, 4997, 1329093668] [false, false, false, false] [0.0, 0.0, 0.01666666666667, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE ISSUE pair 3679 clean deployment
+LIVE ISSUE swap 2222 shooting from the assigned root
+LIVE NIGHT swap {"ammo":[10,3,18,11],"bad_rig":0,"breach":[[2035,8,"walker",[14028,32400,-42800]],[2037,7,"walker",[10200,32400,-42800]],[2222,13,"runner",[10200,32400,-42800]]],"care":[0,0,0],"door":45.0,"fired":[8,15,0,43],"flashes":[8,15,0,43],"gap":0.0215868949890137,"guard_foe":[69,486],"history":[[0.0,1,0,"relief"],[12.0000000000002,3,1,""],[24.9999999999999,2,3,""],[32.9999999999994,2,3,"gate"],[34.616666666666,2,3,"done"]],"hits":17,"kits":1,"life":[100.0,100.0,100.0,100.0],"melee":3,"mode":"lost","nodes":[1577,0,5479,1351783288],"opened":1544,"shots":66,"snapshot":[37.0333333333325,0.0666666666666769,0.0333333333333333,2,5,0,0,-1,0,false,0,false,91,0,48,30,124,0,3,0,0,5,0,"(-9.253083, 21.2467, 21.44077)",[8,15,0,43],45.0,1,true,false,false,[10,3,18,11],true,37.0333333333325],"spawn":27,"stopped":19,"ticks":2222,"waiting":[0,0,0,0]}
+LIVE ISSUE swap 2222 settlement shields map
+LIVE RESET swap [1386, 0, 5008, 1337832736] [false, false, false, false] [0.0, 0.0, 0.03333333333333, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE ISSUE swap 2222 clean deployment
+LIVE ISSUE queue 2222 shooting from the assigned root
+LIVE NIGHT queue {"ammo":[16,1,14,12],"bad_rig":0,"breach":[[2202,4,"runner",[10200,32400,-42800]],[2212,6,"walker",[6372,32400,-42800]],[2222,13,"runner",[10200,32400,-42800]]],"care":[1,0,0],"door":0.0,"fired":[20,17,4,24],"flashes":[20,17,4,24],"gap":0.0215868949890137,"guard_foe":[146,662],"history":[[0.0,2,3,""],[0.0,3,3,""],[11.0000000000001,2,2,""],[11.0000000000001,3,1,""],[15.0000000000003,2,3,"gate"],[18.0333333333336,2,3,"done"],[18.0333333333336,2,2,""],[34.1999999999993,3,2,"aid"],[35.4666666666659,3,1,""]],"hits":25,"kits":1,"life":[100.0,100.0,0.0,100.0],"melee":6,"mode":"lost","nodes":[1575,0,5471,1352094604],"opened":1506,"shots":65,"snapshot":[37.0333333333325,0.0666666666666769,0.0333333333333333,2,9,0,0,-1,0,false,0,false,107,0,48,30,164,0,3,0,0,4,1,"(-0.427023, 4.929338, -5.234456)",[20,17,4,24],0.0,1,true,false,false,[16,1,14,12],true,37.0333333333325],"spawn":27,"stopped":20,"ticks":2222,"waiting":[0,0,155,140]}
+LIVE ISSUE queue 2222 settlement shields map
+LIVE RESET queue [1386, 0, 5008, 1337842512] [false, false, false, false] [0.0, 0.0, 0.03333333333333, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE ISSUE queue 2222 clean deployment
+LIVE ISSUE gate 2604 shooting from the assigned root
+LIVE NIGHT gate {"ammo":[0,18,15,12],"bad_rig":0,"breach":[[2585,17,"walker",[14028,32400,-42800]],[2589,9,"walker",[6372,32400,-42800]],[2604,15,"walker",[6372,32400,-42800]]],"care":[1,0,0],"door":0.0,"fired":[18,18,3,24],"flashes":[18,18,3,24],"gap":0.0590480901300907,"guard_foe":[52,944],"history":[[0.0,2,3,""],[18.0000000000003,2,3,"gate"],[19.6166666666668,2,3,"done"],[21.0000000000001,2,3,"gate"],[22.6166666666667,2,3,"done"],[28.9999999999996,3,2,""],[31.3999999999995,3,3,"aid"],[33.7333333333327,3,2,""]],"hits":31,"kits":0,"life":[100.0,100.0,0.0,0.0],"melee":12,"mode":"lost","nodes":[1755,0,5943,1376837732],"opened":1825,"shots":63,"snapshot":[43.3999999999988,0.000000000000012038980923279,0.1,2,8,0,0,-1,0,false,0,false,91,0,48,30,164,0,3,0,0,13,0,"(-1.04096, 2.13785, 3.796638)",[18,18,3,24],0.0,0,true,false,true,[0,18,15,12],true,43.3999999999988],"spawn":31,"stopped":15,"ticks":2604,"waiting":[0,0,0,0]}
+LIVE ISSUE gate 2604 settlement shields map
+LIVE ISSUE gate 2604 reset present
+LIVE RESET gate [1386, 0, 5008, 1337843168] [false, false, false, false] [0.0, 0.0, 0.1, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE ISSUE gate 2604 clean deployment
+LIVE ISSUE left 3483 natural settlement
+LIVE ISSUE left 3483 shooting from the assigned root
+LIVE NIGHT left {"ammo":[9,11,11,1],"bad_rig":0,"breach":[[3458,29,"runner",[14028,32400,-42800]],[3471,30,"runner",[6372,32400,-42800]],[3483,31,"runner",[10200,32400,-42800]]],"care":[0,0,0],"door":0.0,"fired":[27,25,7,53],"flashes":[26,25,7,53],"gap":0.019160270690918,"guard_foe":[49,1048],"history":[[0.0,1,1,""],[11.0000000000001,3,1,""],[39.999999999999,3,2,""],[49.9999999999984,3,1,""]],"hits":17,"kits":2,"life":[100.0,100.0,0.0,100.0],"melee":5,"mode":"lost","nodes":[1674,0,5747,1379901796],"opened":1976,"shots":112,"snapshot":[58.049999999998,0.0500000000000161,0.05,3,4,0,0,-1,0,false,0,false,122,2,48,30,164,0,3,0,1,7,2,"(5.526035, 4.815468, 3.59781)",[26,25,7,53],0.0,2,true,false,false,[9,11,11,1],true,58.049999999998],"spawn":44,"stopped":34,"ticks":3483,"waiting":[0,0,0,0]}
+LIVE ISSUE left 3483 every final flash visible
+LIVE ISSUE left 3483 settlement shields map
+LIVE ISSUE left 3483 reset present
+LIVE RESET left [1386, 0, 5008, 1337842296] [false, false, false, false] [0.0, 0.0, 0.05, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE ISSUE left 3483 clean deployment
+LIVE ISSUE care 660 exact south seat
+LIVE ISSUE care 2693 natural settlement
+LIVE ISSUE care 2693 natural shoulder treated once
+LIVE NIGHT care {"ammo":[13,16,13,17],"bad_rig":0,"breach":[[2651,17,"walker",[14028,32400,-42800]],[2683,18,"walker",[6372,32400,-42800]],[2693,19,"walker",[10200,32400,-42800]]],"care":[1,0,0],"door":0.0,"fired":[23,20,5,19],"flashes":[23,20,5,19],"gap":0.0,"guard_foe":[47,918],"history":[[0.0,1,1,""],[11.0000000000001,3,3,""]],"hits":18,"kits":2,"life":[100.0,100.0,0.0,0.0],"melee":13,"mode":"lost","nodes":[1681,0,5716,1365243616],"opened":1447,"shots":67,"snapshot":[44.8833333333321,0.0166666666666791,0.0833333333333333,2,2,0,0,-1,0,false,9,false,67,0,48,30,164,0,3,0,0,9,1,"(0.680293, 4.17307, -2.798883)",[23,20,5,19],0.0,2,true,true,false,[13,16,13,17],true,44.8833333333321],"spawn":33,"stopped":21,"ticks":2693,"waiting":[0,0,0,0]}
+LIVE ISSUE care 2693 settlement shields map
+LIVE ISSUE care 2693 reset present
+LIVE RESET care [1386, 0, 5008, 1337844616] [false, false, false, false] [0.0, 0.0, 0.08333333333333, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE ISSUE care 2693 clean deployment
+LIVE ISSUE rotate 5400 natural settlement
+LIVE ISSUE rotate 5400 shooting from the assigned root
+LIVE NIGHT rotate {"ammo":[6,9,2,12],"bad_rig":0,"breach":[],"care":[0,0,0],"door":0.0,"fired":[48,45,16,96],"flashes":[48,45,16,96],"gap":0.386279702186584,"guard_foe":[37,1817],"history":[[0.0,3,1,""],[0.0,1,0,""],[52.4999999999983,3,2,""]],"hits":17,"kits":2,"life":[100.0,100.0,28.0,100.0],"melee":7,"mode":"won","nodes":[1575,0,5464,1375158984],"opened":3139,"shots":205,"snapshot":[90.0,0.0000000000000249730791601621,0.1,3,3,0,0,-1,0,false,0,false,156,1,48,30,164,0,3,0,0,4,1,"(-9.253083, 21.2467, 21.44077)",[48,45,16,96],0.0,2,true,false,false,[6,9,2,12],true,89.9999999999962],"spawn":72,"stopped":68,"ticks":5400,"waiting":[0,0,0,0]}
+LIVE ISSUE rotate 5400 settlement shields map
+LIVE RESET rotate [1386, 0, 5008, 1337984488] [false, false, false, false] [0.0, 0.0, 0.1, 3, 0, 0, 0, -1, 0, false, 0, false, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, (-6.441415, 19.19879, 17.05045), [0, 0, 0, 0], 100.0, 2, false, false, false, [18, 18, 18, 18], true, 0.0]
+LIVE ISSUE rotate 5400 clean deployment
+
+对照复算
+22 frames 28426 flashes short 4 shots 845 doors 193 max mm 0.5467220787283011 sole 9213
+22 idle vs lens ({'cmd': 300}, 0.0) lens vs single ({'muzzle': 121, 'grab': 1865}, 165.019)
+23 frames 29153 flashes short 0 shots 888 doors 192 max mm 0.5467220787283011 sole 9288
+23 idle vs lens ({'cmd': 300}, 0.0) lens vs single ({}, 0.0)
+idle old/new ({'muzzle': 121, 'grab': 1865}, 165.019)
+lens old/new ({'muzzle': 121, 'grab': 1865}, 165.019)
+single old/new ({}, 0.0)
+pair old/new ({'muzzle': 121, 'grab': 2886}, 223.929)
+swap old/new ({'muzzle': 121, 'grab': 1794}, 214.669)
+queue old/new ({'muzzle': 121, 'grab': 1917}, 160.648)
+gate old/new ({'muzzle': 121, 'grab': 1880}, 165.019)
+left old/new ({'muzzle': 121, 'grab': 2387}, 223.929)
+care old/new ({'cmd': 2700, 'step': 661, 'shot-id': 946, 'muzzle': 121, 'impact': 946, 'door': 961, 'sole': 721, 'melee': 1502, 'grab': 1502, 'breach': 2651, 'outcome': 2693}, 165.019)
+rotate old/new ({'muzzle': 121, 'impact': 5020, 'grab': 4922}, 387.031)
+
+第十局单步对多步 ({}, 0.0)
+复测包 24 项已校验。
+
+额外界面操作
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIRST NIGHT READY | guards=4 | rest=[0.0, 0.0, 0.0, 0.0] | lights=18
+HOLD3D READY | parts=5789 | guards=4 | review=true
+MODE 0 running true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE 1 running true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE 2 running true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE 3 running true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE 4 running true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE 5 running true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE 6 running true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE 7 running true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE 8 running true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE 9 running true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE 10 running true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE 11 running true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE end lost true true false right=[P: (542.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE inspect lost true false true right=[P: (542.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE back lost true true false right=[P: (542.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE reset ready true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+MODE (1000, 680) ready true false false right=[P: (448.0, 607.0), S: (114.0, 54.0)] gate=[P: (877.0, 607.0), S: (104.0, 54.0)] conflict=false
+TEST SLOT 3 1 1
+MODE (1440, 900) ready true false false right=[P: (668.0, 827.0), S: (114.0, 54.0)] gate=[P: (1164.0, 827.0), S: (104.0, 54.0)] conflict=false
+TEST SLOT 3 1 1
+MODE (2560, 1440) ready true false false right=[P: (1228.0, 1367.0), S: (114.0, 54.0)] gate=[P: (1724.0, 1367.0), S: (104.0, 54.0)] conflict=false
+TEST SLOT 3 1 1
+
+
+原有规则对照
+RELIEF input cancellations 5, automatic refusals 2, group undo/redo
+RELIEF interrupt hurt 1 0 rolls 0
+RELIEF interrupt dead 1 -1 rolls 0
+RELIEF interrupt stop 1 0 rolls 0
+RELIEF interrupt redirect 2 0 rolls 0
+RELIEF interrupt medic -1 0 rolls 1
+RELIEF interrupt flight 1 1 rolls 0
+RELIEF interrupt rise 1 -1 rolls 0
+RELIEF same post both directions × 4
+RELIEF recess 0.78697907924652
+RELIEF west fire [[1, 83], [394]]
+RELIEF injury 0.51666666666667 76.0 林野受伤 · 换防中止，另一人就近待命
+RELIEF west ids [1, 0] eta [394, 287] arrived [394, 287] gaps [286, 289] predicted [286, 289] root 1.10045731067657 gunAxis 0.83604276180267 low -0.95744043588638 jump 0.09158372879028 angle 10.6382279530645 soles 1096 err 0.00000010719299 treads [0, 0]
+RELIEF zhou ids [1, 3] eta [843, 666] arrived [843, 666] gaps [665, 636] predicted [665, 636] root 1.10004544258118 gunAxis 0.85566180944443 low -0.95744049549103 jump 0.04454326629639 angle 10.6501483407135 soles 2581 err 0.00000010719299 treads [0, 0]
+RELIEF south ids [1, 0] eta [95, 61] arrived [95, 61] gaps [60, 71] predicted [60, 71] root 0.78313112258911 gunAxis 0.6989574432373 low -0.91986209154129 jump 0.09173011779785 angle 12.0637072158664 soles 294 err 0.00000007247925 treads [0, 0]
+RELIEF stairs ids [2, 3] eta [1157, 659] arrived [1157, 659] gaps [658, 1071] predicted [658, 1071] root 0.79268455505371 gunAxis 0.72587317228317 low -0.95744049549103 jump 0.09182318300009 angle 12.1481343304233 soles 3610 err 0.00000011444092 treads [18, 18]
+RELIEF door ids [1, 3] eta [1404, 801] arrived [1404, 801] gaps [800, 1299] predicted [800, 1299] root 1.32893431186676 gunAxis 1.17832016944885 low -0.95744049549103 jump 0.09177332371473 angle 10.6386300804519 soles 4239 err 0.00000011444092 treads [18, 18]
+COVER cancel enroute [0, 1, 0, 76.0]
+COVER cancel patient [1, 1, 0, 76.0]
+COVER cancel sealed [0, -1, 3, 76.0]
+COVER cancel opened [1, -1, 3, 76.0]
+COVER cancel hit [1, -1, 0, 76.0]
+COVER cancel medic [1, -1, 0, 76.0]
+COVER cancel dead [0, -1, -1, 76.0]
+COVER cancel floor [1, -1, 0, 76.0]
+COVER cancel halt [0, -1, 0, 76.0]
+COVER replacement 2 1
+COVER moving hit 1.48333333333333 76.0 (1.169362, 3.24, -3.291385)
+COVER hall 卧室墙角 ticks [306, 514, 594, 728, 1012, 1012] prediction [306, 208] gap 0.68843305110931 jump 0.09195399284363 contact (0.000001, 0.000001) invalid 0 posts [2, 0] owner changes 0 note 林野 → 楼梯口 · 1.3 秒
+COVER up 卧室墙角 ticks [214, 422, 502, 636, 920, 920] prediction [214, 208] gap 0.68843305110931 jump 0.09195399284363 contact (0.000001, 0.000001) invalid 0 posts [2, 0] owner changes 0 note 林野 → 楼梯口 · 1.3 秒
+COVER down 东柜台 ticks [89, 657, 737, 871, 1870, 1870] prediction [89, 568] gap 0.68843305110931 jump 0.09199897199869 contact (0.000001, 0.000001) invalid 0 posts [2, 0] owner changes 3 note 林野 → 楼梯口 · 6.9 秒
+COVER swap 卧室墙角 ticks [306, 514, 594, 728, 1012, 1012] prediction [306, 208] gap 0.68843305110931 jump 0.09195399284363 contact (0.000001, 0.000001) invalid 0 posts [2, 0] owner changes 0 note 林野 → 楼梯口 · 1.3 秒
+COVER left 餐厅隔墙 ticks [81, 214, 294, 428, 792, 792] prediction [81, 133] gap 0.68843293190002 jump 0.09198907017708 contact (0.000001, 0.000002) invalid 0 posts [2, 0] owner changes 0 note 林野 → 楼梯口 · 3.9 秒
+COVER blackout 餐厅隔墙 ticks [81, 214, 294, 428, 792, 792] prediction [81, 133] gap 0.68843293190002 jump 0.09198907017708 contact (0.000001, 0.000002) invalid 0 posts [2, 0] owner changes 0 note 南窗  ·  初裂
+ROUND group 1 rounds [[30, 1, 112, 0, 9964.0], [130, 2, 112, 17, 9928.0], [212, 3, 112, 16, 9892.0]] pulses 3 marks 10
+ROUND group 1 rounds [[30, 1, 112, 0, 9964.0], [130, 2, 112, 17, 9928.0], [212, 3, 112, 16, 9892.0]] pulses 3 marks 10
+ROUND group 6 rounds [[30, 1, 112, 0, 9964.0], [130, 2, 112, 17, 9928.0], [212, 3, 112, 16, 9892.0]] pulses 3 marks 10
+TURN seat 142 cheek and support wrist mm [2.95126275159419, 0.0007152557373]
+TURN seat 143 cheek and support wrist mm [2.72677326574922, 0.00106624031559]
+TURN seat 144 cheek and support wrist mm [2.28923745453358, 0.00067434956463]
+TURN seat 145 cheek and support wrist mm [2.02510878443718, 0.0005331201578]
+TURN seat 146 cheek and support wrist mm [2.35610478557646, 0.0002384185791]
+GRAPPLE walker hold aimed shoulder R step 30 contact hp 76.0 mm hand/actor/peak/air [1.50003877934068, 905.348122119904, 69.0402537584305, 0.00025662086039]
+GRAPPLE walker leave aimed shoulder R step 30 range hp 100.0 mm hand/actor/peak/air [630.75977563858, 1098.69253635406, 69.4561675190926, 0.00025662086039]
+GRAPPLE walker interrupt aimed shoulder R step 30 interrupted hp 100.0 mm hand/actor/peak/air [7.43846967816353, 905.348122119904, 69.4063454866409, 0.00027767673967]
+GRAPPLE repeat walker starts [0, 78] contacts [[30, "contact"], [108, "contact"]] hp 52.0
+GRAPPLE runner hold aimed torso R step 23 contact hp 76.0 mm hand/actor/peak/air [1.4995577512309, 905.348122119904, 144.926741719246, 104.677069091797]
+GRAPPLE runner leave aimed torso R step 23 evaded hp 100.0 mm hand/actor/peak/air [587.694525718689, 991.60373210907, 147.742584347725, 104.677069091797]
+GRAPPLE runner interrupt aimed torso R step 23 interrupted hp 100.0 mm hand/actor/peak/air [28.9508737623692, 905.348122119904, 146.001905202866, 104.677069091797]
+GRAPPLE repeat runner starts [0, 78] contacts [[23, "contact"], [101, "contact"]] hp 52.0
+DINING light [2.89940844908919, 0.03501711391378, 0.21259228443951, 1.22068772604111, 1.10206339590886, 0.19143333333333]
+DINING timeline [{ "frame": 12, "ring": 1, "rail": 5, "linen": 4, "wood": 59, "wall": 4, "cabinet": 6, "stone": 2, "seat": 1 }, 4, 61, 37, 2039, 0, 171]
+DINING swept [1, 40, 40]
+DINING departure [4, { "actor": 1, "side": 0, "at": 2.75, "id": 40, "sole": (3.987397, 3.256, 4.891272), "center": (3.936771, 3.25026, 4.855648), "velocity": (-0.670996, 1.282797, -0.177784) }, 10]
+ENTRY fire [1, 70, 1.32666666666667]
+ENTRY fixture ["pair", 24, 88.0, 2]
+ENTRY fixture ["out", -1, 100.0, 0]
+ENTRY fixture ["lost", -1, 100.0, 0]
+ENTRY fixture ["broken", 24, 0.0, 0]
+ENTRY optics [1.63963068988397, 0.0704510632684, [X: (0.42666, 0.0, -0.904412), Y: (-0.134259, 0.98892, -0.063337), Z: (0.894391, 0.148449, 0.421933), O: (2.209146, 1.22267, 9.040174)], 54.0]
+ENTRY route [1, 2242, 16, 3017, 1, 49.0, 6, 1.0, 144]
+ENTRY route [6, 2242, 16, 3017, 1, 49.0, 6, 1.0, 144]
+TEN 90 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=17 reasons={ "西窗 两个位置都有人 · 请先调走一人": 17 }
+TEN 96 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=16 reasons={ "西窗 两个位置都有人 · 请先调走一人": 16 }
+TEN 102 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=13 reasons={ "西窗 两个位置都有人 · 请先调走一人": 13 }
+TEN 108 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=13 reasons={ "西窗 两个位置都有人 · 请先调走一人": 13 }
+TEN 114 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=12 reasons={ "西窗 两个位置都有人 · 请先调走一人": 12 }
+TEN 120 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=11 reasons={ "西窗 两个位置都有人 · 请先调走一人": 11 }
+TEN 126 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=12 reasons={ "西窗 两个位置都有人 · 请先调走一人": 12 }
+TEN 132 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=11 reasons={ "西窗 两个位置都有人 · 请先调走一人": 11 }
+TEN 138 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=12 reasons={ "西窗 两个位置都有人 · 请先调走一人": 12 }
+TEN 144 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=12 reasons={ "西窗 两个位置都有人 · 请先调走一人": 12 }
+TEN NIGHTS: 20 checks, 0 failures

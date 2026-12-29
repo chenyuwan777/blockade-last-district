@@ -35,6 +35,9 @@ var _last_flash = 0.0
 var _hit_time = 0.0
 var _hit_strength = 0.0
 var _hit_side = 1.0
+# The apartment's infected actors receive explicit contacts, including the
+# lethal one. Only legacy actors have to infer a hit from the health delta.
+var contact_driven = false
 var _recoil_time = 0.0
 var _melee_time = 0.0
 var _shot_cooldown = 0.0
@@ -300,11 +303,15 @@ func pose(data: Dictionary, dt: float, selected = false, paused = false):
 	_previous = target
 	_placed = true
 	position = target
-	rotation.y = lerp_angle(rotation.y, float(data.get("heading", rotation.y)), minf(dt * 14, 1))
+	var facing_goal = lerp_angle(rotation.y, float(data.get("heading", rotation.y)), minf(dt * 14, 1))
+	# During a handover the outgoing guard loses the post one tick before
+	# the walk course starts. Keep the same body turn budget through the gap.
+	var departing = data.has("course") or data.has("relieving")
+	rotation.y = data.get("visual_yaw", rotate_toward(rotation.y, facing_goal, dt * 6.4) if departing else facing_goal)
 	_update_status_detail(data)
 	var hp = float(data.get("hp", 1))
 	var max_hp = maxf(float(data.get("max_hp", 100)), 1)
-	var hurt = _last_hp >= 0 and hp < _last_hp - 0.01
+	var hurt = not contact_driven and not data.has("reaction") and _last_hp >= 0 and hp < _last_hp - 0.01
 	if hurt:
 		_hit_time = 0.4
 		_hit_strength = clampf((_last_hp - hp) / max_hp * 3.5, 0.35, 1.0)
@@ -458,7 +465,7 @@ func shoot():
 
 func die():
 	if _dying: return
-	if is_infected and _last_hp > 0:
+	if is_infected and not contact_driven and _last_hp > 0:
 		# Fatal enemies are removed from simulation before another pose update.
 		_spawn_hit_spray()
 		_last_hp = 0
@@ -523,10 +530,14 @@ func _spawn_casing():
 	var velocity = global_basis * Vector3(_visual_rng.randf_range(0.9,1.5), _visual_rng.randf_range(1.0,1.8), -0.3)
 	_add_particle(source, velocity, Color("ac8952"), Vector3(0.028,0.075,0.028), 1.8, true)
 
-func _spawn_hit_spray():
+func _spawn_hit_spray(contact = null):
 	for i in range(4):
 		var direction = global_basis * Vector3(_visual_rng.randf_range(-0.7,0.7), _visual_rng.randf_range(0.25,0.9), -_visual_rng.randf_range(0.4,1.2))
-		_add_particle(global_position + Vector3(0,1.05 * size_scale,0), direction, Color("63343a"), Vector3.ONE * _visual_rng.randf_range(0.017,0.032), 0.85, false, "blood")
+		var point = global_position + Vector3(0,1.05 * size_scale,0)
+		if contact != null:
+			point = contact.to
+			direction = direction * .31 + contact.normal * .54 + Vector3.UP * .22
+		_add_particle(point, direction, Color("63343a"), Vector3.ONE * _visual_rng.randf_range(0.017,0.032), 0.85, false, "blood")
 
 func _surface_step(surface: String):
 	_step_side *= -1

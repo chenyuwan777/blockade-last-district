@@ -1,0 +1,7 @@
+{
+  "name": "wall-guard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "build": "node build.mjs", "test": "node --test test.cjs" }
+}

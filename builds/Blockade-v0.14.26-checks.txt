@@ -1,0 +1,189 @@
+封锁线 · 滨河公寓 v0.14.26
+Godot 4.7.2  /  60 Hz  /  --headless --audio-driver Dummy  /  独立 HOME 与数据目录
+不含画面、帧率或真机触控板验收。
+
+统一检查  scripts/native-check.sh  ·  45 组通过
+01  test_orders    ORDERS: 281 checks, 0 failures
+02  test_relief    RELIEF: 155 checks, 0 failures
+03  test_shelter    SHELTER: 181 checks, 0 failures
+04  test_rounds    ROUNDS: 101 checks, 0 failures
+05  test_detail    FIELD DETAIL: 351 checks, 0 failures
+06  test_stride    STRIDE: 218 checks, 0 failures
+07  test_stair_load    STAIR LOAD: 279 checks, 0 failures
+08  test_turn    TURN: 92 checks, 0 failures
+09  test_bearing    BEARING: 824 checks, 0 failures
+10  test_aid    FIELD AID: 259 checks, 0 failures
+11  test_grapple    STAIR GRAPPLE: 605 checks, 0 failures
+12  test_impact    IMPACT: 397 checks, 0 failures
+13  test_rainwear    SOUTH RAINWEAR: 189 checks, 0 failures
+14  test_rain    SOUTH RAIN: 327 checks, 0 failures
+15  test_dining    DINING: 121 checks, 0 failures
+16  test_stair_glass    STAIR GLASS: 2212 checks, 0 failures
+17  test_door_contact    ENTRY: 1218 checks, 0 failures
+18  test_panel    PANEL: 1334 checks, 0 failures
+19  test_feet    FOOTING: 127 checks, 0 failures
+20  test_medic    MEDIC: 436 checks, 0 failures
+21  test_gate    GATE: 539 checks, 0 failures
+22  test_duo    SOUTH DUO: 272 checks, 0 failures
+23  test_grip    SOUTH HAND: 212 checks, 0 failures
+24  test_eyes    SOUTH EYES: 49 checks, 0 failures
+25  test_night    FIRST NIGHT: 235 checks, 0 failures
+26  test_ten_nights    TEN NIGHTS: 20 checks, 0 failures
+27  test_live_nights    LIVE NIGHTS: 49 checks, 0 failures
+28  test_crowd    CROWD: 2209 checks, 0 failures
+29  test_transition    TRANSITION: 313 checks, 0 failures
+30  test_corner    CORNER: 73 checks, 0 failures
+31  test_sentinel    SENTINEL regression   checks complete   errors=0   gear=528   bar=(661.0, 62.0)
+32  test_hold    HOLD3D: 124 checks, 0 failures
+33  test_simulation    Native simulation: 28 cases, 66793 checks, 0 failures
+34  test_interface    103 PASS
+35  test_lifecycle    Native lifecycle: 23 checks, 0 failures
+36  test_operations    Native operations: 28 checks, 0 failures
+37  test_command_feedback    Native command feedback: 15 checks, 0 failures
+38  test_command_ui    Native command UI: 58 checks, 0 failures
+39  test_audio    Native audio: 40 checks, 0 failures
+40  test_street_life    Native street life: 39 checks, 0 failures
+41  test_field_art    Native field art: 23 checks, 0 failures; worst palm error 0.00000 m
+42  test_escort    Native escort: 20 checks, 0 failures
+43  test_camera_tracks    Camera and ground routes: 21 checks, 0 failures
+44  test_field_medicine    Field medicine: 46 checks, 0 failures
+45  test_escort_ui    Native escort UI: 12 checks, 0 failures
+
+Mac 应用已通过本地签名、隔离启动和压缩文件校验。新旧应用版本为 0.14.26 和 0.14.25。
+安装包中的资源包与本地应用内容一致。以下路径已在实际资源包中找到。
+hold/night/command_pointer.gdc
+hold/night/order_history.gdc
+hold/night/field_aid.gdc
+hold/night/gauze.gdc
+hold/night/aid_view.gdc
+hold/night/shot_effects.gdc
+hold/night/field_detail.gdc
+hold/night/street_rain.gdc
+hold/infected_stride.gdc
+hold/infected_legs.gdc
+hold/infected_tailor.gdc
+hold/night/footwork.gdc
+hold/infected_clothing.gdshader
+hold/night/stair_clock.gdc
+hold/night/weapon_sling.gdc
+hold/night/weapon_sling.gdshader
+hold/night/cheek_rest.gdc
+hold/night/turn_course.gdc
+hold/night/stair_rail.gdc
+hold/night/rail_brace.gdc
+hold/grapple_pose.gdc
+hold/night/shoulder_pad.gdc
+hold/night/shoulder_pad.gdshader
+sentinel/head_mid.bin
+sentinel/head_far.bin
+hold/night/watch.gdc
+hold/night/rifleman.gdc
+scripts/rifle_pose.gdc
+hold/night/support_hand.gdc
+hold/night/screen.gdc
+hold/night/dining_surface.gdc
+hold/night/evidence.gdc
+hold/night/pane.gdc
+hold/night/window_rain.gdc
+hold/night/rain_view.gdc
+hold/night/weather.gdc
+hold/rooms.gdc
+hold/night/glass.gdshader
+hold/night/moisture.gdshaderinc
+hold/night/stair_glass.gdc
+hold/apartment.gdc
+hold/night/rain.gdshader
+hold/defense.gdc
+hold/door_contact.gdc
+hold/door_pose.gdc
+hold/infected.gdc
+hold/infected_face.gdc
+hold/night/tracks.gdc
+hold/night/first.gdc
+hold/game.gdc
+hold/night/relief.gdc
+hold/night/relief_menu.gdc
+hold/night/care_space.gdc
+hold/civilian.gdc
+hold/civilian_coat.gdc
+hold/civilian_hair.gdc
+assets/characters/realistic/resident_4.res
+assets/characters/realistic/resident_4_low.res
+assets/characters/realistic/resident_5.res
+assets/characters/realistic/resident_5_low.res
+assets/characters/realistic/resident_6.res
+assets/characters/realistic/resident_6_low.res
+assets/characters/realistic/resident_7.res
+assets/characters/realistic/resident_7_low.res
+assets/characters/realistic/resident_8.res
+assets/characters/realistic/resident_8_low.res
+assets/characters/realistic/resident_9.res
+assets/characters/realistic/resident_9_low.res
+assets/characters/realistic/resident_10.res
+assets/characters/realistic/resident_10_low.res
+assets/characters/realistic/resident_11.res
+assets/characters/realistic/resident_11_low.res
+assets/characters/realistic/resident_12.res
+assets/characters/realistic/resident_12_low.res
+assets/characters/realistic/resident_13.res
+assets/characters/realistic/resident_13_low.res
+assets/characters/realistic/resident_14.res
+assets/characters/realistic/resident_14_low.res
+assets/characters/realistic/resident_15.res
+assets/characters/realistic/resident_15_low.res
+hold/night/sight_transfer.gdc
+hold/furniture_mesh.gdc
+hold/lost_support.gdc
+
+SHA-256
+a4548506dec38ff751028f56bd99e146e329b42bd16aecaa8227129e576b7d08  Blockade-v0.14.26-macOS.zip
+2dc08c3c1bb14995c9147c69fa53e905e58ff728298d87a2f344a6e0faca5b89  Blockade-v0.14.26-source.zip
+c70fa46fa3c72431a9928b6733b5cb80b3ce9fa2fac5731e33b1d3107ec458fb  Blockade-v0.14.26-corner-audit.zip
+fadcc6ff378dcae620590a975b120c6171a327dd7a581fe6bca1ea7eb07f43b1  Blockade-v0.14.26-corner.html
+
+ten25
+LIVE NIGHTS: 189 checks, 0 failures
+
+ten26
+LIVE NIGHTS: 189 checks, 0 failures
+
+sole25
+STRIDE: 218 checks, 0 failures
+
+sole26
+STRIDE: 218 checks, 0 failures
+
+window
+SOUTH DUO: 272 checks, 0 failures
+
+两局均按原射手和原时刻开火。十局重开、射线、转向、近身和 14 处暂停切换已核对。
+25 gun measurement 0.0373518999973664 eye 8.0344 street 107
+26 gun measurement 0.00424555870994131 eye 3.1196 street 1
+Z8_1139 1139 25.1794 71.6798
+Z8_1884 1884 48.6107 129.9154
+Z10_1859 1859 33.7491 65.8027
+Z5_1448 1448 38.8844 75.2861
+Z6_1448 1448 37.229 65.4675
+Z8_1448 1448 52.0865 105.423
+G0_300 300 15.843 39.5601
+Z29_2736 2736 81.4739 103.4698
+Z60_4753 4753 18.4932 92.9785
+Z60_4567 4567 206.1989 206.1989
+G3_987 987 86.6025 116.4002
+G1_3775 3775 20.0499 64.1639
+G1_4445 4445 20.8087 58.4209
+G1_1584 1584 4.1231 107.9444
+G1_946 946 55.3986 55.3986
+G0_4632 4632 17.0294 110.2134
+G3_1891 1891 56.0268 56.0268
+G3_1936 1936 57.2014 57.2014
+base26.log 49 verified posed hits, flash origin, skin 15.6158205182651
+platform26.log 204 verified posed hits, flash origin, skin 15.6158205182651
+G1 946 cheek/pad mm 2.2 1.1
+G1 3775 cheek/pad mm 2.2 1.1
+G1 4445 cheek/pad mm 2.199 1.1
+G3 moving grip mm 0.00095367431640625
+
+Offline data controls 18 scenes 8036 samples. DOM logic only.
+
+PCK 版本 0.14.26  1e9b531db1469129f2bb58f177668419bc533ffd32caa27849d0d35601832cce

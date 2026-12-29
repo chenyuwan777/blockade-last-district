@@ -1,0 +1,202 @@
+封锁线 · 滨河公寓 v0.14.24
+Godot 4.7.2  /  60 Hz  /  --headless --audio-driver Dummy  /  独立 HOME 与数据目录
+不含画面、帧率或真机触控板验收。
+
+统一检查  scripts/native-check.sh  ·  43 组通过
+01  test_orders    ORDERS: 281 checks, 0 failures
+02  test_relief    RELIEF: 155 checks, 0 failures
+03  test_shelter    SHELTER: 181 checks, 0 failures
+04  test_rounds    ROUNDS: 101 checks, 0 failures
+05  test_detail    FIELD DETAIL: 351 checks, 0 failures
+06  test_stride    STRIDE: 218 checks, 0 failures
+07  test_stair_load    STAIR LOAD: 279 checks, 0 failures
+08  test_turn    TURN: 92 checks, 0 failures
+09  test_bearing    BEARING: 824 checks, 0 failures
+10  test_aid    FIELD AID: 259 checks, 0 failures
+11  test_grapple    STAIR GRAPPLE: 605 checks, 0 failures
+12  test_impact    IMPACT: 397 checks, 0 failures
+13  test_rainwear    SOUTH RAINWEAR: 189 checks, 0 failures
+14  test_rain    SOUTH RAIN: 327 checks, 0 failures
+15  test_dining    DINING: 121 checks, 0 failures
+16  test_stair_glass    STAIR GLASS: 2214 checks, 0 failures
+17  test_door_contact    ENTRY: 1218 checks, 0 failures
+18  test_panel    PANEL: 1334 checks, 0 failures
+19  test_feet    FOOTING: 127 checks, 0 failures
+20  test_medic    MEDIC: 436 checks, 0 failures
+21  test_gate    GATE: 539 checks, 0 failures
+22  test_duo    SOUTH DUO: 272 checks, 0 failures
+23  test_grip    SOUTH HAND: 212 checks, 0 failures
+24  test_eyes    SOUTH EYES: 49 checks, 0 failures
+25  test_night    FIRST NIGHT: 235 checks, 0 failures
+26  test_ten_nights    TEN NIGHTS: 20 checks, 0 failures
+27  test_live_nights    LIVE NIGHTS: 49 checks, 0 failures
+28  test_crowd    CROWD: 2209 checks, 0 failures
+29  test_sentinel    SENTINEL regression   checks complete   errors=0   gear=528   bar=(661.0, 62.0)
+30  test_hold    HOLD3D: 124 checks, 0 failures
+31  test_simulation    Native simulation: 28 cases, 66793 checks, 0 failures
+32  test_interface    103 PASS
+33  test_lifecycle    Native lifecycle: 23 checks, 0 failures
+34  test_operations    Native operations: 28 checks, 0 failures
+35  test_command_feedback    Native command feedback: 15 checks, 0 failures
+36  test_command_ui    Native command UI: 58 checks, 0 failures
+37  test_audio    Native audio: 40 checks, 0 failures
+38  test_street_life    Native street life: 39 checks, 0 failures
+39  test_field_art    Native field art: 23 checks, 0 failures; worst palm error 0.00000 m
+40  test_escort    Native escort: 20 checks, 0 failures
+41  test_camera_tracks    Camera and ground routes: 21 checks, 0 failures
+42  test_field_medicine    Field medicine: 46 checks, 0 failures
+43  test_escort_ui    Native escort UI: 12 checks, 0 failures
+
+Mac 应用已通过本地签名、隔离启动和压缩文件校验。新旧应用版本为 0.14.24 和 0.14.23。
+安装包中的资源包与本地应用内容一致。以下路径已在实际资源包中找到。
+hold/night/command_pointer.gdc
+hold/night/order_history.gdc
+hold/night/field_aid.gdc
+hold/night/gauze.gdc
+hold/night/aid_view.gdc
+hold/night/shot_effects.gdc
+hold/night/field_detail.gdc
+hold/night/street_rain.gdc
+hold/infected_stride.gdc
+hold/infected_legs.gdc
+hold/infected_tailor.gdc
+hold/night/footwork.gdc
+hold/infected_clothing.gdshader
+hold/night/stair_clock.gdc
+hold/night/weapon_sling.gdc
+hold/night/weapon_sling.gdshader
+hold/night/cheek_rest.gdc
+hold/night/turn_course.gdc
+hold/night/stair_rail.gdc
+hold/night/rail_brace.gdc
+hold/grapple_pose.gdc
+hold/night/shoulder_pad.gdc
+hold/night/shoulder_pad.gdshader
+sentinel/head_mid.bin
+sentinel/head_far.bin
+hold/night/watch.gdc
+hold/night/rifleman.gdc
+scripts/rifle_pose.gdc
+hold/night/support_hand.gdc
+hold/night/screen.gdc
+hold/night/dining_surface.gdc
+hold/night/evidence.gdc
+hold/night/pane.gdc
+hold/night/window_rain.gdc
+hold/night/rain_view.gdc
+hold/night/weather.gdc
+hold/rooms.gdc
+hold/night/glass.gdshader
+hold/night/moisture.gdshaderinc
+hold/night/stair_glass.gdc
+hold/apartment.gdc
+hold/night/rain.gdshader
+hold/defense.gdc
+hold/door_contact.gdc
+hold/door_pose.gdc
+hold/infected.gdc
+hold/infected_face.gdc
+hold/night/tracks.gdc
+hold/night/first.gdc
+hold/game.gdc
+hold/night/relief.gdc
+hold/night/relief_menu.gdc
+hold/night/care_space.gdc
+hold/civilian.gdc
+hold/civilian_coat.gdc
+hold/civilian_hair.gdc
+assets/characters/realistic/resident_4.res
+assets/characters/realistic/resident_4_low.res
+assets/characters/realistic/resident_5.res
+assets/characters/realistic/resident_5_low.res
+assets/characters/realistic/resident_6.res
+assets/characters/realistic/resident_6_low.res
+assets/characters/realistic/resident_7.res
+assets/characters/realistic/resident_7_low.res
+assets/characters/realistic/resident_8.res
+assets/characters/realistic/resident_8_low.res
+assets/characters/realistic/resident_9.res
+assets/characters/realistic/resident_9_low.res
+assets/characters/realistic/resident_10.res
+assets/characters/realistic/resident_10_low.res
+assets/characters/realistic/resident_11.res
+assets/characters/realistic/resident_11_low.res
+assets/characters/realistic/resident_12.res
+assets/characters/realistic/resident_12_low.res
+assets/characters/realistic/resident_13.res
+assets/characters/realistic/resident_13_low.res
+assets/characters/realistic/resident_14.res
+assets/characters/realistic/resident_14_low.res
+assets/characters/realistic/resident_15.res
+assets/characters/realistic/resident_15_low.res
+
+SHA-256
+94fe96f6882f83b5270c76f898d64fdc5c0753e8d399c16420f52bbf7a4ddf49  Blockade-v0.14.24-macOS.zip
+f02b3059b5848b05cfd936ded8d61dfd3eecdc906e68006ea00b210d7d972aa2  Blockade-v0.14.24-source.zip
+c4fffdb5df885f6fa54190464a1ea0809980cb224167ce57167eed817d8f042b  Blockade-v0.14.24-crowd-audit.zip
+1d2ce0fd3341ec222bd841cec92efa7ffb6adddaf2a09ed0d86dd6823ee3c4e7  Blockade-v0.14.24-crowd.html
+
+tracked
+LIVE NIGHTS: 35 checks, 0 failures
+
+stairs
+LIVE NIGHTS: 16 checks, 0 failures
+
+extra
+LIVE NIGHTS: 29 checks, 0 failures
+
+mesh
+LIVE NIGHTS: 14 checks, 0 failures
+
+ten
+LIVE NIGHTS: 189 checks, 0 failures
+
+full23
+LIVE NIGHTS: 189 checks, 0 failures
+
+before
+LIVE NIGHTS: 35 checks, 0 failures
+
+oldgate
+LIVE NIGHTS: 16 checks, 0 failures
+
+pair-steps / same head / same outfit and head (83107, 19807, 19807) (83107, 1982, 0)
+unique resource handles 12 12 4 4 4
+rig x cut 31
+奔跑者 heads and cuts Counter({11: 3, 6: 3, 10: 3, 8: 3, 0: 3, 1: 3, 4: 3, 9: 3, 2: 3, 5: 3, 7: 3, 3: 3}) Counter({'夜班保安': 5, '后厨帮工': 5, '清洁工': 5, '通勤乘客': 5, '仓库装卸工': 4, '维修师傅': 4, '配送员': 4, '旧货摊主': 4})
+游荡者 heads and cuts Counter({9: 3, 2: 3, 7: 3, 5: 3, 3: 3, 4: 3, 0: 3, 11: 3, 10: 3, 8: 3, 1: 3, 6: 3}) Counter({'配送员': 5, '维修师傅': 5, '旧货摊主': 5, '仓库装卸工': 5, '通勤乘客': 4, '夜班保安': 4, '后厨帮工': 4, '清洁工': 4})
+rotate targets 205 first differences ({'step': 3332, 'impact': 3561, 'sole': 3332}, 0.0) vs normal ({'cmd': 2970}, 0.0)
+skeleton checks 1263 peak sole gap mm 0.0006437301638406723 peak blend error 0.0 head tracking 7.737850182820694e-07
+care targets 110 first differences ({'impact': 2018}, 0.0) vs normal ({}, 0.0)
+skeleton checks 966 peak sole gap mm 1.0003330761444431 peak blend error 0.0 head tracking -1.0
+repeat rotate ({}, 0.0)
+door [[25, 2972, '木板', 0.201, '双脚', 1.0, 2978, 1317, 11388, 77662, -690, -1652], [30, 2977, '木板', 0.377, '右', 1.0, 2983, -4451, 11483, 77627, -1467, -1026], [25, 3026, '木板', 0.1738, '双脚', 1.0, 3032, 1323, 11377, 77662, -1312, -1217], [30, 3031, '木板', 0.3983, '双脚', 1.0, 3037, -4471, 11487, 77628, -1599, -805], [25, 3080, '帘条', 0.3406, '双脚', 1.0, 3086, 1354, 11385, 76963, -951, -1516], [30, 3085, '帘条', 0.3579, '双脚', 1.0, 3091, -4457, 11494, 76927, -1349, -1176], [25, 3134, '帘条', 0.3482, '双脚', 1.0, None, 1346, 11385, 76963, -607, -1684], [30, 3139, '帘条', 0.3715, '双脚', 0.15625, None, -4466, 11490, 76927, -1560, -877]]
+clearances 29 [0.08978329086303649, 0.08953152084350524, 0.07744519514966441, 0.12458226804178096]
+head 25 peak step near door 7.8779854386959585 tracking 4.998001372769068e-07
+head 30 peak step near door 7.878284259472147 tracking 7.737850182820694e-07
+rotate tiers {0, 2}
+care tiers {0, 1}
+idle ({'step': 1645, 'shot-id': 1139, 'impact': 946, 'door': 966, 'sole': 1645}, 0.0) hit region changes 1 foot 547 546
+lens ({'step': 1645, 'shot-id': 1139, 'impact': 946, 'door': 966, 'sole': 1645}, 0.0) hit region changes 1 foot 547 546
+single ({'step': 1645, 'shot-id': 1139, 'impact': 946, 'door': 966, 'sole': 1645}, 0.0) hit region changes 1 foot 547 546
+pair ({'impact': 3334}, 0.0) hit region changes 0 foot 1255 1255
+swap ({'impact': 1146, 'door': 1166}, 0.0) hit region changes 0 foot 486 486
+queue ({'step': 1717, 'shot-id': 1139, 'impact': 946, 'door': 966, 'sole': 1717}, 0.0) hit region changes 1 foot 662 661
+gate ({'step': 2238, 'shot-id': 1139, 'impact': 946, 'door': 966, 'sole': 2238}, 0.0) hit region changes 1 foot 944 941
+left ({'impact': 2018}, 0.0) hit region changes 0 foot 1048 1048
+care ({'impact': 2018}, 0.0) hit region changes 0 foot 989 989
+rotate ({'step': 3332, 'impact': 3561, 'sole': 3332}, 0.0) hit region changes 0 foot 1817 1816
+memory [1386, 0, 4975, 1319163849] [1386, 0, 5008, 1338001993] peak sampled 1385865085
+memory [1386, 0, 4978, 1319325860] [1386, 0, 5103, 1425570458] peak sampled 1444360318
+additional contacts idle 49 [[7, 'torso', 'torso', 2840, 0.0]]
+additional contacts gate 63 [[7, 'torso', 'torso', 2840, 0.0]]
+total shots 888
+
+25 eye 2 projected visible mm2 89.25 bbox mm [18.5 11.5] unbacked hits 0
+25 eye 3 projected visible mm2 87.5 bbox mm [19.5 11. ] unbacked hits 0
+30 eye 2 projected visible mm2 74.5 bbox mm [18.5 10. ] unbacked hits 0
+30 eye 3 projected visible mm2 79.25 bbox mm [20.5  9. ] unbacked hits 0
+
+CPU 网格和控件校验
+OK • 18 batches, controls, body and slot filters, indices submitted to mock bindings 1950606 No WebGL or GPU run.
+

@@ -1,0 +1,288 @@
+封锁线　｜　2026-12-22　后台检查记录
+────────────────────────────────────────────
+Godot 4.7.2 · v0.14.11 本地工作区隔离副本 · 原生单楼场景
+Mac 配置记录仅取芯片与内存，M2 Pro、16 GB。未启动玩家应用。
+无窗口，Dummy 音频，独立数据目录。程序状态可用于定位逻辑问题，不代表成像质量或 GPU 开销。
+本地 0.14.11 应用资源包可检出 hold/night/watch. 和 window_rain. 路径，未检出 hold/night/field_aid. 或 hold/night/gauze. 路径。
+检查的工作区快照含尚未提交的代码。
+
+01　统一回归　scripts/native-check.sh　退出码 0
+────────────────────────────────────────────
+共 27 组。以下摘取各组汇总或最后一条通过记录。
+STAIR GRAPPLE: 597 checks, 0 failures
+IMPACT: 397 checks, 0 failures
+SOUTH RAINWEAR: 184 checks, 0 failures
+SOUTH RAIN: 303 checks, 0 failures
+PANEL: 1334 checks, 0 failures
+FOOTING: 121 checks, 0 failures
+MEDIC: 433 checks, 0 failures
+GATE: 538 checks, 0 failures
+SOUTH DUO: 272 checks, 0 failures
+SOUTH HAND: 212 checks, 0 failures
+SOUTH EYES: 49 checks, 0 failures
+FIRST NIGHT: 233 checks, 0 failures
+SENTINEL regression   checks complete   errors=0   gear=528   bar=(661.0, 62.0)
+HOLD3D: 124 checks, 0 failures
+Native simulation: 28 cases, 66793 checks, 0 failures
+PASS: close-view markers neither steal HUD clicks nor replace ordinary floor movement
+Native lifecycle: 23 checks, 0 failures
+Native operations: 28 checks, 0 failures
+Native command feedback: 15 checks, 0 failures
+Native command UI: 58 checks, 0 failures
+Native audio: 40 checks, 0 failures
+Native street life: 39 checks, 0 failures
+Native field art: 23 checks, 0 failures; worst palm error 0.00000 m
+Native escort: 20 checks, 0 failures
+Camera and ground routes: 21 checks, 0 failures
+Field medicine: 46 checks, 0 failures
+Native escort UI: 12 checks, 0 failures
+
+02　射击、调兵与镜头　附加复现
+────────────────────────────────────────────
+每步 1/60 秒，序号从 0 开始，30 是末弹，130 是换弹后普通弹。t 为剩余回弹时间，单位秒。
+flash 是枪焰节点可见性，lamp 只指该角色的 _muzzle_light。pitch 与 target 为角度，drops 是 blood 子类计数。
+时间测量使用模拟时间。直接调用游戏事件处理器，不包括系统手势分发。
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIRST NIGHT READY | guards=4 | rest=[0.0, 0.0, 0.0, 0.0] | lights=16
+HOLD3D READY | parts=5027 | guards=4 | review=true
+PROBE fixture failures 0 window (1000.0, 680.0)
+PROBE 29 shots 0 ammo 1 reload 0.0 t 0.0 flash false lamp false pitch -30.038 target -29.626 drops 0
+PROBE 30 shots 1 ammo 0 reload 1.65 t 0.14 flash false lamp false pitch -30.038 target -29.626 drops 4
+PROBE 31 shots 1 ammo 0 reload 1.63 t 0.123 flash false lamp false pitch -29.945 target -29.626 drops 4
+PROBE 32 shots 1 ammo 0 reload 1.62 t 0.107 flash false lamp false pitch -29.679 target -29.626 drops 4
+PROBE 33 shots 1 ammo 0 reload 1.6 t 0.09 flash false lamp false pitch -29.259 target -29.626 drops 4
+PROBE 34 shots 1 ammo 0 reload 1.58 t 0.073 flash false lamp false pitch -28.7 target -29.626 drops 4
+PROBE 35 shots 1 ammo 0 reload 1.57 t 0.057 flash false lamp false pitch -28.021 target -29.626 drops 4
+PROBE 36 shots 1 ammo 0 reload 1.55 t 0.04 flash false lamp false pitch -27.24 target -29.626 drops 4
+PROBE 39 shots 1 ammo 0 reload 1.5 t 0.0 flash false lamp false pitch -24.455 target -29.626 drops 4
+PROBE 40 shots 1 ammo 0 reload 1.48 t 0.0 flash false lamp false pitch -23.438 target -29.626 drops 4
+PROBE 41 shots 1 ammo 0 reload 1.47 t 0.0 flash false lamp false pitch -22.406 target -29.626 drops 4
+PROBE 129 shots 1 ammo 0 reload 0.0 t 0.0 flash false lamp false pitch -30.76 target -29.626 drops 0
+PROBE 130 shots 2 ammo 17 reload 0.0 t 0.14 flash false lamp false pitch -30.768 target -29.626 drops 4
+PROBE 131 shots 2 ammo 17 reload 0.0 t 0.123 flash true lamp false pitch -30.776 target -29.626 drops 4
+PROBE 132 shots 2 ammo 17 reload 0.0 t 0.107 flash true lamp false pitch -30.784 target -29.626 drops 4
+PROBE 133 shots 2 ammo 17 reload 0.0 t 0.09 flash true lamp false pitch -30.792 target -29.626 drops 4
+PROBE 134 shots 2 ammo 17 reload 0.0 t 0.073 flash false lamp false pitch -30.799 target -29.626 drops 4
+PROBE 135 shots 2 ammo 17 reload 0.0 t 0.057 flash false lamp false pitch -30.806 target -29.626 drops 4
+PROBE 136 shots 2 ammo 17 reload 0.0 t 0.04 flash false lamp false pitch -30.813 target -29.626 drops 4
+PROBE 138 shots 2 ammo 17 reload 0.0 t 0.007 flash false lamp false pitch -30.825 target -29.626 drops 4
+PROBE 140 shots 2 ammo 17 reload 0.0 t 0.0 flash false lamp false pitch -30.837 target -29.626 drops 4
+PROBE 142 shots 2 ammo 17 reload 0.0 t 0.0 flash false lamp false pitch -30.847 target -29.626 drops 4
+PROBE 145 shots 2 ammo 17 reload 0.0 t 0.0 flash false lamp false pitch -30.861 target -29.626 drops 4
+PROBE gait current rush squad walk on button 慢行  Z forecast 陆骁 → 楼梯口  3.1 秒  ·  守住二层平台
+PROBE gait after order walk
+PROBE select twice true distance 23.6 -> 3.12 camera displacement 21.9193706512451
+PROBE pan before / after sync 0.08782111108303 / 0.0 following true
+PROBE esc radius 28.5 camera delta 5.60127639770508
+PROBE left down selected 0 without release
+PROBE visible button nodes 32 ["人物", "查看 1F", "近景", "房间", "队员", "全景", "精细", "静音", "暂停", "F1  陆骁   100% 步枪 · 前往楼梯口", "F2  陈川   100% 机枪 · 窗扇遮挡", "F3  林野   100% 工兵 · 守住平台", "F4  周岳   100% 医疗 ×3 · 临窗警戒", "4  去店门", "T  封南窗", "慢行  Z", "跟随", "1    西窗    0 敌 周岳", "2    南窗    1 敌 陈川", "3    楼梯口    0 敌 林野", "R   加固店门   ×2 耐久已满", "重开", "西窗  0", "南窗  1", "楼梯口  0", "M  进入演练", "5  南窗 · 完整", "6  楼梯", "7  店门", "8  手部", "9  装备", "停电  L"]
+PROBE actual travel 6.3833333333336 at 2 hp 100.0
+PROBE gate 100.0 right release (586.1512, 575.8242) goal 3 job  hover <Object#null> kits 2
+PROBE gate 75.0 right release (586.1512, 575.8242) goal 3 job gate hover <Object#null> kits 2
+PROBE wheel factor 0.05 radius 21.004
+PROBE wheel factor 1.0 radius 21.004
+
+
+03　基础几何与表情　附加复现
+────────────────────────────────────────────
+按场景树的可见属性统计三角面，未做视锥、距离、遮挡和渲染裁剪。感染者近远头可能同时计入。批次为基础网格乘实例数，不等于 GPU 提交。
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIRST NIGHT READY | guards=4 | rest=[0.0, 0.0, 0.0, 0.0] | lights=16
+HOLD3D READY | parts=5027 | guards=4 | review=true
+AUDIT 0 errors
+LARGE Scan 260302
+LARGE BrowsLashesBeard 45825
+LARGE Eye 5504
+LARGE Eye 5504
+LARGE Shell 63296
+LARGE Uniform 187472
+LARGE LeftHand 12424
+LARGE RightHand 12424
+BATCH Helmet orb0 61 * 528 = 32208
+BATCH Carrier bevel6 69 * 300 = 20700
+BATCH @Node3D@69 bevel6 68 * 300 = 20400
+GEOMETRY rifle bones 65 visible nodes 10 mesh tris 594539 batch tris 212604 subtotal 807143
+RIG rifle face 260302 shapes 4 LH 12424 uniform 187472 stubble 45825 weapon 1404 eyes 11008
+GEOMETRY gunner bones 65 visible nodes 9 mesh tris 435225 batch tris 220764 subtotal 655989
+RIG gunner face 139776 shapes 8 LH 12424 uniform 187472 stubble 7421 weapon 1404 eyes 11008
+GEOMETRY engineer bones 65 visible nodes 9 mesh tris 432486 batch tris 224316 subtotal 656802
+RIG engineer face 139776 shapes 8 LH 12424 uniform 187472 stubble 4682 weapon 1404 eyes 11008
+GEOMETRY medic bones 65 visible nodes 15 mesh tris 431358 batch tris 314568 subtotal 745926
+RIG medic face 139776 shapes 8 LH 12424 uniform 187472 stubble 1250 weapon 1404 eyes 11008
+GEOMETRY walker bones 52 visible nodes 6 mesh tris 63735 batch tris 0 subtotal 63735
+INFECTED geometry_0 triangles 9886 visible true
+INFECTED InfectedHead triangles 40529 visible true
+INFECTED InfectedHeadFar triangles 8736 visible true
+INFECTED Eye_R triangles 780 visible true
+INFECTED Eye_L triangles 780 visible true
+INFECTED GatheredCollar triangles 3024 visible true
+CLARITY 2 taa false scale 1.5
+
+
+04　复现方式
+────────────────────────────────────────────
+在隔离的工程副本运行统一回归，保留隔离的 HOME、XDG_DATA_HOME、TMPDIR。下方两段独立脚本分别保存到副本的 native/tests/probe.gd 和 native/tests/meshcheck.gd。沿用 test_eyes.gd 的 review_mode 和静音设置。仅用于本次快照的诊断。
+godot --headless --audio-driver Dummy --path native --script res://tests/probe.gd --quit-after 180
+godot --headless --audio-driver Dummy --path native --script res://tests/meshcheck.gd --quit-after 180
+
+probe.gd
+────────────────────────────────────────────
+extends "res://tests/test_eyes.gd"
+
+func run():
+	setup()
+	await process_frame
+	for other in app.sim.team:
+		if other!=man:other.cooldown=100.
+	print("PROBE fixture failures ",failures," window ",app.get_viewport().get_visible_rect().size)
+	for i in 156:
+		step()
+		if i in [29,30,31,32,33,34,35,36,39,40,41,129,130,131,132,133,134,135,136,138,140,142,145]:
+			var actor=app.infected.get(112)
+			var dir=hero.weapon.global_transform.basis.x.normalized()
+			var drops=0
+			if actor!=null:
+				for piece in actor._particles:
+					if piece.kind=="blood":drops+=1
+			print("PROBE ",i," shots ",man.shots," ammo ",man.ammo," reload ",snappedf(man.reload,.01)," t ",snappedf(hero._recoil_time,.001)," flash ",hero.flash.is_visible_in_tree()," lamp ",is_instance_valid(hero._muzzle_light)," pitch ",snappedf(rad_to_deg(asin(dir.y)),.001)," target ",snappedf(rad_to_deg(man.pitch),.001)," drops ",drops)
+	app.building_view()
+	app.select(1)
+	key(KEY_Z)
+	app.select(0)
+	print("PROBE gait current ",man.gait," squad ",app.sim.gait," on button ",app.hud.gait.text," forecast ",app.sim.forecast(0,2))
+	app.order(2)
+	print("PROBE gait after order ",man.gait)
+	app.select(1)
+	var start=app.camera.position
+	var rb=app.distance
+	app.select(1)
+	print("PROBE select twice ",app.following," distance ",rb," -> ",app.distance," camera displacement ",start.distance_to(app.camera.position))
+	app._sync(STEP)
+	var pan=InputEventPanGesture.new()
+	pan.delta=Vector2(1.5,0.)
+	var p=app.center
+	app._unhandled_input(pan)
+	var moved=p.distance_to(app.center)
+	app._sync(STEP)
+	print("PROBE pan before / after sync ",moved," / ",p.distance_to(app.center)," following ",app.following)
+	key(KEY_ESCAPE)
+	print("PROBE esc radius ",app.distance," camera delta ",start.distance_to(app.camera.position))
+	app.building_view()
+	var press=InputEventMouseButton.new()
+	press.button_index=MOUSE_BUTTON_LEFT
+	press.position=app.camera.unproject_position(man.point+Vector3.UP*1.17)
+	press.pressed=true
+	app._unhandled_input(press)
+	print("PROBE left down selected ",app.sim.selected," without release")
+	var names=[]
+	for b in app.hud.ui.find_children("*","Button",true,false):
+		if b.is_visible_in_tree():names.append(b.text.replace("\n"," "))
+	print("PROBE visible button nodes ",names.size()," ",names)
+
+	var began=app.sim.time
+	for i in 650:
+		if not man.moving:break
+		app.sim.tick(STEP)
+	print("PROBE actual travel ",app.sim.time-began," at ",man.station," hp ",man.hp)
+	for hp in [100.,75.]:
+		var n=Night.new()
+		n.schedule.clear()
+		n.door=hp
+		n.selected=0
+		var old=app.sim
+		app.sim=n
+		app.change_floor()
+		var tap=InputEventMouseButton.new()
+		tap.button_index=MOUSE_BUTTON_RIGHT
+		tap.position=app.camera.unproject_position(Vector3(0,1.,Night.GATE))
+		tap.pressed=true
+		app._unhandled_input(tap)
+		tap.pressed=false
+		app._input(tap)
+		print("PROBE gate ",hp," right release ",tap.position," goal ",n.team[0].goal," job ",n.team[0].job," hover ",app.get_viewport().gui_get_hovered_control()," kits ",n.kits)
+		app.sim=old
+		app.building_view()
+	for f in [.05,1.]:
+		app.building_view()
+		var evt=InputEventMouseButton.new()
+		evt.pressed=true
+		evt.button_index=MOUSE_BUTTON_WHEEL_UP
+		evt.factor=f
+		evt.position=Vector2(500,340)
+		app._unhandled_input(evt)
+		print("PROBE wheel factor ",f," radius ",app.distance)
+	app.queue_free()
+	await process_frame
+	quit()
+
+
+
+meshcheck.gd
+────────────────────────────────────────────
+extends "res://tests/test_eyes.gd"
+
+func tris(m):
+	var v=0
+	if m==null:return 0
+	for i in m.get_surface_count():
+		if m is ArrayMesh and m.surface_get_primitive_type(i)==Mesh.PRIMITIVE_TRIANGLES:
+			v+=maxi(m.surface_get_array_index_len(i),0)/3 if m.surface_get_array_index_len(i)>0 else m.surface_get_array_len(i)/3
+		elif m is PrimitiveMesh:
+			var a=m.get_mesh_arrays()
+			v+=(a[Mesh.ARRAY_INDEX].size() if a[Mesh.ARRAY_INDEX]!=null else a[Mesh.ARRAY_VERTEX].size())/3
+	return v
+
+func scan(g):
+	var total=0
+	var count=0
+	var batch=0
+	for a in g.find_children("*","MeshInstance3D",true,false):
+		if not a.is_visible_in_tree():continue
+		total+=tris(a.mesh)
+		count+=1
+		if g==hero and tris(a.mesh)>4000:print("LARGE ",a.name," ",tris(a.mesh))
+	for a in g.find_children("*","MultiMeshInstance3D",true,false):
+		if not a.is_visible_in_tree() or a.multimesh==null:continue
+		var n=a.multimesh.visible_instance_count
+		if n<0:n=a.multimesh.instance_count
+		var t=tris(a.multimesh.mesh)*n
+		batch+=t
+		if g==hero and t>20000:print("BATCH ",a.get_parent().name," ",a.name," ",n," * ",tris(a.multimesh.mesh)," = ",t)
+	print("GEOMETRY ",g.role," bones ",g.skeleton.get_bone_count()," visible nodes ",count," mesh tris ",total," batch tris ",batch," subtotal ",total+batch)
+	if not g.is_infected:
+		var o=g.outfit
+		print("RIG ",g.role," face ",tris(o.face.mesh)," shapes ",o.face.get_blend_shape_count()," LH ",tris(o.get_node("LeftHand").mesh)," uniform ",tris(o.get_node("Uniform").mesh)," stubble ",tris(o.stubble.mesh)," weapon ",tris(g.weapon.mesh)," eyes ",tris(o.eyes[0].mesh)*2)
+	else:
+		for b in g.model.find_children("*","MeshInstance3D",true,false):
+			if tris(b.mesh)>500:print("INFECTED ",b.name," triangles ",tris(b.mesh)," visible ",b.is_visible_in_tree())
+
+func run():
+	setup()
+	await process_frame
+	step()
+	print("AUDIT ",failures," errors")
+	for g in app.guards:scan(g)
+	scan(app.infected[112])
+	print("CLARITY ",app.clarity," taa ",app.get_viewport().use_taa," scale ",app.get_viewport().scaling_3d_scale)
+	app.queue_free()
+	await process_frame
+	quit()
+
+
+
+05　检查副本中相关源文件的 SHA-256
+────────────────────────────────────────────
+073c69f0c3bf9f66750efad51d2c1b470a429abb0efc6ac99dcba53ffca207bb  native/hold/game.gd
+253b9c21615a9e4aa1379c2804a9fef845cca6ff6bd745198f3165f571f9472f  native/hold/night/first.gd
+8c71028dd1dfcbf4ccf424482af3808365556de3f46387d798d6170af2648646  native/hold/night/watch.gd
+50b5f270e88492900d232c2862fad0764791d720dc8f83d08fd34888db00dbc8  native/hold/night/screen.gd
+844ee5c59241b3a371ca01cd82b9ecd7fe4805f5fc5b29a7674eefb962e00e85  native/hold/night/rifleman.gd
+3633c13063e67a967509801e2fafa62c29ae6b41caa66bb6ea45de84e46b6a29  native/hold/night/field_aid.gd
+3fa129980669578d981e4363f036c8707fc158b06e8d75651b75b308f5cfd476  native/hold/infected.gd
+dacb2edf8b5eaa3d9bd201bc458cd1f3e1be0195fc1e41f82b43514c04eb16db  native/scripts/rifle_pose.gd
+e8f990a0dca26147acded4dfe0d8bd380daced01a96ced4b981126a633ba0caa  native/scripts/actor_visual.gd
+ba367e28a33e5fee72b346c2b9f524f455b509e6d3690d1660d17af61bf31ba6  native/sentinel/wardrobe.gd
+f527d67d1f1904bce52a18c46d988f371feacbd59cf00c0c33598e17f0055be9  native/tests/test_eyes.gd
+

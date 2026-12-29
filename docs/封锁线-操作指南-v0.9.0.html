@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>封锁线 · 最后街区｜电脑版操作指南 v0.9.0</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:1em}body{margin:0;background:#ebece6;color:#1d312f;font:16px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+main{max-width:920px;margin:auto;padding:0 26px 35px}header{background:#17312f;color:white;border-top:6px solid #e9af52}header main{padding:30px 26px 22px}
+h1,h2,h3,p,ul,ol{margin:0}h1{font-size:clamp(28px,5vw,42px);line-height:1.35;margin:10px 0}h2{font-size:23px;margin-bottom:13px;line-height:1.4}h3{font-size:17px}small,nav a,header b{font-size:13px;letter-spacing:1px}header b{color:#edc47e}header p{color:#dde9e4}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 0}a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+section{padding:24px 0;border-bottom:1px solid #acbbb5}section:last-child{border:0}h2 span{font:600 17px monospace;color:#9b5112;margin-right:12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+ol,ul{padding-left:1.45em}li+li, p+p{margin-top:8px}li::marker{color:#9b5112;font-weight:bold}kbd{display:inline-block;white-space:nowrap;font:600 14px/1.6 ui-monospace,monospace;padding:0 6px;border:1px solid #9baa9e;border-bottom-width:2px;background:#fff;color:#17312f;border-radius:4px}
+figure{margin:0;background:#17312f;padding:14px;color:white}figcaption{display:flex;justify-content:space-between;color:#d1e0d9;font-size:12px;letter-spacing:1px}
+.map{margin:10px 0;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:6px 9px;background:linear-gradient(90deg,transparent 31%,#536663 31%,#536663 35%,transparent 35% 65%,#536663 65% 69%,transparent 69%),linear-gradient(transparent 44%,#536663 44% 64%,transparent 64%);text-align:center;font-size:14px;line-height:1.35}
+.map div{background:#334c48;padding:6px 0;border:1px solid #819690}.map div:first-child{grid-column:2}.map div:nth-child(2){grid-column:1}.map small{font-size:11px;color:#d8e4db;display:block}.map .focus{color:#ffdc94;border-color:#edc47e}.map .gate{color:#ffdc94;grid-column:2;background:#17312f;border:none;font-size:12px}.map .meet{background:#efbf6b;color:#20312e;grid-column:2;font-weight:700;border:none}.map .meet small{color:inherit}
+.note{padding:10px 15px;border-left:4px solid #b97125;background:#fbf5e6;margin-top:16px}table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #c4cec8}th{font-size:14px;background:#dbe2da}tr:last-child td{border:0}td:first-child{width:27%;font-weight:600}
+dl{margin:0}dt{margin-top:12px;font-weight:700}dd{margin:2px 0 0}footer{font-size:13px;display:flex;justify-content:space-between;color:#536663} @media(max-width:700px){main,header main{padding-left:16px;padding-right:16px}.split{grid-template-columns:1fr}nav{gap:10px}td,th{padding:6px 4px}td:first-child{width:30%}.map{font-size:13px}}
+@page{size:A4;margin:13mm}@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font-size:10pt;background:white}header main,main{padding:10px}h1{font-size:21pt}h2{font-size:15pt}nav,footer a{display:none}section{padding:12px 0}td,th{padding:5px}#orders{break-before:page}.split{grid-template-columns:1fr 1fr}kbd{font-size:9pt}tr,figure{break-inside:avoid}}
+</style>
+<header id="top"><main><b>河港　/　第七区　　 MAC · WINDOWS　　v0.9.0</b>
+<h1>封锁线 · 最后街区</h1><p>第一次指挥，先记住三个动作。按数字选队，右键下令，按空格暂停。队员会自己瞄准和开火。</p>
+<nav><a href="#trial">两分钟护送</a><a href="#full">正式行动</a><a href="#orders">按键与触控板</a><a href="#rooms">进楼搜物</a><a href="#help">救治与排错</a></nav></main></header>
+<main>
+<section id="trial"><h2><span>01</span>第一局，带三名居民过街</h2>
+<div class="split"><ol>
+<li>在「行动档案」点<b>「诊所护送 · 2 分钟」</b>，进地图后点<b>「开始行动」</b>。这局有四队，每队四人，和正式行动分开存档。</li>
+<li>按 <kbd>1</kbd> 选步枪队。按 <kbd>M</kbd>，再单击<b>地图正中央的十字路口路面</b>。也可以直接右键那里。开局步枪队就在诊所门口附近，居民会跟上。</li>
+<li>看三人有没有过街。其他队先留在原位掩护。若有人掉队，让步枪队走回他旁边，等他跟上再点路口。不要用 <kbd>R</kbd> 赶路，撤退时队伍不会等居民。</li>
+<li>守在路口。<b>01:30</b> 车队开始接人，<b>02:00</b> 结束。三人全部接走即获胜。提前到达时，计数暂时为 0 属于正常情况。</li>
+</ol>
+<figure aria-label="诊所位于中央路口以南，居民要从诊所门口走到路口正中央"><figcaption><span>街区方位示意 · 非等比例</span><span>北 ↑</span></figcaption>
+<div class="map"><div>蓝湾自助洗衣<small>1F</small></div><div>第七区警署<small>3F</small></div><div>汽修物资仓<small>1F · 补弹</small></div><div class="focus">滨河公寓<small>4F · 12 人</small></div>
+<div class="meet">◎ 中央路口<small>点这里集合</small></div><div class="gate">↑<br>三人等候处</div><div>桥街餐厅<small>1F · 6 人</small></div><div class="focus">圣安医疗站<small>2F · 诊所</small></div><div class="focus">北岸变电站<small>2F · 恢复供电</small></div></div>
+<figcaption>人数为正式行动的楼内居民数。镜头转过后，以小地图为准。</figcaption></figure></div>
+<div class="note"><b>居民站住了？</b> 只有步枪队能带队。保持在居民约 8 米内，别隔着建筑。感染者逼近到约 4 米内时，居民会停下躲避，先清掉近处威胁。三人中任何一人遇难都会失败。</div></section>
+<section id="full"><h2><span>02</span>正式行动，按这张表分兵</h2>
+<p>按 <kbd>F9</kbd> 回「行动档案」，点「新行动」。部署时先分配任务，再点「开始行动」。战斗中随时按空格暂停调整，按第二次继续。</p>
+<table><thead><tr><th>按键与小队</th><th>建议第一道命令</th></tr></thead><tbody>
+<tr><td><kbd>1</kbd> 步枪队</td><td>左键点东北的滨河公寓，选「搜救此层居民」。保持驻防，等任务计数达到 <b>12/12</b> 再走。街上救的人另计。</td></tr>
+<tr><td><kbd>2</kbd> 火力组</td><td>右键北岸汽修物资仓驻防，掩护路口。需要支援时用 <kbd>X</kbd> 点开阔路面推进。</td></tr>
+<tr><td><kbd>3</kbd> 医疗组</td><td>右键圣安医疗站驻防。控制后可补充药包。有人受伤就选伤员所在队，点姓名旁「呼叫医疗」。</td></tr>
+<tr><td><kbd>4</kbd> 工程组</td><td>左键点东南的北岸变电站，点<b>「恢复供电 / 修复」</b>。等显示「供电在线」。只驻防不会通电，满耐久也要修。</td></tr>
+</tbody></table>
+<div class="note"><b>建议 07:30 开始回撤。</b> 按 <kbd>1</kbd>，按住 <kbd>Shift</kbd> 再按 <kbd>2</kbd>、<kbd>3</kbd>、<kbd>4</kbd>，松开后按 <kbd>R</kbd>。08:00 至 09:00 之间，需救出至少 12 名楼内居民、恢复供电，并有至少 4 名队员到达中央路口室外 12 米内。若存活不足 4 人，所有幸存队员都要到场。</div></section>
+<section id="orders"><h2><span>03</span>按键与 Mac 触控板</h2>
+<table><thead><tr><th>想做什么</th><th>怎么操作</th></tr></thead><tbody>
+<tr><td>选队或找人</td><td>点士兵、底部队卡或按 <kbd>1</kbd>–<kbd>4</kbd>。双击队卡找回该队。按住 <kbd>Shift</kbd> 加选，或用左键拖框多选。右侧可看姓名、弹药、伤势与当前动作。</td></tr>
+<tr><td>移动 / 驻防</td><td>选好队后，右键街道移动，右键建筑驻防。Mac 触控板可用双指点按。没有右键时用 <kbd>M</kbd> 再点路面，或 <kbd>G</kbd> 再点建筑。普通左键点空地会取消选队。</td></tr>
+<tr><td>接敌 / 固守 / 手雷</td><td><kbd>X</kbd> 后点路面攻击前进。右下指令格可原地坚守。点手雷再点目标，战斗开始后才可用，要求 22 米内且投掷路线无遮挡。</td></tr>
+<tr><td>连续下令</td><td>先下一道命令，再按住 <kbd>Shift</kbd> 右键追加。点「后续」查看队列，暂停后可逐条取消。<kbd>Esc</kbd> 退出尚未点目标的命令。</td></tr>
+<tr><td>移动镜头</td><td>双指滑动平移，捏合缩放。<kbd>Shift</kbd> 加双指滑动或 <kbd>Option</kbd> 加左键拖动旋转。鼠标用滚轮缩放，总览时中键拖动平移。小地图左键定位，右键下令。</td></tr>
+<tr><td>近看士兵</td><td><kbd>Tab</kbd> 切换总览和近景。选队后按 <kbd>C</kbd> 跟随。近景中键拖动调朝向和俯仰，<kbd>WASD</kbd> 平移，<kbd>Q</kbd> / <kbd>E</kbd> 旋转。<kbd>Home</kbd> 回全景。近景仍由小队自动射击。</td></tr>
+<tr><td>暂停 / 存档 / 声音</td><td><kbd>空格</kbd> 暂停或继续，暂停时仍能下令。<kbd>F5</kbd> 保存，<kbd>F9</kbd> 选行动档案，读档后按空格继续。<kbd>F1</kbd> 帮助，<kbd>F10</kbd> 切换游戏音效。Mac 顶排若控制系统功能，按住 <kbd>fn</kbd> 再按对应键。</td></tr>
+</tbody></table></section>
+<section id="rooms"><h2><span>04</span>把人派到二楼，再搜物资</h2>
+<ol><li>选队，左键点一栋多层建筑进入剖面。点「2F」或用 <kbd>PageUp</kbd> / <kbd>PageDown</kbd> 翻层。<b>切楼层只改变你看的地方。</b></li>
+<li>点「派…到 2F」。队员会经过入口、楼梯，走到窗位。点右侧平面图的空地可调整站位。窗位不足时换层。</li>
+<li>点平面图里可搜索的柜台或货架，也可以右键剖面里的物件标记。队员走近后要连续搜索约 3.2 秒，每件只能取一次。按 <kbd>F</kbd> 收起或展开剖面。</li></ol></section>
+<section id="help"><h2><span>05</span>队伍停了，先看右侧的动作</h2>
+<dl><dt>伤员需要救治，但护送不能停</dt><dd>点伤员行的「呼叫医疗」，医疗组会派一人靠近。<kbd>H</kbd> 会让本队停下，用自己的医疗包自救。按钮不可用时检查医疗包、伤员位置，以及医疗兵是否正在忙。</dd>
+<dt>公共弹药还有，队员却不再射击</dt><dd>检查个人弹匣和备用弹。选队按 <kbd>B</kbd> 去补给，或点已控制的补给建筑再点补给按钮。队员要走到现场才能拿到物资。也检查墙壁是否挡住射界。</dd>
+<dt>修电没进展，或者撤离没结算</dt><dd>供电进度要在行动开始后才推进。工程组从零恢复供电至少耗 40 个零件。撤离时检查救援人数、供电、时间和室外到场人数。仍在楼梯或房间内的队员不计入。</dd></dl></section>
+<footer><span>《封锁线 · 最后街区》电脑版　/　可离线阅读或打印</span><a href="#top">返回顶部 ↑</a></footer></main></html>

@@ -1,0 +1,31 @@
+{
+  "status": "trial",
+  "platform": "macOS 12+, Apple Silicon",
+  "game_version": "0.34.0.0",
+  "game_dll_sha256": "6ce204d5f8b8a8a67f3762c5500a5fd51810eccd8f6646f9462741c14164fddb",
+  "archive_bytes": 6163116,
+  "archive_sha256": "3dc322b01a505351d35fd8d69da20020b1c13e43d069afc37831321328a54b43",
+  "tests": {
+    "swift_backup_and_version": true,
+    "runtime_codesign": true,
+    "game_flags_roundtrip": 5,
+    "collection_features": 2,
+    "difficulty": "Difficult",
+    "panel_and_f6": true,
+    "unchanged_player_files": 55,
+    "graphical_test": false,
+    "audio_test": false,
+    "native_progression_banks_normal_and_difficult": 340,
+    "returns_to_early_level": true,
+    "earned_future_and_challenge_cards_preserved": true,
+    "temporary_unlock_records_unchanged": true,
+    "delivery_payload_identity": true,
+    "no_game_media_in_trainer": true
+  },
+  "known_limitations": [
+    "First use requires normal exit and relaunch; no live process attachment.",
+    "Baseline unmodified game and assisted game both exit with SIGSEGV in headless tests. Normal shutdown is not verified.",
+    "Full graphical gameplay and native launcher layout remain unverified."
+  ],
+  "trainer_version": "1.1.0"
+}

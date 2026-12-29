@@ -1,0 +1,200 @@
+封锁线 · 滨河公寓 v0.14.16
+Godot 4.7.2  /  60 Hz  /  --headless --audio-driver Dummy  /  独立 HOME 与数据目录
+不含画面、帧率或真机触控板验收。
+
+统一检查  scripts/native-check.sh  ·  36 组通过
+01  test_orders    ORDERS: 281 checks, 0 failures
+02  test_rounds    ROUNDS: 100 checks, 0 failures
+03  test_detail    FIELD DETAIL: 351 checks, 0 failures
+04  test_stride    STRIDE: 218 checks, 0 failures
+05  test_stair_load    STAIR LOAD: 279 checks, 0 failures
+06  test_turn    TURN: 92 checks, 0 failures
+07  test_bearing    BEARING: 340 checks, 0 failures
+08  test_aid    FIELD AID: 259 checks, 0 failures
+09  test_grapple    STAIR GRAPPLE: 605 checks, 0 failures
+10  test_impact    IMPACT: 397 checks, 0 failures
+11  test_rainwear    SOUTH RAINWEAR: 184 checks, 0 failures
+12  test_rain    SOUTH RAIN: 303 checks, 0 failures
+13  test_panel    PANEL: 1334 checks, 0 failures
+14  test_feet    FOOTING: 127 checks, 0 failures
+15  test_medic    MEDIC: 436 checks, 0 failures
+16  test_gate    GATE: 539 checks, 0 failures
+17  test_duo    SOUTH DUO: 272 checks, 0 failures
+18  test_grip    SOUTH HAND: 212 checks, 0 failures
+19  test_eyes    SOUTH EYES: 49 checks, 0 failures
+20  test_night    FIRST NIGHT: 235 checks, 0 failures
+21  test_ten_nights    TEN NIGHTS: 20 checks, 0 failures
+22  test_sentinel    SENTINEL regression   checks complete   errors=0   gear=528   bar=(661.0, 62.0)
+23  test_hold    HOLD3D: 124 checks, 0 failures
+24  test_simulation    Native simulation: 28 cases, 66793 checks, 0 failures
+25  test_interface    103 PASS
+26  test_lifecycle    Native lifecycle: 23 checks, 0 failures
+27  test_operations    Native operations: 28 checks, 0 failures
+28  test_command_feedback    Native command feedback: 15 checks, 0 failures
+29  test_command_ui    Native command UI: 58 checks, 0 failures
+30  test_audio    Native audio: 40 checks, 0 failures
+31  test_street_life    Native street life: 39 checks, 0 failures
+32  test_field_art    Native field art: 23 checks, 0 failures; worst palm error 0.00000 m
+33  test_escort    Native escort: 20 checks, 0 failures
+34  test_camera_tracks    Camera and ground routes: 21 checks, 0 failures
+35  test_field_medicine    Field medicine: 46 checks, 0 failures
+36  test_escort_ui    Native escort UI: 12 checks, 0 failures
+
+Mac 应用已通过本地签名、隔离启动和压缩文件校验。新旧应用版本为 0.14.16 和 0.14.15。
+安装包中的资源包与本地应用内容一致。以下路径已在实际资源包中找到。
+hold/night/command_pointer.gdc
+hold/night/order_history.gdc
+hold/night/field_aid.gdc
+hold/night/gauze.gdc
+hold/night/aid_view.gdc
+hold/night/shot_effects.gdc
+hold/night/field_detail.gdc
+hold/night/street_rain.gdc
+hold/infected_stride.gdc
+hold/infected_legs.gdc
+hold/infected_tailor.gdc
+hold/night/footwork.gdc
+hold/infected_clothing.gdshader
+hold/night/stair_clock.gdc
+hold/night/weapon_sling.gdc
+hold/night/weapon_sling.gdshader
+hold/night/cheek_rest.gdc
+hold/night/turn_course.gdc
+hold/night/stair_rail.gdc
+hold/night/rail_brace.gdc
+hold/grapple_pose.gdc
+hold/night/shoulder_pad.gdc
+hold/night/shoulder_pad.gdshader
+sentinel/head_mid.bin
+sentinel/head_far.bin
+
+SHA-256
+dc63ad5dc110597b1b12ae02deada4d2481e7038572da1524bd8362c2e31eb4c  Blockade-v0.14.16-macOS.zip
+12cef20ff6fe3d81f1bfe07f7a958ee2b827f83946b88de184d024c9dc0ee301  Blockade-v0.14.16-source.zip
+3c8eb5e0cd2b9d86c72d4a18424271878519496077ded96d7e83beadffc9b4b5  Blockade-v0.14.16-contact-audit.zip
+f621df5c9917af5519349498d4d5fd491220ef8bb306a18d43230ce8c8bdc376  Blockade-v0.14.16-contact.blend
+
+复测包的 105 个文件已校验。两次从独立副本重采，新旧及演练段的 59 个结果文件与包内逐字节一致。
+Blender 5.2.2 已无窗口重新读取并校验，以下误差以毫米计。
+REPLAY_MAX_MM 0.0003022067025907029
+SEAT_STEP_MAX_MM 144 3.884818797534708e-06
+SEAT_STEP_MAX_MM 146 4.009877739371465e-06
+SEAT_STEP_MAX_MM 190 5.175092609408431e-06
+SEAT_STEP_MAX_MM 244 3.700107506997848e-06
+STAIR_TIP_MAX_MM 31 9.506472970691566e-05
+STAIR_TIP_MAX_MM 37 0.00020009352269762434
+PASS 7 scenes, 55 meshes, paired 31-step keys, 4 shoulder and 2 stair poses
+
+关键场景数据，开火步号以各场景脚本为准，TURN 从 1 起算
+TRAVEL 0 rush to 1 estimated 2.39464859077833 actual 2.4
+TRAVEL 0 rush to 2 estimated 3.08308043091545 actual 3.09999999999999
+TRAVEL 0 rush to 1 estimated 3.08308043091545 actual 3.10000000000002
+TRAVEL 0 limp to 3 estimated 26.3321183979196 actual 26.3333333333326
+TRAVEL 0 rush to 1 estimated 11.3282750894091 actual 11.3333333333327
+TRAVEL 2 rush to 2 estimated 0.55248261112528 actual 0.56666666666663
+APPROACH rush 3.51308212697356 actual 3.53333333333333
+APPROACH walk 6.76685062254553 actual 6.78333333333331
+APPROACH crouch 9.59456337551654 actual 9.61666666666672
+ORDER HUD 13 view (1000, 680)
+FOLLOW delta before/after 0.08782111108303 / 0.08782111108303
+FOLLOW returned 0.0 px
+GATE 100.0 (546.2995, 461.0837) candidate ["post", 3, -1] hud [P: (12.0, 520.0), S: (976.0, 148.0)]
+GATE 75.0 (546.2995, 461.0837) candidate ["post", 3, -1] hud [P: (12.0, 520.0), S: (976.0, 148.0)]
+WHEEL 0.05 23.4628899316734
+WHEEL 1.0 21.004
+KICK false start / peak / delta / return [-30.7680563995263, -30.7761687538987, -0.0081123543724, -30.8610297988601] last round display frames 3
+ROUND group 1 rounds [[30, 1, 112, 0, 9964.0], [130, 2, 112, 17, 9928.0], [212, 3, 112, 16, 9892.0]] pulses 3 marks 10
+KICK true start / peak / delta / return [-30.7680563995263, -29.1300438457313, 1.63801255379503, -30.8610297988601] last round display frames 3
+ROUND group 1 rounds [[30, 1, 112, 0, 9964.0], [130, 2, 112, 17, 9928.0], [212, 3, 112, 16, 9892.0]] pulses 3 marks 10
+ROUND group 6 rounds [[30, 1, 112, 0, 9964.0], [130, 2, 112, 17, 9928.0], [212, 3, 112, 16, 9892.0]] pulses 3 marks 10
+CROSSFIRE 1 [2, 2, 0, 0, 0.0, 1, 1] flashes 3
+CROSSFIRE 6 [2, 2, 0, 0, 0.0, 1, 1] flashes 1
+DETAIL head triangles [260302, 62472, 15878]
+DETAIL tiers [2, 1, 0, 1, 2] rings [13, 12, 16, 15, 14, 15, 14, 15]
+STRIDE profile 0 additional triangles base / close [8844, 1560] nails [5, 5]
+STRIDE profile 1 additional triangles base / close [7724, 1944] nails [5, 5]
+STRIDE profile 2 additional triangles base / close [7724, 1560] nails [5, 5]
+STRIDE lane 1 supports / p95 mm / max mm / gap mm [372, 0.00190734863281, 0.00213248063119, 0.00056266784698] steps / prints / lag ticks / errors / scuff / air [108, 180, 0, 0, 633, 0]
+STRIDE profile 3 additional triangles base / close [7724, 1560] nails [5, 5]
+STRIDE lane 0 supports / p95 mm / max mm / gap mm [374, 0.00196604992198, 0.00301578302242, 1.00027583106998] steps / prints / lag ticks / errors / scuff / air [108, 182, 0, 0, 0, 780]
+STRIDE guard walk median step ticks / flight frames [21, 0]
+STRIDE guard rush median step ticks / flight frames [18, 141]
+STRIDE guard back median step ticks / flight frames [23, 0]
+STRIDE guard crouch median step ticks / flight frames [25, 0]
+STRIDE guard limp median step ticks / flight frames [27, 0]
+LOAD cheek 12 mm 2.19112727791071
+LOAD cheek 24 mm 2.19094171188772
+LOAD cheek 30 mm 2.18980573117733
+LOAD cheek 41 mm 85.6622606515884
+LOAD cheek 85 mm 128.089129924774
+LOAD cheek 105 mm 128.160357475281
+LOAD cheek 131 mm 1.95644423365593
+LOAD cheek 145 mm 2.19676736742258
+LOAD landing [true, true, 0.0422684289515, true, 0.01112604048103, 0.18000002205372, true, 76.0, 1]
+LOAD 60 routes, treads 720 maximum time error 0.02876978312702
+LOAD late gate [true, 76.0, 1, 1]
+TURN door deg gun hip chest shoulder soles [6.59148046182315, 7.00328281216698, 8.11715988040959, 8.90966502225887, 21.7230597778414, 15.7347358192623] mm swing slip keeper plate [203.232079744339, 0.00109257121039, 0.00047799989034, 4.0585994720459] corners [2.70021043717861, 2.02361851930618] arrival [11.3333333333333, 11.3282750894091, -1, 0.0]
+TURN recall deg gun hip chest shoulder soles [6.37406017261601, 7.00328281216698, 8.11706340398756, 8.95054114312046, 16.3278011448946, 16.5620015013451] mm swing slip keeper plate [202.147141098976, 0.00109257121039, 0.0003680315217, <null>] corners [] arrival [2.53333333333333, 2.51568933978879, -1, 0.0]
+TURN seat 142 cheek and support wrist mm [2.95126275159419, 0.0007152557373]
+TURN seat 143 cheek and support wrist mm [2.72677326574922, 0.00106624031559]
+TURN seat 144 cheek and support wrist mm [2.2890530526638, 0.0002384185791]
+TURN seat 145 cheek and support wrist mm [2.02475115656853, 0.0002384185791]
+TURN seat 146 cheek and support wrist mm [2.35621747560799, 0.00082590617012]
+TURN sight deg gun hip chest shoulder soles [6.37406017261601, 7.00328281216698, 8.11696692756554, 8.90966502225887, 16.3278011448946, 11.9953276307645] mm swing slip keeper plate [187.298759818077, 0.00109257121039, 0.0003680315217, <null>] corners [] arrival [0.0, 0.0, 144, 0.21235983259924]
+TURN rail [0.0, true, 23, 5, 1.49789026379585, 2.94219648838043, 100.0]
+TURN rail [-0.3, true, 0, 0, <null>, 0.0, 100.0]
+TURN rail [0.0, false, 0, 0, <null>, 0.0, 76.0]
+TURN walker [40, 0.83432727645181, 2.1805015951395, "gate"]
+BEARING palm [47, 1.7174663245678, 1.7174663245678, 55.0345624089241, 1.75493627675599]
+BEARING palm [49, 1.51755979657173, 1.51755979657173, 55.0216952562332, 2.08923795928967]
+BEARING palm [50, 1.49789026379585, 1.49789026379585, 55.0215685963631, 2.12132651358843]
+BEARING palm [49, 1.52654147148133, 1.52654147148133, 55.0248095989227, 2.07361314987015]
+BEARING palm [47, 1.67950189113617, 1.67950189113617, 55.0355905890465, 1.8178217914242]
+BEARING wrist and forearm peak deg [23.9464707677882, 17.4366003943761]
+BEARING palm [47, 1.71759298443794, 1.71759298443794, 55.044508934021, 1.75493627675599]
+BEARING palm [49, 1.51761567592621, 1.51761567592621, 55.0318354964256, 2.08923795928967]
+BEARING palm [50, 1.4977896809578, 1.4977896809578, 55.0320590138435, 2.12132651358843]
+BEARING palm [49, 1.5265973508358, 1.5265973508358, 55.034897685051, 2.07361314987015]
+BEARING palm [47, 1.68000480532646, 1.68000480532646, 55.0451571345329, 1.8178217914242]
+BEARING J [59, 5, 100.0, 1, 64.0]
+BEARING upper arm [37, 7.84802908276993, 65.319336950779, 76.0]
+BEARING shoulder 144 pad gap / compressed / cheek mm, near samples [1.09929591417313, 15.7189949512482, 2.2890530526638, 205]
+BEARING shoulder 146 pad gap / compressed / cheek mm, near samples [1.1003389954567, 16.9824942111969, 2.35621747560799, 209]
+BEARING shoulder 157 pad gap / compressed / cheek mm, near samples [47.469861805439, 0.0, 108.934916555882, 0]
+BEARING shoulder 190 pad gap / compressed / cheek mm, near samples [46.5729311108589, 0.0, 128.280341625214, 0]
+BEARING shoulder 244 pad gap / compressed / cheek mm, near samples [1.09968334436417, 15.6818314552307, 2.19419482164085, 204]
+BEARING shoulder 246 pad gap / compressed / cheek mm, near samples [1.09992176294327, 16.6321381092072, 1.94420851767063, 204]
+AID arrived 3.53333333333332 hp 28.0 doc (0.496, 3.24, -3.368) 周岳正在救护
+AID contact 42 { "R": 0.00000044703484 } (0.919007, 4.627362, -3.418968)
+AID peak mm (0.00099, 0.001442) samples 86 hp 52.0
+GRAPPLE walker hold aimed shoulder R step 30 contact hp 76.0 mm hand/actor/peak/air [1.50003877934068, 905.348122119904, 69.0402537584305, 0.00025662086039]
+GRAPPLE walker leave aimed shoulder R step 30 range hp 100.0 mm hand/actor/peak/air [630.75977563858, 1098.69253635406, 69.4561675190926, 0.00025662086039]
+GRAPPLE walker interrupt aimed shoulder R step 30 interrupted hp 100.0 mm hand/actor/peak/air [7.43846967816353, 905.348122119904, 69.4063454866409, 0.00027767673967]
+GRAPPLE repeat walker starts [0, 78] contacts [[30, "contact"], [108, "contact"]] hp 52.0
+GRAPPLE runner hold aimed torso R step 23 contact hp 76.0 mm hand/actor/peak/air [1.4995577512309, 905.348122119904, 144.926741719246, 104.677069091797]
+GRAPPLE runner leave aimed torso R step 23 evaded hp 100.0 mm hand/actor/peak/air [587.694525718689, 991.60373210907, 147.742584347725, 104.677069091797]
+GRAPPLE runner interrupt aimed torso R step 23 interrupted hp 100.0 mm hand/actor/peak/air [28.9508737623692, 905.348122119904, 146.001905202866, 104.677069091797]
+GRAPPLE repeat runner starts [0, 78] contacts [[23, "contact"], [101, "contact"]] hp 52.0
+FEET transfer [1.0, 0.84200000762939] toe and chip [(0.038906, 0.065784, 0.997075), (-0.000396, 0.4, -1.29)]
+FEET queue wait steps 314
+FEET route [3, "rush", 640, -1, 666, 18, 480]
+FEET route [3, "walk", 1106, -1, 1080, 18, 510]
+FEET route [3, "back", 1372, -1, 1278, 18, 538]
+FEET route [0, "walk", 1129, 1225, 1080, 18, 508]
+FEET route [1, "back", 1414, 1510, 1278, 18, 560]
+FEET route [2, "rush", 456, 552, 666, 18, 478]
+FEET mm gap / overlap / slip / target / print / hips / jump [0.15054931640623, 0.00118255615211, 0.00152662380515, 0.00165181234024, 0.00152662380515, 206.15610324106, 238.56820166111]
+FEET frames / supports / rollovers / impressions / errors / misses [12830, 15112, 673, 3255, 0, 0]
+DUO right shots [31, 131, 213] pads mm [0.5059335231781, 1.17349451691005] intersections 0 peak wrist degrees 11.7058693363812
+DUO board tick 97 fill 0.04345455020666
+TEN 90 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=17 reasons={ "西窗 两个位置都有人 · 请先调走一人": 17 }
+TEN 96 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=16 reasons={ "西窗 两个位置都有人 · 请先调走一人": 16 }
+TEN 102 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=13 reasons={ "西窗 两个位置都有人 · 请先调走一人": 13 }
+TEN 108 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=13 reasons={ "西窗 两个位置都有人 · 请先调走一人": 13 }
+TEN 114 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=12 reasons={ "西窗 两个位置都有人 · 请先调走一人": 12 }
+TEN 120 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=11 reasons={ "西窗 两个位置都有人 · 请先调走一人": 11 }
+TEN 126 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=12 reasons={ "西窗 两个位置都有人 · 请先调走一人": 12 }
+TEN 132 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=11 reasons={ "西窗 两个位置都有人 · 请先调走一人": 11 }
+TEN 138 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=12 reasons={ "西窗 两个位置都有人 · 请先调走一人": 12 }
+TEN 144 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=12 reasons={ "西窗 两个位置都有人 · 请先调走一人": 12 }
+TEN NIGHTS: 20 checks, 0 failures

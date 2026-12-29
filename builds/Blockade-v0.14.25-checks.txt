@@ -1,0 +1,202 @@
+封锁线 · 滨河公寓 v0.14.25
+Godot 4.7.2  /  60 Hz  /  --headless --audio-driver Dummy  /  独立 HOME 与数据目录
+不含画面、帧率或真机触控板验收。
+
+统一检查  scripts/native-check.sh  ·  44 组通过
+01  test_orders    ORDERS: 281 checks, 0 failures
+02  test_relief    RELIEF: 155 checks, 0 failures
+03  test_shelter    SHELTER: 181 checks, 0 failures
+04  test_rounds    ROUNDS: 101 checks, 0 failures
+05  test_detail    FIELD DETAIL: 351 checks, 0 failures
+06  test_stride    STRIDE: 218 checks, 0 failures
+07  test_stair_load    STAIR LOAD: 279 checks, 0 failures
+08  test_turn    TURN: 92 checks, 0 failures
+09  test_bearing    BEARING: 824 checks, 0 failures
+10  test_aid    FIELD AID: 259 checks, 0 failures
+11  test_grapple    STAIR GRAPPLE: 605 checks, 0 failures
+12  test_impact    IMPACT: 397 checks, 0 failures
+13  test_rainwear    SOUTH RAINWEAR: 189 checks, 0 failures
+14  test_rain    SOUTH RAIN: 327 checks, 0 failures
+15  test_dining    DINING: 121 checks, 0 failures
+16  test_stair_glass    STAIR GLASS: 2214 checks, 0 failures
+17  test_door_contact    ENTRY: 1218 checks, 0 failures
+18  test_panel    PANEL: 1334 checks, 0 failures
+19  test_feet    FOOTING: 127 checks, 0 failures
+20  test_medic    MEDIC: 436 checks, 0 failures
+21  test_gate    GATE: 539 checks, 0 failures
+22  test_duo    SOUTH DUO: 272 checks, 0 failures
+23  test_grip    SOUTH HAND: 212 checks, 0 failures
+24  test_eyes    SOUTH EYES: 49 checks, 0 failures
+25  test_night    FIRST NIGHT: 235 checks, 0 failures
+26  test_ten_nights    TEN NIGHTS: 20 checks, 0 failures
+27  test_live_nights    LIVE NIGHTS: 49 checks, 0 failures
+28  test_crowd    CROWD: 2209 checks, 0 failures
+29  test_transition    TRANSITION: 313 checks, 0 failures
+30  test_sentinel    SENTINEL regression   checks complete   errors=0   gear=528   bar=(661.0, 62.0)
+31  test_hold    HOLD3D: 124 checks, 0 failures
+32  test_simulation    Native simulation: 28 cases, 66793 checks, 0 failures
+33  test_interface    103 PASS
+34  test_lifecycle    Native lifecycle: 23 checks, 0 failures
+35  test_operations    Native operations: 28 checks, 0 failures
+36  test_command_feedback    Native command feedback: 15 checks, 0 failures
+37  test_command_ui    Native command UI: 58 checks, 0 failures
+38  test_audio    Native audio: 40 checks, 0 failures
+39  test_street_life    Native street life: 39 checks, 0 failures
+40  test_field_art    Native field art: 23 checks, 0 failures; worst palm error 0.00000 m
+41  test_escort    Native escort: 20 checks, 0 failures
+42  test_camera_tracks    Camera and ground routes: 21 checks, 0 failures
+43  test_field_medicine    Field medicine: 46 checks, 0 failures
+44  test_escort_ui    Native escort UI: 12 checks, 0 failures
+
+Mac 应用已通过本地签名、隔离启动和压缩文件校验。新旧应用版本为 0.14.25 和 0.14.24。
+安装包中的资源包与本地应用内容一致。以下路径已在实际资源包中找到。
+hold/night/command_pointer.gdc
+hold/night/order_history.gdc
+hold/night/field_aid.gdc
+hold/night/gauze.gdc
+hold/night/aid_view.gdc
+hold/night/shot_effects.gdc
+hold/night/field_detail.gdc
+hold/night/street_rain.gdc
+hold/infected_stride.gdc
+hold/infected_legs.gdc
+hold/infected_tailor.gdc
+hold/night/footwork.gdc
+hold/infected_clothing.gdshader
+hold/night/stair_clock.gdc
+hold/night/weapon_sling.gdc
+hold/night/weapon_sling.gdshader
+hold/night/cheek_rest.gdc
+hold/night/turn_course.gdc
+hold/night/stair_rail.gdc
+hold/night/rail_brace.gdc
+hold/grapple_pose.gdc
+hold/night/shoulder_pad.gdc
+hold/night/shoulder_pad.gdshader
+sentinel/head_mid.bin
+sentinel/head_far.bin
+hold/night/watch.gdc
+hold/night/rifleman.gdc
+scripts/rifle_pose.gdc
+hold/night/support_hand.gdc
+hold/night/screen.gdc
+hold/night/dining_surface.gdc
+hold/night/evidence.gdc
+hold/night/pane.gdc
+hold/night/window_rain.gdc
+hold/night/rain_view.gdc
+hold/night/weather.gdc
+hold/rooms.gdc
+hold/night/glass.gdshader
+hold/night/moisture.gdshaderinc
+hold/night/stair_glass.gdc
+hold/apartment.gdc
+hold/night/rain.gdshader
+hold/defense.gdc
+hold/door_contact.gdc
+hold/door_pose.gdc
+hold/infected.gdc
+hold/infected_face.gdc
+hold/night/tracks.gdc
+hold/night/first.gdc
+hold/game.gdc
+hold/night/relief.gdc
+hold/night/relief_menu.gdc
+hold/night/care_space.gdc
+hold/civilian.gdc
+hold/civilian_coat.gdc
+hold/civilian_hair.gdc
+assets/characters/realistic/resident_4.res
+assets/characters/realistic/resident_4_low.res
+assets/characters/realistic/resident_5.res
+assets/characters/realistic/resident_5_low.res
+assets/characters/realistic/resident_6.res
+assets/characters/realistic/resident_6_low.res
+assets/characters/realistic/resident_7.res
+assets/characters/realistic/resident_7_low.res
+assets/characters/realistic/resident_8.res
+assets/characters/realistic/resident_8_low.res
+assets/characters/realistic/resident_9.res
+assets/characters/realistic/resident_9_low.res
+assets/characters/realistic/resident_10.res
+assets/characters/realistic/resident_10_low.res
+assets/characters/realistic/resident_11.res
+assets/characters/realistic/resident_11_low.res
+assets/characters/realistic/resident_12.res
+assets/characters/realistic/resident_12_low.res
+assets/characters/realistic/resident_13.res
+assets/characters/realistic/resident_13_low.res
+assets/characters/realistic/resident_14.res
+assets/characters/realistic/resident_14_low.res
+assets/characters/realistic/resident_15.res
+assets/characters/realistic/resident_15_low.res
+hold/night/joinery.gdshader
+hold/night/sight_transfer.gdc
+hold/impact_surface.gdc
+hold/lost_support.gdc
+hold/finish.gdshader
+
+SHA-256
+686787d8c5b37a4c70772540e3c26f6f82cb8b20963aa19ea533d449281246ea  Blockade-v0.14.25-macOS.zip
+cb3f60644f74e6ff736be355411751ee18b493ec12927d37cf1e3ff26d18b4a3  Blockade-v0.14.25-source.zip
+2a079998fbdbef280bd285bc794d46d2c36af0bfc4fa7a62d6ce0cad8786e604  Blockade-v0.14.25-motion-audit.zip
+2b130a702eeea82d374e28627f7a30da0c28dc33124761d296e880737b03c816  Blockade-v0.14.25-motion.html
+
+两段实战、房间及十局比对
+base 24 [34.016666666666, 'lost', 14, 3] 49 bore avg/max 27.5344 74.728
+door zero 1447
+G0 300 mm 129.445 129.445 peak deg 15.03 15.57
+Z5 1448 mm 549.0301 549.0301 peak deg 3.01 168.97
+Z6 1448 mm 562.2766 562.2766 peak deg 11.36 178.42
+Z8 1448 mm 487.9846 487.9846 peak deg 15.01 130.37
+Z10 1859 mm 264.0265 264.0265 peak deg 13.95 31.22
+base 25 [34.016666666666, 'lost', 14, 3] 49 bore avg/max 0.003 0.0092
+door zero 1447
+G0 300 mm 16.4317 39.8999 peak deg 3.48 4.43
+Z5 1448 mm 39.5095 97.3139 peak deg 1.66 15.15
+Z6 1448 mm 34.1906 74.96 peak deg 2.31 11.79
+Z8 1448 mm 54.1479 126.1864 peak deg 11.97 16.08
+Z10 1859 mm 34.1906 38.9487 peak deg 2.86 4.05
+platform 24 [90.0, 'won', 66, 0] 204 bore avg/max 14.1311 79.7093
+door zero 1447
+sweep 4632-47 first within 2deg 4646 cheek 2.1996 2.2004 stock 1.1 both hands / ankles 0.0011
+G0 4632 mm 249.1004 249.1004 peak deg 30.39 30.47
+G2 5041 mm 3.3166 41.9524 peak deg 8.65 11.39
+G3 5069 mm 1.7321 33.6601 peak deg 6.45 6.59
+Z29 2736 mm 337.5396 337.5396 peak deg 27.65 26.17
+platform 25 [90.0, 'won', 66, 0] 204 bore avg/max 0.0052 0.0374
+door zero 1447
+sweep 4632-47 first within 2deg 4644 cheek 2.1994 2.2004 stock 1.1 both hands / ankles 0.0011
+G0 4632 mm 17.4929 109.859 peak deg 12.65 12.69
+G2 5041 mm 20.2485 73.8918 peak deg 7.47 13.97
+G3 5069 mm 19.3391 59.7578 peak deg 10.12 13.44
+Z29 2736 mm 337.5396 337.5396 peak deg 27.65 26.17
+24 shadows 8 21 samples 485 with direct leakage 319
+[('Slabs', 208, 0), ('LivingRoom', 23, 0), ('Bedroom', 28, 0), ('DiningRoom', 35, 0), ('Kitchen', 27, 0), ('Bathroom', 0, 0), ('HallDetails', 4, 0), ('InteriorWalls', 18, 0)]
+mirror contribution 1.0564 1.8185
+stock 24 289 332 intersecting ticks raw/wrinkle/pad [32, 31, 4] peak triangles [291, 291, 423]
+stock 24 4626 4656 intersecting ticks raw/wrinkle/pad [0, 0, 0] peak triangles [0, 0, 0]
+25 shadows 15 21 samples 485 with direct leakage 0
+[('Slabs', 208, 0), ('LivingRoom', 0, 23), ('Bedroom', 0, 28), ('DiningRoom', 0, 43), ('Kitchen', 0, 27), ('Bathroom', 0, 0), ('HallDetails', 0, 4), ('InteriorWalls', 18, 0)]
+mirror contribution 0.0 1.8185
+stock 25 289 332 intersecting ticks raw/wrinkle/pad [0, 0, 0] peak triangles [0, 0, 0]
+stock 25 4626 4656 intersecting ticks raw/wrinkle/pad [0, 0, 0] peak triangles [0, 0, 0]
+pause [(300, 6), (1448, 6), (1455, 6), (1859, 6), (4632, 6), (4647, 6), (5041, 6), (5069, 6)]
+idle 2041 lost 49 [0, 0, 0] {'muzzle': 121, 'impact': 1883, 'grab': 1865} mm max door 0.5392
+lens 2041 lost 49 [0, 0, 0] {'muzzle': 121, 'impact': 1883, 'grab': 1865} mm max door 0.5392
+single 2041 lost 49 [0, 0, 0] {'muzzle': 121, 'impact': 1883, 'grab': 1865} mm max door 0.5392
+pair 3679 lost 120 [0, 0, 0] {'muzzle': 121, 'melee': 3444, 'grab': 2886} mm max door 0.3882
+swap 2222 lost 66 [0, 0, 0] {'muzzle': 121, 'door': 1112} mm max door 0.5084
+queue 2222 lost 65 [1, 0, 0] {'muzzle': 121, 'impact': 1284, 'melee': 1971, 'grab': 1917} mm max door 0.5203
+gate 2604 lost 63 [1, 0, 0] {'muzzle': 121, 'grab': 2441} mm max door 0.5467
+left 3483 lost 112 [0, 0, 0] {'muzzle': 121, 'door': 1112, 'melee': 3384, 'grab': 2387} mm max door 0.4841
+care 3420 lost 110 [1, 1, 1] {'muzzle': 121, 'impact': 3235, 'door': 1112, 'melee': 3104, 'grab': 2387} mm max door 0.4841
+DIFFERENT state and health rotate {'step': 5007, 'muzzle': 121, 'impact': 5020, 'melee': 5006, 'grab': 4922, 'outcome': 5400} [100.0, 100.0, 28.0, 100.0] [100.0, 100.0, 4.0, 100.0]
+DIFFERENT melee rotate (5006, [58, 2, 'miss', 0.0]) (5006, [58, 2, 'contact', 24.0])
+rotate 5400 won 205 [0, 0, 0] {'step': 5007, 'muzzle': 121, 'impact': 5020, 'melee': 5006, 'grab': 4922, 'outcome': 5400} mm max door 0.4218
+sum 29153 888
+rotate 24 5006 shoulders gap mm 53.0415 damage 0.0
+rotate 25 5006 right gap mm 1.6486 damage 24.0
+
+Offline series and button checks 3262 values verified in 9 scenes
+

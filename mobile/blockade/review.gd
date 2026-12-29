@@ -1,0 +1,38 @@
+extends SceneTree
+var fails=0
+func _init():call_deferred("check")
+func expect(ok,label):
+	if not ok:push_error(label);fails+=1
+func check():
+	AudioServer.set_bus_mute(0,true)
+	var scene=load("res://main.tscn").instantiate()
+	root.add_child(scene)
+	scene.set_process(false)
+	scene.dispatch({"op":"new","mode":"trial"})
+	var state=scene.state()
+	expect(state.squads.size()==4 and state.people.size()==3,"initial parties")
+	var p=state.junction
+	scene.dispatch({"op":"start"})
+	scene.dispatch({"op":"tap","x":p[0],"y":p[1]})
+	scene.dispatch({"op":"follow"})
+	for i in range(120):scene._process(0.1)
+	var data=scene.encode()
+	expect(scene.new_game("trial",data) and scene.sim.paused,"restore paused")
+	scene.dispatch({"op":"pause"})
+	for i in range(1000):scene.sim.tick(0.1)
+	expect(scene.sim.phase=="victory" and scene.sim.mission.rescued==3,"three civilians")
+	scene.dispatch({"op":"new","mode":"action"})
+	scene.dispatch({"op":"inspect","id":"apartments","floor":1})
+	expect(scene.state().room.floor==1,"cutaway")
+	scene.dispatch({"op":"garrison"})
+	scene.dispatch({"op":"select","team":3})
+	scene.dispatch({"op":"inspect","id":"power","floor":0})
+	scene.dispatch({"op":"repair"})
+	scene.dispatch({"op":"overview"})
+	scene.dispatch({"op":"start"})
+	for i in range(550):scene.sim.tick(0.1)
+	expect(scene.sim.resources.power,"power")
+	expect(scene.sim.mission.rescued==12,"apartment")
+	expect(scene.new_game("action",scene.encode()),"formal restore")
+	print("Phone simulation tests failures = ",fails)
+	quit(fails)

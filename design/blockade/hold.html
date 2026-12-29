@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>封锁线 · 滨河公寓 | 单楼防守样稿</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1211;color:#f2efdf;font:15px/1.45 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;display:grid;min-height:100dvh;place-items:center}
+main{width:min(100%,max(850px,calc((100dvh - 171px)*1.599)),1586px);background:#131b19}
+header,.deck,.row,footer,button{display:flex;align-items:center;gap:10px}
+header,footer{padding:10px 16px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #48564e}h1{font-size:18px;letter-spacing:1px;margin:0;font-weight:600}
+small,footer{font-size:13px;color:#becac1}button{font:inherit;color:inherit;background:#232f2c;border:1px solid #465650;cursor:pointer;border-radius:5px;padding:8px 12px;justify-content:center;touch-action:manipulation;line-height:1.4}
+button:hover:not(:disabled){border-color:#f3ca82;background:#31443e}button:focus-visible{outline:3px solid #ffda97;outline-offset:2px}button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{cursor:default;color:#aebdb6;background:#1b2421}button[aria-pressed=true]{border-color:#f5be64;background:#403727;color:#ffda94}
+.cta{color:#1b211e;background:#f4c578;font-weight:600;border-color:#ffc878;min-width:85px}
+.cta:hover:not(:disabled){background:#ffe0a2}
+.num{font-family:ui-monospace,monospace;font-size:21px;letter-spacing:1px;color:#ffda9a}
+.map{position:relative;isolation:isolate}.scene{width:100%;height:auto;display:block;aspect-ratio:1586/992}
+.panel{background:#131e1cf2;border:1px solid #7c8271;border-radius:6px;box-shadow:0 3px 14px #1118}
+.stats{position:absolute;top:12px;left:12px;padding:11px 14px;width:min(228px,31%)}
+.stats .row{justify-content:space-between;gap:4px}
+.meter{background:#42514a;height:4px;margin:8px 0}.meter i{display:block;background:#add6ad;height:100%}
+.marker{position:absolute;transform:translate(-50%,-50%);background:#111d1bef;text-shadow:0 1px 3px #111;white-space:nowrap;padding:6px 9px;font-size:13px;gap:5px;border-color:#d7d6c095;box-shadow:0 1px 8px #080d0b77}
+.marker:active:not(:disabled){transform:translate(-50%,-50%)}
+.marker[aria-pressed=true]{background:#453922f5;box-shadow:0 0 0 2px #ffcd6c48}
+.marker.fire:before{background:#ffe09d;box-shadow:0 0 12px #ffd888}
+.marker:before{content:"";width:7px;height:7px;border:1px solid currentColor;border-radius:50%}
+.marker b,.n{min-width:1ch}.west{left:24%;top:46%}.south{left:68%;top:64%}.stairs{top:22%;left:59%}
+.deck{align-items:stretch;padding:12px 14px 6px;gap:8px}.order{flex:1;justify-content:flex-start;min-width:0;text-align:left;gap:10px}
+.order span{display:grid;gap:2px;flex:auto}.order b{font-size:15px;font-weight:600}.order small{font-size:12px}
+kbd{display:inline-grid;place-content:center;border:1px solid #abbba46b;color:inherit;border-radius:3px;font:14px monospace;min-width:22px;height:24px}
+.hot{color:#ff977d!important}
+.order[aria-pressed=true] small{color:#ffdf9c}
+#threats{position:absolute;inset:0;pointer-events:none}
+.enemy{position:absolute;display:block;translate:-50% -50%;width:clamp(9px,1.1vw,16px);aspect-ratio:1;transform:rotate(45deg);border:1.5px solid #ffddd0;background:#bc4229;box-shadow:0 0 0 2px #42140b99}
+.enemy.inside{background:#f13218;box-shadow:0 0 0 3px #821914ac}
+.note{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);padding:9px 15px;color:#f5e2bd;font-size:14px;width:max-content;max-width:95%;text-align:center;pointer-events:none}
+.notice{background:#3c211bf2;color:#ffd9c8;border-color:#c88168}
+.cover{position:absolute;inset:0;display:grid;place-content:center;background:#09110f72}
+[hidden]{display:none!important}.finish{padding:22px 28px;text-align:center}.finish h2{margin:0;font-size:25px}.finish p{color:#cfdbd1}.finish button{margin:auto}
+footer{padding-top:6px;gap:5px}footer small{color:#98a99f;font-size:12px}
+@media(max-width:840px){.order{padding:8px;gap:6px}.deck{padding:9px 8px 4px;gap:5px}header,footer{padding-inline:10px}.order kbd{display:none}header .brand small{display:none}}
+@media(max-width:630px){header,footer{font-size:12px}h1{font-size:16px}.brand small,.num+small{display:none}.row{gap:6px}.deck{display:grid;grid-template-columns:1fr 1fr}.marker{font-size:12px;padding:5px 6px;gap:3px;min-height:34px}.stats{position:static;width:100%;display:flex;align-items:center;gap:9px;border:0;border-radius:0;padding:7px 10px;font-size:13px}.stats .meter{flex:1}.stats small{font-size:12px}.note{position:static;transform:none;border:0;border-radius:0;max-width:none;width:100%;font-size:13px;padding:10px 5px;min-height:50px}.order b{font-size:14px}.order small{font-size:12px}.cta{font-size:14px}.num{font-size:17px}footer small{display:none}.map{display:flex;flex-direction:column}.arena{position:relative;order:2}.stats{order:1}.note{order:3}.south{top:61%}}
+@media(min-width:631px){.note{bottom:auto;top:12px;left:auto;right:12px;transform:none;max-width:55%}}
+</style>
+<main>
+ <header>
+  <div class="row brand"><h1>滨河公寓</h1><small>二楼防守　/　四人小队</small></div>
+  <div class="row"><strong id="clock" class="num">01:30</strong><small id="phase">部署</small><button class="cta" id="start">开始防守</button></div>
+ </header>
+ <div class="map">
+  <div class="arena">
+   <img class="scene" src="apartment-2f.png" alt="老街临街公寓的二楼剖面，左侧客厅，中央楼梯，右侧餐厅">
+   <div id="threats" aria-hidden="true"></div>
+   <button class="marker west" data-post="0">西窗 <b>0</b></button>
+   <button class="marker south" data-post="1">南窗 <b>0</b></button>
+   <button class="marker stairs" data-post="2">楼梯 <b>0</b></button>
+  </div>
+  <aside class="panel stats">
+    <div class="row"><b>店门</b><strong id="door">100%</strong></div>
+    <div class="meter"><i id="health"></i></div>
+    <div class="row"><small>闯入二楼</small><b id="lost">0 / 3</b></div>
+  </aside>
+  <div class="note panel" role="status" id="note"></div>
+  <section class="cover" id="end" hidden><div class="finish panel"><h2 id="result"></h2><p id="record"></p><button class="cta" id="retry">重新部署</button></div></section>
+ </div>
+ <div class="deck">
+  <button class="order" data-post="0"><kbd>1</kbd><span><b>西窗压制</b><small>西侧巷口</small></span></button>
+  <button class="order" data-post="1"><kbd>2</kbd><span><b>南窗压制</b><small>沿街正面</small></span></button>
+  <button class="order" data-post="2"><kbd>3</kbd><span><b>楼梯拦截</b><small>店门内侧</small></span></button>
+  <button class="order" id="fix"><kbd>R</kbd><span><b>加固店门</b><small id="kits"></small></span></button>
+ </div>
+ <footer><span>◆ 感染者　·　点击防位集中火力　·　3 个闯入二楼即失守</span><small>单楼战术样稿　/　空格暂停</small></footer>
+</main>
+<script src="hold.js"></script>
+<script>
+const byId=id=>document.getElementById(id)
+let game=createDefense(), frameTime=0, remaining=0
+const posts=[...document.querySelectorAll("[data-post]")]
+const markerNodes=new Map()
+const routes=[
+  [[.006,.27],[.055,.38],[.072,.53],[.105,.70],[.185,.831],[.264,.822]],
+  [[.986,.927],[.83,.968],[.65,.956],[.51,.93],[.354,.881],[.264,.822]],
+  [[.264,.822],[.334,.70],[.439,.592],[.515,.498],[.609,.396],[.611,.30]]
+]
+function locate(m){
+  const path=routes[m.lane],t=m.pos*(path.length-1),i=Math.min(path.length-2,Math.floor(t))
+  return path[i].map((v,j)=>v+(path[i+1][j]-v)*(t-i))
+}
+function put(node,text){if(node.textContent!==text)node.textContent=text}
+function paint(){
+  const s=game.state,finished=s.mode==="lost"||s.mode==="won"
+  const seconds=Math.ceil(s.duration-s.time)
+  put(byId("clock"),String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0"))
+  put(byId("phase"),{running:"防守中",paused:"已暂停",ready:"部署",won:"守住",lost:"失守"}[s.mode])
+  put(byId("start"),finished?"已结束":s.mode==="running"?"暂停":s.mode==="paused"?"继续防守":"开始防守")
+  byId("start").disabled=finished
+  put(byId("door"),s.door?Math.ceil(s.door)+"%":"已破门")
+  byId("door").classList.toggle("hot",s.door<35)
+  byId("health").style.width=s.door+"%"
+  put(byId("lost"),s.lost+" / 3")
+  put(byId("kits"),"耐久 +45 · 余 "+s.repairs+" 次")
+  byId("fix").disabled=finished||!s.repairs||s.door>=100
+  const counts=[0,0,0],alive=new Set()
+  for(const m of s.mobs){
+    const [x,y]=locate(m)
+    let el=markerNodes.get(m.id)
+    if(!el){el=document.createElement("i");byId("threats").append(el);markerNodes.set(m.id,el)}
+    el.className="enemy"+(m.lane===2?" inside":"")
+    el.style.left=(x*100+(m.pos>=1?(counts[m.lane]%4-1.5)*1.5:0))+"%"
+    el.style.top=(y*100+(m.pos>=1?m.lane*2.1:0))+"%"
+    counts[m.lane]++;alive.add(m.id)
+  }
+  for(const [id,node] of markerNodes)if(!alive.has(id)){node.remove();markerNodes.delete(id)}
+  for(const p of posts){
+    const lane=Number(p.dataset.post),active=lane===s.focus
+    p.disabled=finished
+    p.setAttribute("aria-pressed",String(active))
+    if(p.classList.contains("marker")){
+      put(p.querySelector("b"),String(counts[lane]))
+      p.classList.toggle("fire",s.pulse[lane]>0)
+    }else{
+      put(p.querySelector("small"),(active?"集中":"常规")+" · "+counts[lane]+" 个目标")
+    }
+  }
+  const urgent=counts[2]>0||s.door<35
+  const focusName=["西窗","南窗","楼梯"][s.focus]
+  let hint="火力集中在"+focusName+"　·　已拦截 "+s.stopped
+  if(counts[2])hint="楼梯有 "+counts[2]+" 个目标　·　"+(s.focus===2?"正在拦截":"按 3 支援楼梯")
+  else if(s.door<35&&s.repairs)hint="店门告急　·　按 R 加固店门"
+  else if(s.door<=0)hint="店门已破　·　注意楼梯口"
+  else if(counts[1]>counts[0]+1&&s.focus!==1)hint="南侧目标增多　·　按 2 支援南窗"
+  else if(counts[0]>counts[1]+1&&s.focus!==0)hint="西巷目标增多　·　按 1 支援西窗"
+  if(s.mode==="ready")hint="守住二楼 90 秒　·　首批从西巷来，建议先守西窗"
+  if(s.mode==="paused")hint="暂停部署　·　已选择"+focusName+"，继续后生效"
+  put(byId("note"),hint);byId("note").classList.toggle("notice",urgent)
+  byId("end").hidden=!finished
+  if(finished){
+    put(byId("result"),s.mode==="won"?"守住了滨河公寓":"二楼失守")
+    put(byId("record"),"坚守 "+Math.floor(s.time)+" 秒　·　拦截 "+s.stopped+"　·　闯入 "+s.lost)
+  }
+}
+function toggle(){game.toggle();paint();ensureFrame()}
+function order(value){game.focus(value);paint()}
+function repair(){game.repair();paint()}
+for(const p of posts)p.onclick=()=>order(Number(p.dataset.post))
+byId("fix").onclick=repair
+byId("start").onclick=toggle
+byId("retry").onclick=()=>{game=createDefense();remaining=0;paint();byId("start").focus()}
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return
+  if(e.code==="Space"){e.preventDefault();if(!byId("end").hidden)return;toggle()}
+  if(["1","2","3"].includes(e.key))order(Number(e.key)-1)
+  if(e.code==="KeyR")repair()
+})
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&game.state.mode==="running")toggle()
+})
+let frame=0
+function ensureFrame(){
+  if(frame)cancelAnimationFrame(frame)
+  frame=0;frameTime=performance.now()
+  if(game.state.mode==="running")frame=requestAnimationFrame(run)
+}
+function run(now){
+  frame=0;remaining+=Math.min(.2,Math.max(0,(now-frameTime)/1000));frameTime=now
+  while(remaining>=1/60){game.step(1/60);remaining-=1/60}
+  paint()
+  if(game.state.mode==="running")frame=requestAnimationFrame(run)
+}
+paint()
+</script>
+</html>

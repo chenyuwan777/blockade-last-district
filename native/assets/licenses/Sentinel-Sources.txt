@@ -1,0 +1,37 @@
+Sentinel / character study — asset and motion credits
+
+Infinite, 3D Head Scan by Lee Perry-Smith. © I-R Entertainment Ltd.
+Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+Original license and conversion details in Infinite-Scan_License.txt.
+Source distribution by Morgan McGuire and Guedis Cardenas, Computer Graphics Archive
+https://casual-effects.com/data/
+https://casual-effects.com/g3d/data10/research/model/lpshead/lpshead.zip
+The original OBJ, 4096px color map and 6000px 16-bit displacement were used.
+Additional map distribution (same head, CC BY 3.0)
+https://threejs.org/examples/models/gltf/LeePerrySmith/Disp.jpg
+https://threejs.org/examples/models/gltf/LeePerrySmith/Map-SPEC.jpg
+The original scan was rescaled, cropped and fitted to a new neck and helmet.
+New subdivision geometry, displacement, eyelids, expression shapes, eye meshes,
+hair and shading were added. The soldier is fictional. No endorsement implied.
+The field models head_mid.bin and head_far.bin are reduced meshes derived from
+this modified scan. Both retain the facial expressions and the original UV layout.
+See scripts/sentinel/field_lod.py for the Blender conversion.
+
+Body motion
+The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+CMU Graphics Lab Motion Capture Database. Takes 111_28, 77_02, 77_03, 77_05.
+BVH conversion by Bruce Hahne. No further restrictions.
+https://mocap.cs.cmu.edu/
+https://github.com/una-dinosauria/cmu-mocap/blob/master/READMEFIRST.txt
+https://github.com/una-dinosauria/cmu-mocap/tree/master/data/077
+https://github.com/una-dinosauria/cmu-mocap/tree/master/data/111
+Retargeted, reoriented, downsampled to 60 Hz, cleaned and looped for this rig.
+Gaze, finger curls, grip, blinks and facial performance were authored separately.
+
+Hands and rig
+MakeHuman Community HM08, Aksel skin by Mindfront, and the Quaternius adult rig.
+See Realistic-Characters-Sources.txt, MakeHuman-Assets-CC0.txt and Adult-Sources.txt.
+The clothing, helmet, headset, optical props and webbing are original game meshes.
+The offline Cycles portrait uses independently reconstructed shader networks.

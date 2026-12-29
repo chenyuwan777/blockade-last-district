@@ -1,0 +1,134 @@
+封锁线 · 滨河公寓 v0.14.13
+Godot 4.7.2  /  60 Hz  /  --headless --audio-driver Dummy  /  独立 HOME 与数据目录
+不含画面、帧率或真机触控板验收。
+
+统一检查  scripts/native-check.sh  ·  33 组通过
+01  test_orders    ORDERS: 281 checks, 0 failures
+02  test_rounds    ROUNDS: 100 checks, 0 failures
+03  test_detail    FIELD DETAIL: 351 checks, 0 failures
+04  test_stride    STRIDE: 218 checks, 0 failures
+05  test_aid    FIELD AID: 259 checks, 0 failures
+06  test_grapple    STAIR GRAPPLE: 605 checks, 0 failures
+07  test_impact    IMPACT: 397 checks, 0 failures
+08  test_rainwear    SOUTH RAINWEAR: 184 checks, 0 failures
+09  test_rain    SOUTH RAIN: 303 checks, 0 failures
+10  test_panel    PANEL: 1334 checks, 0 failures
+11  test_feet    FOOTING: 121 checks, 0 failures
+12  test_medic    MEDIC: 433 checks, 0 failures
+13  test_gate    GATE: 538 checks, 0 failures
+14  test_duo    SOUTH DUO: 272 checks, 0 failures
+15  test_grip    SOUTH HAND: 212 checks, 0 failures
+16  test_eyes    SOUTH EYES: 49 checks, 0 failures
+17  test_night    FIRST NIGHT: 233 checks, 0 failures
+18  test_ten_nights    TEN NIGHTS: 20 checks, 0 failures
+19  test_sentinel    SENTINEL regression   checks complete   errors=0   gear=528   bar=(661.0, 62.0)
+20  test_hold    HOLD3D: 124 checks, 0 failures
+21  test_simulation    Native simulation: 28 cases, 66793 checks, 0 failures
+22  test_interface    103 PASS
+23  test_lifecycle    Native lifecycle: 23 checks, 0 failures
+24  test_operations    Native operations: 28 checks, 0 failures
+25  test_command_feedback    Native command feedback: 15 checks, 0 failures
+26  test_command_ui    Native command UI: 58 checks, 0 failures
+27  test_audio    Native audio: 40 checks, 0 failures
+28  test_street_life    Native street life: 39 checks, 0 failures
+29  test_field_art    Native field art: 23 checks, 0 failures; worst palm error 0.00000 m
+30  test_escort    Native escort: 20 checks, 0 failures
+31  test_camera_tracks    Camera and ground routes: 21 checks, 0 failures
+32  test_field_medicine    Field medicine: 46 checks, 0 failures
+33  test_escort_ui    Native escort UI: 12 checks, 0 failures
+
+Mac 应用已通过本地签名、隔离启动和压缩文件校验。新旧应用版本为 0.14.13 和 0.14.12。
+安装包中的资源包与本地应用内容一致。以下路径已在实际资源包中找到。
+hold/night/command_pointer.gdc
+hold/night/order_history.gdc
+hold/night/field_aid.gdc
+hold/night/gauze.gdc
+hold/night/aid_view.gdc
+hold/night/shot_effects.gdc
+hold/night/field_detail.gdc
+hold/night/street_rain.gdc
+hold/infected_stride.gdc
+hold/infected_legs.gdc
+hold/infected_tailor.gdc
+hold/night/footwork.gdc
+hold/infected_clothing.gdshader
+sentinel/head_mid.bin
+sentinel/head_far.bin
+
+SHA-256
+186763015eac400a6d7b0d13209b46d5533510981e1817ab3d865284933214f5  Blockade-v0.14.13-macOS.zip
+c554ef4065cd209cff08f45b99744ed0c8ae3b5324b9712cf619d5ed682d53df  Blockade-v0.14.13-source.zip
+7110879dcfa96a677c6193af0b86910a50528a39786f29f89af8a2cc0f686545  Blockade-v0.14.13-gait-audit.zip
+9c07484dc4cd4f5149e56604c77ab55f296a95776a4fc657d1cbe87f3b6d6421  Blockade-v0.14.13-gait.html
+
+关键场景数据，开火步号从 0 起算
+TRAVEL 0 rush to 1 estimated 2.39464859077833 actual 2.4
+TRAVEL 0 rush to 2 estimated 3.08308043091545 actual 3.09999999999999
+TRAVEL 0 rush to 1 estimated 3.08308043091545 actual 3.10000000000002
+TRAVEL 0 limp to 3 estimated 18.4600424939308 actual 18.4666666666664
+TRAVEL 0 rush to 1 estimated 6.76687375397508 actual 6.78333333333295
+TRAVEL 2 rush to 2 estimated 0.67718109933499 actual 0.69999999999996
+APPROACH rush 3.12526537552139 actual 3.13333333333333
+APPROACH walk 6.45498736439464 actual 6.46666666666665
+APPROACH crouch 9.39705643524118 actual 9.41666666666671
+ORDER HUD 13 view (1000, 680)
+FOLLOW delta before/after 0.08782111108303 / 0.08782111108303
+FOLLOW returned 0.0 px
+GATE 100.0 (546.2995, 461.0837) candidate ["post", 3, -1] hud [P: (12.0, 520.0), S: (976.0, 148.0)]
+GATE 75.0 (546.2995, 461.0837) candidate ["post", 3, -1] hud [P: (12.0, 520.0), S: (976.0, 148.0)]
+WHEEL 0.05 23.4628899316734
+WHEEL 1.0 21.004
+KICK false start / peak / delta / return [-30.7680563995263, -30.7761687538987, -0.0081123543724, -30.8610297988601] last round display frames 3
+ROUND group 1 rounds [[30, 1, 112, 0, 9964.0], [130, 2, 112, 17, 9928.0], [212, 3, 112, 16, 9892.0]] pulses 3 marks 10
+KICK true start / peak / delta / return [-30.7680563995263, -29.1300438457313, 1.63801255379503, -30.8610297988601] last round display frames 3
+ROUND group 1 rounds [[30, 1, 112, 0, 9964.0], [130, 2, 112, 17, 9928.0], [212, 3, 112, 16, 9892.0]] pulses 3 marks 10
+ROUND group 6 rounds [[30, 1, 112, 0, 9964.0], [130, 2, 112, 17, 9928.0], [212, 3, 112, 16, 9892.0]] pulses 3 marks 10
+CROSSFIRE 1 [2, 2, 0, 0, 0.0, 1, 1] flashes 3
+CROSSFIRE 6 [2, 2, 0, 0, 0.0, 1, 1] flashes 1
+DETAIL head triangles [260302, 62472, 15878]
+DETAIL tiers [2, 1, 0, 1, 2] rings [13, 12, 16, 15, 14, 15, 14, 15]
+STRIDE profile 0 additional triangles base / close [2060, 1560] nails [5, 5]
+STRIDE profile 1 additional triangles base / close [2060, 1944] nails [5, 5]
+STRIDE profile 2 additional triangles base / close [2060, 1560] nails [5, 5]
+STRIDE lane 1 supports / p95 mm / max mm / gap mm [370, 0.00152662380515, 0.00294907499665, 0.00059127807583] steps / prints / lag ticks / errors / scuff / air [108, 178, 0, 0, 634, 0]
+STRIDE profile 3 additional triangles base / close [2060, 1560] nails [5, 5]
+STRIDE lane 0 supports / p95 mm / max mm / gap mm [374, 0.00196604992198, 0.00301578302242, 1.00027583106998] steps / prints / lag ticks / errors / scuff / air [108, 182, 0, 0, 0, 780]
+STRIDE guard walk median step ticks / flight frames [21, 0]
+STRIDE guard rush median step ticks / flight frames [18, 182]
+STRIDE guard back median step ticks / flight frames [23, 0]
+STRIDE guard crouch median step ticks / flight frames [25, 0]
+STRIDE guard limp median step ticks / flight frames [27, 0]
+AID arrived 3.13333333333332 hp 28.0 doc (0.496, 3.24, -3.368) 周岳正在救护
+AID contact 42 { "R": 0.0000004298152 } (0.930044, 4.630688, -3.419813)
+AID peak mm (0.000985, 4.895927) samples 86 hp 52.0
+GRAPPLE walker hold aimed shoulder R step 30 contact hp 76.0 mm hand/actor/peak/air [1.50003877934068, 905.348122119904, 69.0402537584305, 0.00025662086039]
+GRAPPLE walker leave aimed shoulder R step 30 range hp 100.0 mm hand/actor/peak/air [1498.20101261139, 1689.04709815979, 69.4561675190926, 0.00025662086039]
+GRAPPLE walker interrupt aimed shoulder R step 30 interrupted hp 100.0 mm hand/actor/peak/air [7.43847386911511, 905.348122119904, 69.4063454866409, 0.00027767673967]
+GRAPPLE repeat walker starts [0, 78] contacts [[30, "contact"], [108, "contact"]] hp 52.0
+GRAPPLE runner hold aimed torso R step 23 contact hp 76.0 mm hand/actor/peak/air [1.4995577512309, 905.348122119904, 144.927158951759, 104.677069091797]
+GRAPPLE runner leave aimed torso R step 23 range hp 100.0 mm hand/actor/peak/air [1225.3429889679, 1281.91804885864, 147.742584347725, 104.677069091797]
+GRAPPLE runner interrupt aimed torso R step 23 interrupted hp 100.0 mm hand/actor/peak/air [28.9508737623692, 905.348122119904, 146.001905202866, 104.677069091797]
+GRAPPLE repeat runner starts [0, 78] contacts [[23, "contact"], [101, "contact"]] hp 52.0
+FEET transfer [1.0, 0.84200000762939] toe and chip [(0.038906, 0.065784, 0.997075), (-0.00026, 0.4, -1.29)]
+FEET queue wait steps 132
+FEET route [3, "rush", 403, -1, 284, 18, 469]
+FEET route [3, "walk", 708, -1, 336, 18, 508]
+FEET route [3, "back", 907, -1, 432, 18, 525]
+FEET route [0, "walk", 731, 827, 336, 18, 508]
+FEET route [1, "back", 949, 1045, 432, 18, 525]
+FEET route [2, "rush", 261, 357, 283, 18, 459]
+FEET mm gap / overlap / slip / target / print / hips / jump [0.15054931640623, 0.00108778476715, 0.00192628226614, 0.00191768162949, 0.001285306098, 232.530559273415, 272.908061742783]
+FEET frames / supports / rollovers / impressions / errors / misses [8068, 8962, 613, 3175, 0, 0]
+DUO right shots [31, 131, 213] pads mm [0.5059335231781, 1.17349451691005] intersections 0 peak wrist degrees 11.7058693363812
+DUO board tick 97 fill 0.04345455020666
+TEN 90 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=17 reasons={ "西窗 两个位置都有人 · 请先调走一人": 17 }
+TEN 96 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=16 reasons={ "西窗 两个位置都有人 · 请先调走一人": 16 }
+TEN 102 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=13 reasons={ "西窗 两个位置都有人 · 请先调走一人": 13 }
+TEN 108 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=13 reasons={ "西窗 两个位置都有人 · 请先调走一人": 13 }
+TEN 114 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=12 reasons={ "西窗 两个位置都有人 · 请先调走一人": 12 }
+TEN 120 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=11 reasons={ "西窗 两个位置都有人 · 请先调走一人": 11 }
+TEN 126 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=12 reasons={ "西窗 两个位置都有人 · 请先调走一人": 12 }
+TEN 132 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=11 reasons={ "西窗 两个位置都有人 · 请先调走一人": 11 }
+TEN 138 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=12 reasons={ "西窗 两个位置都有人 · 请先调走一人": 12 }
+TEN 144 won 90.0 spawned=72 stopped=67 breaches=0 shots=204 rejects=12 reasons={ "西窗 两个位置都有人 · 请先调走一人": 12 }
+TEN NIGHTS: 20 checks, 0 failures

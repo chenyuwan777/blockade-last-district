@@ -1,5 +1,59 @@
 # 《封锁线·最后街区》整体改版方向
 
+**v0.14.22**　[掩体和通路](hold/night/care_space.gd)复用室内隔墙和柜台尺寸。[救护](hold/night/field_aid.gd)支持中途停步、伤侧接近、拆包中断、原席被接管后回防。[专项](tests/test_shelter.gd) · [数据和操作](../design/blockade/掩体救护与回防实测-v0.14.22.md)
+
+**v0.14.21**　[双人换防](hold/night/relief.gd)与[临时选人框](hold/night/relief_menu.gd)支持按席位预览、明确确认、整组撤销、受伤中断和让行。加入未完成换弹转为收枪的过渡。[专项](tests/test_relief.gd) · [换防实测](../design/blockade/双人换防与中断实测-v0.14.21.md)
+
+**v0.14.20**　[门外撞击](hold/door_contact.gd)使用[手部蒙皮接触](hold/door_pose.gd)结算，支持同一步多人施力。Shift+7 往返门外，I 指定南窗优先扇区。[专项](tests/test_door_contact.gd) · [实测和独立图形验收机位](../design/blockade/店门撞击与支援实测-v0.14.20.md)
+
+**v0.14.19**　[楼梯检修灯](hold/night/stair_glass.gd)根据实时蒙皮接触破裂，局部 30 块玻璃独立于南窗。踏鼻、立面、逐脚扫动和灯具分路接入实战，店门受撞先弯曲再振动，棚沿落水产生小水珠。[专项](tests/test_stair_glass.gd) · [测量和独立图形验收机位](../design/blockade/楼梯灯罩与落片实测-v0.14.19.md)
+
+**v0.14.18**　南窗餐厅的[碰撞面](hold/night/dining_surface.gd)取自摆放好的餐桌、椅子、餐具和窗轨。碎玻璃、弹壳和雨滴按先后次序接触这些表面。按 Option/Alt+5 从餐桌看窗。[实战检查](tests/test_dining.gd) · [几何复测与图形验收机位](../design/blockade/餐厅破窗与进雨实测-v0.14.18.md)
+
+**v0.14.17**　陆骁[右手握持](hold/night/support_hand.gd)和[楼梯护枪](hold/night/cheek_rest.gd)共用实战肩线。[整件制服检查](tests/stock_envelope.gd)按当前姿势包围所有面，包含换匣时外转的右前臂。Shift+Z 开关倒退。[更正、逐步对照和复现](../design/blockade/整衣与护枪实测-v0.14.17.md)。
+
+**v0.14.16**　游荡者的[前臂和手](hold/night/rail_brace.gd)按已安装扶手的位置求解，掌垫按左右手分开变形。陆骁举枪、后坐和换弹共用一块[可压缩肩垫](hold/night/shoulder_pad.gd)，遇到近身抓扑时可由上臂外袖挡住来手。[检查动作](tests/test_bearing.gd) · [实测与独立图形验收清单](../design/blockade/扶栏与抵肩实测-v0.14.16.md)
+
+**v0.14.15**　[转弯与折返](hold/night/turn_course.gd)共用路程、脚位和派令预估。[贴腮](hold/night/cheek_rest.gd)在双臂可及范围确定后复核枪托。游荡者扑空后，空闲手按[实物栏杆](hold/night/stair_rail.gd)的位置[撑稳](hold/night/rail_brace.gd)。[人物实测及后续问题](../design/blockade/急转与近身实测-v0.14.15.md) · [急转回归](tests/test_turn.gd)
+
+**v0.14.14**　[楼梯时序](hold/night/stair_clock.gd)供路径预览、执行和脚步共同使用。[腿部支撑](hold/night/leg_pose.gd)带动躯干和[枪带](hold/night/weapon_sling.gd)，[陆骁贴腮](hold/night/cheek_rest.gd)在解双手之前定位枪托。游荡者看向已经承诺的接触点，肩线驱动衣领形变。[实测与局限](../design/blockade/楼梯承重实测-v0.14.14.md) · [楼梯回归](tests/test_stair_load.gd)
+
+**v0.14.13**　[感染者步序](hold/infected_stride.gd)驱动[腿部和上身姿态](hold/infected_legs.gd)、鞋印与扑击着地。[颈肩、衣领、鞋和指尖](hold/infected_tailor.gd)与实战身体使用同一骨架。[守卫步幅与腾空](hold/night/footwork.gd)按个人步态计算。[同路线验证](../design/blockade/步态与感染者实测-v0.14.13.md) · [固定顶点回归](tests/test_stride.gd)
+
+**v0.14.12**　[个人路线与材料预留](hold/night/watch.gd)、[点选和镜头](hold/night/command_pointer.gd)、[实战枪焰与表面痕迹](hold/night/shot_effects.gd)、[陆骁头部细节分级](hold/night/field_detail.gd)、[门前雨幕](hold/night/street_rain.gd)和[周岳包扎](hold/night/aid_view.gd)已接入第一晚。6 固定楼梯，U 跟脚，Y 救护。[本版实测及待验项](../design/blockade/精修实测-1A-1B.md) · [当前操作](../design/blockade/first-night.md)
+
+**v0.14.11**　[近身扑击](hold/grapple.gd)在接触时复核目标、距离和楼梯遮挡。[手指和制服](hold/grapple_pose.gd)按当前骨骼采样，林野根据落点缩肩或侧身护胸。奔跑者前掌落在踏面时留下脚印。演练时按 F3、Shift+6 选定楼梯机位，按 J 或 K 放入一名来敌。[原地、撤离和打断检查](tests/test_grapple.gd) · [验收记录](../design/blockade/first-night.md)
+
+**v0.14.10**　南窗和楼梯的来敌按[受击处的蒙皮顶点](hold/impact_surface.gd)分别出现肩臂偏转、躯干收缩与腿部失衡。[致命击](hold/infected.gd)从当时的姿势衔接到[地面与踏步支撑](hold/impact_fall.gd)。按 Shift+5、Shift+6 观察街面与梯段。[回归场景](tests/test_impact.gd) · [验收记录](../design/blockade/first-night.md)
+
+**v0.14.9**　南窗进雨会先碰到四名守卫的[实战头盔和肩袖](hold/night/rainwear.gd)。湿斑随骨骼转动，盔壳上的[水珠](hold/night/helmet_rain.gd)先于迷彩布干。按 F2、9 跟拍陈川沾雨的一侧。封窗后，朝街板面和顶边按实际落点变湿。[专项检查](tests/test_rainwear.gd) · [演练路线与数据](../design/blockade/first-night.md)
+
+**v0.14.8**　[南窗进雨](hold/night/window_rain.gd)按破口、板厚和风向计算落点，分别记录窗台、桌布、椅垫和地板的水分。[实战视图](hold/night/rain_view.gd)读取同一份湿度数据。四人每只靴底有 12 排独立带水的底纹。[专项检查](tests/test_rain.gd)覆盖湿斑扩散、撤离湿印和暂停切镜。见[验收记录](../design/blockade/first-night.md)。
+
+**v0.14.7**　[南窗木板](hold/night/window_panel.gd)从窗台下沿导轨升起。陈川双手托板，右手按销，视线由板边转向锁扣。按 5 和 8 对照同一时刻的全景与近景。[专项检查](tests/test_panel.gd)覆盖撤手、改令、受击、旧玻璃、遮光与两侧射界。[验收记录](../design/blockade/first-night.md)列出仍需独立 GPU 检查的画面细节。
+
+**v0.14.6**　四名守卫现在有独立的[双脚动作](hold/night/footwork.gd)和[腿部骨骼求解](hold/night/leg_pose.gd)。行进时按 6 跟拍鞋底，观察踏步、门口积水和折返留下的鞋印。静音无窗口[逐脚量测](tests/test_feet.gd)记录了支撑间隙、脚底滑移、鞋纹位置和改令时序。[现场验收](../design/blockade/first-night.md)仍需独立 GPU。
+
+**v0.14.5**　周岳保留独立脸型，接入实战眼神、手指和施工动作。9 跟拍队员的装备。[急救包](sentinel/aid_bag.gd)由两条织带固定，随急停回弹。门外灯光受卷帘门遮挡。见[楼梯与店门回归](tests/test_medic.gd)和[验收记录](../design/blockade/first-night.md)。
+
+**v0.14.4**　工程兵林野使用独立的高精度头部和工具腰带。店门加固从接梁、托起到按压锁销都由实战进度驱动，8 跟拍施工双手。[店门回归](tests/test_gate.gd)和[验收记录](../design/blockade/first-night.md)覆盖完工、等待和改令。
+
+**v0.14.3**　[陈川](sentinel/chen.gd)保留自己的八组表情、眉睫和胡茬，接入实战手部与眼神。南窗玻璃、破口和封板影响局部冷光。F1 和 F2 可以保持同景别切人。见[南窗双人回归](tests/test_duo.gd)和[验收记录](../design/blockade/first-night.md)。
+
+**v0.14.2**　陆骁的左手按护木和弹匣分别调整腕姿、五指和肘部。按 8 看实战手部近景。见[分段测量](../design/blockade/first-night.md)和[接触检查](tests/test_grip.gd)。
+
+**v0.14.1**　陆骁的实战视线跟随弹匣，瞳孔随防位灯光渐变，玻璃破裂时有闭眼反应。V 近景跟随实际头部。见[南窗专项测试](tests/test_eyes.gd)及[实机待验项](../design/blockade/first-night.md)。
+
+**v0.14.0**　[公寓第一晚](hold/night/first.tscn)直接进入部署，陆骁共用单兵扫描模型。参阅[操作和验证记录](../design/blockade/first-night.md)。
+
+**v0.13.0**　独立[单兵检视场景](sentinel/solo.tscn)采用真人头部扫描和四段身体动捕。[素材与构建](../scripts/sentinel/README.md) · [原创别墅](../design/blockade/villa/README.md)。旧的公寓版本保留。
+
+**v0.12.0**　启动后先进入[人物查看界面](hold/studio.gd)，可近看八个角色的表情与皮肤，再进[单楼防守](hold.tscn)。[按键与玩法](../README.md) · [单楼测试](tests/test_hold.gd)。以下网页样稿与图片仅作设计记录。
+
+**当前方向**　[单楼防守制作清单](../design/blockade/production.md) · [可玩样稿](../design/blockade/hold.html) · [二楼美术目标](../design/blockade/art-direction.md) · [v0.9 诊断与学习路径](../design/blockade/upgrade.md)
+
+以下保留 v0.7 原始提案。诊所护送、跨队救治、命令校验和独立行动档案等已在后续版本中实现。
+
 **设计提案 01 · 基于原生版 v0.7 · 2026 年 12 月 9 日**
 
 这款游戏最值得做深的体验，是从街口看见一栋公寓，亲手把四个人派上二楼，随后还得决定什么时候让他们下来。入口、楼梯、窗位、个人弹药和撤离时限已经能共同影响这个决定。下一版要让玩家看得懂这群人在做什么，愿意记住其中一两个人，也能从街道本身判断该往哪里去。

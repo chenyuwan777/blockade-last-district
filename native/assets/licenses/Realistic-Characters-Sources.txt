@@ -81,3 +81,49 @@ Extracted maps (unchanged from the source archive):
 268ee6d1ea9665f8050d040c7b47971884428628021418ae52f68912859f5e60  skins/mindfront_aksel_skin/Aksel_Skin_diffuse.png
 2bf3632a4bfb1631d9ae15568c7de5c7254c780e5168f1546827f32d50f5212d  skins/mindfront_aksel_skin/Aksel_Skin_NRM.png
 d34638826d48d6fdb632f3a18296999630edf2879e7301356dfa60e6d61808f7  skins/mindfront_aksel_skin/Aksel_Skin_SPEC.png
+
+Blockade v0.12.0 / Riverside apartment cast
+
+resident_0.res through resident_7.res and their _low alternatives are
+derivatives of the fitted HM08 head described above. The project adds eight
+sets of rest-shape adjustments, recalculated normals, four expression
+channels, and tapered brow and beard geometry on the close models.
+The source and attribution of the Aksel skin and brown eyes remain as above.
+The infected clothing and motion are derived from the existing adult
+characters listed in Adult-Sources.txt, with heads fitted to their rigs.
+
+Reproduction: native/tests/bake_hold_faces.gd and bake_hold_strands.gd.
+Rendering and animation: native/hold/defender.gd, infected_face.gd,
+dermis.gdshader, cornea.gdshader, infected_skin.gdshader and studio.gd.
+
+Blockade v0.14.3 / Riverside apartment night watch
+
+Chen Chuan's combat head and groom in sentinel/chen_face.res and
+sentinel/chen_whiskers.res derive from resident_1.res. The bake adds
+curved edge subdivision, fitted head placement, and tapered eyelashes
+that follow the authored lid shapes. This character uses the Aksel maps
+above and original procedural eyes. No additional scan was used.
+Reproduction in native/tests/bake_chen.gd.
+
+Blockade v0.14.4 / Riverside apartment engineer
+Lin Ye's individual head and facial hair (sentinel/lin_face.res and
+sentinel/lin_whiskers.res) are fitted derivatives of resident_2.res using
+the same CC0 HM08 base and Aksel skin maps. Model reproduction uses
+native/tests/bake_chen.gd with the --lin user argument. The tool belt,
+door runner, timber, fasteners and live hand animation are game assets.
+
+Blockade v0.14.5 / Riverside apartment medic
+Zhou Yue's individual head, brows, lashes and light stubble are fitted
+derivatives of resident_3.res, using the same CC0 MakeHuman HM08 base
+and Aksel skin maps. Reproduce sentinel/zhou_face.res and
+sentinel/zhou_whiskers.res with native/tests/bake_chen.gd and the --zhou
+user argument. The dressing pouch, buckles, tape, rolled gauze and
+spring response are original game assets. No new scan or capture was used.
+
+Blockade v0.14.24 / Civilian cast
+Resident heads 8 through 15 and their low variants are additional fitted
+derivatives of the same CC0 HM08 / Aksel base. Rebuild with bake_hold_faces.gd
+and the --civilian-set user argument. Eyebrows and beard roots follow the
+eight facial morphs. Hair, tailored garment panels and motion layers are
+generated locally on the existing licensed civilian rigs. No new scans,
+recordings, textures or motion capture data were imported.

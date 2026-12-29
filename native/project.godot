@@ -3,10 +3,10 @@ config_version=5
 
 [application]
 config/name="封锁线 · 最后街区"
-run/main_scene="res://main.tscn"
+run/main_scene="res://hold/night/first.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/description="A native 3D squad tactics survival game."
-config/version="0.9.0"
+config/description="Riverside Apartments. First Night."
+config/version="0.14.26"
 config/icon="res://assets/icon.svg"
 
 [display]
